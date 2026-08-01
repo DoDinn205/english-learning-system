@@ -1,9 +1,8 @@
+import ApiError from "../common/ApiError";
+
 class HealthService {
     public async check() {
-        return {
-            success: true,
-            message: "English Learning System API is running"
-        };
+    
     }
 }
 
