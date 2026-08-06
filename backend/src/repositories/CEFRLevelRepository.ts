@@ -15,6 +15,39 @@ class CEFRLevelRepository {
             }
         });
     }
+    public async findByCode(code: string) {
+        return prisma.cEFRLevel.findUnique({
+            where: {
+                code
+            }
+        });
+    }
+    public async create(
+        data: {
+            code: string;
+            name: string;
+            description: string;
+        }
+    ) {
+        return prisma.cEFRLevel.create({
+            data
+        });
+    }
+    public async update(
+        id:string,
+        data:{
+            code:string;
+            name:string;
+            description:string;
+        }
+    ){
+        return prisma.cEFRLevel.update({
+            where:{
+                id
+            },
+            data
+        });
+    }
 }
 
 export default new CEFRLevelRepository();

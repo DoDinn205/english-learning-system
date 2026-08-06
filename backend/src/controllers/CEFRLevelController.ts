@@ -35,6 +35,52 @@ class CEFRLevelController {
             );
         }
     );
+    public create = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const {
+                code,
+                name,
+                description
+            } = req.body;
+            const level = await CEFRLevelService.create({
+                code,
+                name,
+                description
+            });
+            return ApiResponse.success(
+                res,
+                level,
+                "Create CEFR Level successfully",
+                201
+            );
+        }
+    );
+    public update = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const id = req.params.id;
+            if (Array.isArray(id)) {
+                throw new ApiError(
+                    400,
+                    "Invalid CEFR Level id"
+                );
+            }
+            const { 
+                code,
+                name,
+                description
+            } = req.body;
+            const level = await CEFRLevelService.update(id, {
+                code,
+                name,
+                description
+            });
+            return ApiResponse.success(
+                res,
+                level,
+                "Update CEFR Level successfully",
+            );
+        }
+    )
 }
 
 export default new CEFRLevelController();
