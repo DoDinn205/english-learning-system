@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { CreateCEFRLevelDto, UpdateCEFRLevelDto } from "../dtos/CEFRLevelDto";
 
 import AsyncHandler from "../utils/AsyncHandler";
 import ApiResponse from "../common/ApiResponse";
@@ -37,16 +38,8 @@ class CEFRLevelController {
     );
     public create = AsyncHandler(
         async (req: Request, res: Response) => {
-            const {
-                code,
-                name,
-                description
-            } = req.body;
-            const level = await CEFRLevelService.create({
-                code,
-                name,
-                description
-            });
+            const data: CreateCEFRLevelDto = req.body;
+            const level = await CEFRLevelService.create(data);
             return ApiResponse.success(
                 res,
                 level,
@@ -64,16 +57,8 @@ class CEFRLevelController {
                     "Invalid CEFR Level id"
                 );
             }
-            const {
-                code,
-                name,
-                description
-            } = req.body;
-            const level = await CEFRLevelService.update(id, {
-                code,
-                name,
-                description
-            });
+            const data: UpdateCEFRLevelDto = req.body;
+            const level = await CEFRLevelService.update(id, data);
             return ApiResponse.success(
                 res,
                 level,

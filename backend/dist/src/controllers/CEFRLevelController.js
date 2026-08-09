@@ -21,12 +21,8 @@ class CEFRLevelController {
         return ApiResponse_1.default.success(res, level, "Get CEFR Level successfully");
     });
     create = (0, AsyncHandler_1.default)(async (req, res) => {
-        const { code, name, description } = req.body;
-        const level = await CEFRLevelService_1.default.create({
-            code,
-            name,
-            description
-        });
+        const data = req.body;
+        const level = await CEFRLevelService_1.default.create(data);
         return ApiResponse_1.default.success(res, level, "Create CEFR Level successfully", 201);
     });
     update = (0, AsyncHandler_1.default)(async (req, res) => {
@@ -34,12 +30,8 @@ class CEFRLevelController {
         if (Array.isArray(id)) {
             throw new ApiError_1.default(400, "Invalid CEFR Level id");
         }
-        const { code, name, description } = req.body;
-        const level = await CEFRLevelService_1.default.update(id, {
-            code,
-            name,
-            description
-        });
+        const data = req.body;
+        const level = await CEFRLevelService_1.default.update(id, data);
         return ApiResponse_1.default.success(res, level, "Update CEFR Level successfully");
     });
     delete = (0, AsyncHandler_1.default)(async (req, res) => {

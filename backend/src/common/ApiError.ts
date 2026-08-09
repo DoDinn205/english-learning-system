@@ -1,14 +1,17 @@
 class ApiError extends Error {
     public readonly statusCode: number;
+    public errors?: unknown;
 
     constructor(
         statusCode: number,
-        message: string
+        message: string,
+        errors?: unknown
     ) {
         super(message);
         this.statusCode = statusCode;
-        this.name = "ApiError";
-        Error.captureStackTrace(this, this.constructor);
+        this.errors = errors;
+
+        Object.setPrototypeOf(this, ApiError.prototype);
     }
 }
 

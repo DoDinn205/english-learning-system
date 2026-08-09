@@ -29,9 +29,11 @@ class CEFRLevelService {
         if (!existedLevel) {
             throw new ApiError_1.default(404, "CEFR Level not found");
         }
-        const levelWithSameCode = await CEFRLevelRepository_1.default.findByCode(data.code);
-        if (levelWithSameCode && levelWithSameCode.id !== existedLevel.id) {
-            throw new ApiError_1.default(409, "CEFR Level code already exists");
+        if (data.code) {
+            const levelWithSameCode = await CEFRLevelRepository_1.default.findByCode(data.code);
+            if (levelWithSameCode && levelWithSameCode.id !== existedLevel.id) {
+                throw new ApiError_1.default(409, "CEFR Level code already exists");
+            }
         }
         return await CEFRLevelRepository_1.default.update(id, data);
     }

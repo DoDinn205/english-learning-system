@@ -10,7 +10,8 @@ const ErrorMiddleware = (
     if (error instanceof ApiError) {
         return res.status(error.statusCode).json({
             success: false,
-            message: error.message
+            message: error.message,
+            errors: error.errors
         });
     }
 

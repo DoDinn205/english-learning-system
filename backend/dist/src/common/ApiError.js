@@ -2,11 +2,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 class ApiError extends Error {
     statusCode;
-    constructor(statusCode, message) {
+    errors;
+    constructor(statusCode, message, errors) {
         super(message);
         this.statusCode = statusCode;
-        this.name = "ApiError";
-        Error.captureStackTrace(this, this.constructor);
+        this.errors = errors;
+        Object.setPrototypeOf(this, ApiError.prototype);
     }
 }
 exports.default = ApiError;
