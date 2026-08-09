@@ -1,5 +1,6 @@
 import CEFRLevelRepository from "../repositories/CEFRLevelRepository";
 import ApiError from "../common/ApiError";
+import { CEFRLevelData } from "../types/CEFRLevel";
 
 class CEFRLevelService {
     public async findAll() {
@@ -16,13 +17,7 @@ class CEFRLevelService {
         }
         return level;
     }
-    public async create(
-        data: {
-            code: string;
-            name: string;
-            description: string;
-        }
-    ) {
+    public async create(data: CEFRLevelData) {
         const existedLevel = await CEFRLevelRepository.findByCode(data.code);
         if (existedLevel) {
             throw new ApiError(
@@ -34,11 +29,7 @@ class CEFRLevelService {
     }
     public async update(
         id: string,
-        data: {
-            code: string;
-            name: string;
-            description: string;
-        }
+        data: Partial<CEFRLevelData>
     ) {
         const existedLevel = await CEFRLevelRepository.findById(id);
         if (!existedLevel) {
@@ -47,14 +38,26 @@ class CEFRLevelService {
                 "CEFR Level not found"
             );
         }
-        const levelWithSameCode = await CEFRLevelRepository.findByCode(data.code);
-        if (levelWithSameCode && levelWithSameCode.id !== existedLevel.id) {
-            throw new ApiError(
-                409,
-                "CEFR Level code already exists"
-            );
+        if (data.code) {
+            const levelWithSameCode = await CEFRLevelRepository.findByCode(data.code);
+            if (levelWithSameCode && levelWithSameCode.id !== existedLevel.id) {
+                throw new ApiError(
+                    409,
+                    "CEFR Level code already exists"
+                );
+            }
         }
         return await CEFRLevelRepository.update(id, data);
+    }
+    public async delete(id: string) {
+        const existedLevel = await CEFRLevelRepository.findById(id);
+        if (!existedLevel) {
+            throw new ApiError(
+                404,
+                "CEFR Level not found"
+            );
+        }
+        return await CEFRLevelRepository.delete(id);
     }
 }
 

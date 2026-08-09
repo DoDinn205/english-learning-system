@@ -64,7 +64,7 @@ class CEFRLevelController {
                     "Invalid CEFR Level id"
                 );
             }
-            const { 
+            const {
                 code,
                 name,
                 description
@@ -78,6 +78,23 @@ class CEFRLevelController {
                 res,
                 level,
                 "Update CEFR Level successfully",
+            );
+        }
+    );
+    public delete = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const id = req.params.id;
+            if (Array.isArray(id)) {
+                throw new ApiError(
+                    400,
+                    "Invalid CEFR Level id"
+                );
+            }
+            await CEFRLevelService.delete(id);
+            return ApiResponse.success(
+                res,
+                null,
+                "Delete CEFR Level successfully",
             );
         }
     )

@@ -1,4 +1,5 @@
 import prisma from "../config/Prisma";
+import { CEFRLevelData } from "../types/CEFRLevel";
 
 class CEFRLevelRepository {
     public async findAll() {
@@ -22,32 +23,30 @@ class CEFRLevelRepository {
             }
         });
     }
-    public async create(
-        data: {
-            code: string;
-            name: string;
-            description: string;
-        }
-    ) {
+    public async create(data: CEFRLevelData) {
         return prisma.cEFRLevel.create({
             data
         });
     }
     public async update(
-        id:string,
-        data:{
-            code:string;
-            name:string;
-            description:string;
-        }
-    ){
+        id: string,
+        data: Partial<CEFRLevelData>
+    ) {
         return prisma.cEFRLevel.update({
-            where:{
+            where: {
                 id
             },
             data
         });
     }
+    public async delete(id: string) {
+        return prisma.cEFRLevel.delete({
+            where: {
+                id
+            }
+        });
+    }
 }
+
 
 export default new CEFRLevelRepository();
