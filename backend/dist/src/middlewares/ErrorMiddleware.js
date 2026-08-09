@@ -8,7 +8,8 @@ const ErrorMiddleware = (error, req, res, next) => {
     if (error instanceof ApiError_1.default) {
         return res.status(error.statusCode).json({
             success: false,
-            message: error.message
+            message: error.message,
+            errors: error.errors
         });
     }
     console.error(error);
