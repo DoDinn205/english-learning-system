@@ -31,6 +31,16 @@ class RankService {
                 "minXP must be smaller than maxXP"
             );
         }
+        const rankWithOverlap = await RankRepository.findOverlap(
+            data.minXP,
+            data.maxXP
+        );
+        if (rankWithOverlap) {
+            throw new ApiError(
+                409,
+                "Rank XP range overlaps with an existing rank"
+            );
+        }
         return await RankRepository.create(data);
     }
     public async update(
@@ -60,6 +70,17 @@ class RankService {
                 400,
                 "minXP must be smaller than maxXP"
             );
+        }
+        const rankWithOverlap = await RankRepository.findOverlap(
+            finalMinXP,
+            finalMaxXP,
+            id
+        );
+        if (rankWithOverlap) {
+            throw new ApiError(
+                409,
+                "Rank XP range overlaps with an existing rank"
+            )
         }
         return await RankRepository.update(id, data);
     }
