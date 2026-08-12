@@ -46,5 +46,22 @@ class RankRepository {
             }
         });
     }
+    async findOverlap(newMinXP, newMaxXP, excludeId) {
+        return Prisma_1.default.rank.findFirst({
+            where: {
+                maxXP: {
+                    gte: newMinXP
+                },
+                minXP: {
+                    lte: newMaxXP
+                },
+                ...(excludeId ? {
+                    id: {
+                        not: excludeId
+                    }
+                } : {})
+            }
+        });
+    }
 }
 exports.default = new RankRepository();
