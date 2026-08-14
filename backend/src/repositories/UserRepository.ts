@@ -6,6 +6,18 @@ class UserRepository {
         return prisma.user.findMany({
             orderBy: {
                 createdAt: "desc"
+            },
+            select: {
+                id: true,
+                roleId: true,
+                rankId: true,
+                avatarMediaId: true,
+                fullName: true,
+                email: true,
+                totalXP: true,
+                status: true,
+                createdAt: true,
+                updatedAt: true
             }
         });
     }
@@ -13,6 +25,18 @@ class UserRepository {
         return prisma.user.findUnique({
             where: {
                 id
+            },
+            select: {
+                id: true,
+                roleId: true,
+                rankId: true,
+                avatarMediaId: true,
+                fullName: true,
+                email: true,
+                totalXP: true,
+                status: true,
+                createdAt: true,
+                updatedAt: true
             }
         });
     }
@@ -25,7 +49,19 @@ class UserRepository {
     }
     public async create(data: UserData) {
         return prisma.user.create({
-            data
+            data,
+            select: {
+                id: true,
+                roleId: true,
+                rankId: true,
+                avatarMediaId: true,
+                fullName: true,
+                email: true,
+                totalXP: true,
+                status: true,
+                createdAt: true,
+                updatedAt: true
+            }
         });
     }
     public async update(
@@ -36,7 +72,19 @@ class UserRepository {
             where: {
                 id
             },
-            data
+            data,
+            select: {
+                id: true,
+                roleId: true,
+                rankId: true,
+                avatarMediaId: true,
+                fullName: true,
+                email: true,
+                totalXP: true,
+                status: true,
+                createdAt: true,
+                updatedAt: true
+            }
         });
     }
     public async delete(id: string) {

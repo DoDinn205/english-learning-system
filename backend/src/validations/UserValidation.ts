@@ -8,7 +8,6 @@ export const createUserSchema = z.object({
     fullName: z.string().min(1),
     email: z.email(),
     password: z.string().min(6),
-    totalXP: z.number().int().optional(),
     status: z.enum(UserStatus).optional()
 });
 

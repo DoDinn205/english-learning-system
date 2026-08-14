@@ -62,8 +62,7 @@ class RankController {
             return ApiResponse.success(
                 res,
                 rank,
-                "Update Rank successfully",
-
+                "Update Rank successfully"
             );
         }
     );
@@ -80,7 +79,7 @@ class RankController {
             return ApiResponse.success(
                 res,
                 null,
-                "Delete Rank successfully",
+                "Delete Rank successfully"
             );
         }
     );

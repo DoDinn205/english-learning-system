@@ -2,12 +2,11 @@ import { UserStatus } from "@prisma/client";
 
 export interface CreateUserDto {
     roleId: string;
-    rankId?: string;
-    avatarMediaId?: string;
+    rankId?: string | null;
+    avatarMediaId?: string | null;
     fullName: string;
     email: string;
     password: string;
-    totalXP?: number;
     status?: UserStatus;
 }
 
