@@ -31,7 +31,7 @@ class RoleController {
             return ApiResponse.success(
                 res,
                 role,
-                "Get Roles successfully"
+                "Get Role successfully"
             );
         }
     );

@@ -46,7 +46,7 @@ model Role {
 
 model Media {
   id        String   @id @default(uuid())
-  fileName  String
+  fileName  String 
   fileUrl   String
   mimeType  String
   fileSize  Int

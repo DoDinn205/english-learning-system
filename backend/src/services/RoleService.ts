@@ -51,8 +51,6 @@ class RoleService {
 
             }
         }
-
-
         return await RoleRepository.update(id, data);
     }
     public async delete(id: string) {
