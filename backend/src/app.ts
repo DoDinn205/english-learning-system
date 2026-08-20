@@ -7,6 +7,7 @@ import ErrorMiddleware from "./middlewares/ErrorMiddleware";
 import cEFRLevelRouter from "./routes/CEFRLevelRoute";
 import rankRouter from "./routes/RankRoute";
 import userRouter from "./routes/UserRoute";
+import roleRouter from "./routes/RoleRoute";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use("/api/health", healthRouter);
 app.use("/api/cefr-levels", cEFRLevelRouter);
 app.use("/api/ranks", rankRouter);
 app.use("/api/users", userRouter);
+app.use("/api/roles",roleRouter);
 
 
 app.use(ErrorMiddleware);
