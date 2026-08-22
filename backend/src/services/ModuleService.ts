@@ -1,4 +1,4 @@
- import ModuleRepository from "../repositories/ModuleRepository";
+import ModuleRepository from "../repositories/ModuleRepository";
 import CourseRepository from "../repositories/CourseRepository";
 import ApiError from "../common/ApiError";
 import { ModuleData } from "../types/Module";
