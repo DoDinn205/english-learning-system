@@ -10,6 +10,7 @@ import userRouter from "./routes/UserRoute";
 import roleRouter from "./routes/RoleRoute";
 import mediaRouter from "./routes/MediaRoute";
 import courseRouter from "./routes/CourseRoute";
+import moduleRouter from "./routes/ModuleRoute";
 
 const app = express();
 
@@ -22,7 +23,8 @@ app.use("/api/ranks", rankRouter);
 app.use("/api/users", userRouter);
 app.use("/api/roles", roleRouter);
 app.use("/api/media", mediaRouter);
-app.use("/api/courses",courseRouter);
+app.use("/api/courses", courseRouter);
+app.use("/api/modules", moduleRouter);
 
 
 app.use(ErrorMiddleware);
