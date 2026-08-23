@@ -205,6 +205,8 @@ model Vocabulary {
   image  Media? @relation("VocabularyImage", fields: [imageId], references: [id])
 
   userVocabularies UserVocabulary[]
+
+  @@unique([lessonId, word])
 }
 
 model Grammar {

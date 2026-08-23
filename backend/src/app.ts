@@ -12,6 +12,7 @@ import mediaRouter from "./routes/MediaRoute";
 import courseRouter from "./routes/CourseRoute";
 import moduleRouter from "./routes/ModuleRoute";
 import lessonRouter from "./routes/LessonRoute";
+import vocabularyRouter from "./routes/VocabularyRoute";
 
 const app = express();
 
@@ -26,7 +27,8 @@ app.use("/api/roles", roleRouter);
 app.use("/api/media", mediaRouter);
 app.use("/api/courses", courseRouter);
 app.use("/api/modules", moduleRouter);
-app.use("/api/lessons",lessonRouter);
+app.use("/api/lessons", lessonRouter);
+app.use("/api/vocabularies", vocabularyRouter);
 
 
 app.use(ErrorMiddleware);
