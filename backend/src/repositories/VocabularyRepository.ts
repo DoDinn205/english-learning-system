@@ -16,6 +16,19 @@ class VocabularyRepository {
             }
         });
     }
+    public async findByLessonAndWord(
+        lessonId: string,
+        word: string
+    ) {
+        return prisma.vocabulary.findUnique({
+            where: {
+                lessonId_word: {
+                    lessonId,
+                    word
+                }
+            }
+        });
+    }
     public async create(data: VocabularyData) {
         return prisma.vocabulary.create({
             data

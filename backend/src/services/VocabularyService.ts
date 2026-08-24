@@ -27,6 +27,16 @@ class VocabularyService {
                 "Lesson not found"
             );
         }
+        const existedVocabulary = await VocabularyRepository.findByLessonAndWord(
+            data.lessonId,
+            data.word
+        );
+        if (existedVocabulary) {
+            throw new ApiError(
+                409,
+                "Vocabulary already exists in this lesson"
+            );
+        }
         if (data.imageId) {
             const existedMedia =
                 await MediaRepository.findById(data.imageId);
@@ -56,6 +66,17 @@ class VocabularyService {
                 throw new ApiError(
                     404,
                     "Lesson not found"
+                );
+            }
+        }
+        if (data.lessonId || data.word) {
+            const lessonId = data.lessonId ?? existedVocabulary.lessonId;
+            const word = data.word ?? existedVocabulary.word;
+            const vocabularyWithSameWord = await VocabularyRepository.findByLessonAndWord(lessonId, word);
+            if (vocabularyWithSameWord && vocabularyWithSameWord.id !== existedVocabulary.id) {
+                throw new ApiError(
+                    409,
+                    "Vocabulary already exists in this lesson"
                 );
             }
         }

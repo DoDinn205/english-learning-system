@@ -26,6 +26,16 @@ class LessonService {
                 "Module not found"
             );
         }
+        const existedLesson = await LessonRepository.findByModuleAndOrderIndex(
+            data.moduleId,
+            data.orderIndex
+        );
+        if (existedLesson) {
+            throw new ApiError(
+                409,
+                "Lesson order index already exists in this module"
+            );
+        }
         return await LessonRepository.create(data);
     }
     public async update(
@@ -45,6 +55,23 @@ class LessonService {
                 throw new ApiError(
                     404,
                     "Module not found"
+                );
+            }
+        }
+        if (
+            data.moduleId ||
+            data.orderIndex !== undefined
+        ) {
+            const moduleId = data.moduleId ?? existedLesson.moduleId;
+            const orderIndex = data.orderIndex ?? existedLesson.orderIndex;
+            const lessonWithSameOrder = await LessonRepository.findByModuleAndOrderIndex(moduleId, orderIndex);
+            if (
+                lessonWithSameOrder &&
+                lessonWithSameOrder.id !== existedLesson.id
+            ) {
+                throw new ApiError(
+                    409,
+                    "Lesson order index already exists in this module"
                 );
             }
         }

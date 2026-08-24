@@ -23,6 +23,10 @@ class ModuleService {
         if (!existedCourse) {
             throw new ApiError_1.default(404, "Course not found");
         }
+        const existedModule = await ModuleRepository_1.default.findByCourseAndOrderIndex(data.courseId, data.orderIndex);
+        if (existedModule) {
+            throw new ApiError_1.default(409, "Module order index already exists in this course");
+        }
         return await ModuleRepository_1.default.create(data);
     }
     async update(id, data) {
@@ -34,6 +38,15 @@ class ModuleService {
             const existedCourse = await CourseRepository_1.default.findById(data.courseId);
             if (!existedCourse) {
                 throw new ApiError_1.default(404, "Course not found");
+            }
+        }
+        if (data.courseId || data.orderIndex !== undefined) {
+            const courseId = data.courseId ?? existedModule.courseId;
+            const orderIndex = data.orderIndex ?? existedModule.orderIndex;
+            const moduleWithSameOrder = await ModuleRepository_1.default.findByCourseAndOrderIndex(courseId, orderIndex);
+            if (moduleWithSameOrder &&
+                moduleWithSameOrder.id !== existedModule.id) {
+                throw new ApiError_1.default(409, "Module order index already exists in this course");
             }
         }
         return await ModuleRepository_1.default.update(id, data);

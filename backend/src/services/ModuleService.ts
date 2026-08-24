@@ -26,6 +26,16 @@ class ModuleService {
                 "Course not found"
             );
         }
+        const existedModule = await ModuleRepository.findByCourseAndOrderIndex(
+            data.courseId,
+            data.orderIndex
+        );
+        if (existedModule) {
+            throw new ApiError(
+                409,
+                "Module order index already exists in this course"
+            );
+        }
         return await ModuleRepository.create(data);
     }
     public async update(
@@ -45,6 +55,20 @@ class ModuleService {
                 throw new ApiError(
                     404,
                     "Course not found"
+                );
+            }
+        }
+        if (data.courseId || data.orderIndex !== undefined) {
+            const courseId = data.courseId ?? existedModule.courseId;
+            const orderIndex = data.orderIndex ?? existedModule.orderIndex;
+            const moduleWithSameOrder = await ModuleRepository.findByCourseAndOrderIndex(courseId, orderIndex);
+            if (
+                moduleWithSameOrder &&
+                moduleWithSameOrder.id !== existedModule.id
+            ) {
+                throw new ApiError(
+                    409,
+                    "Module order index already exists in this course"
                 );
             }
         }

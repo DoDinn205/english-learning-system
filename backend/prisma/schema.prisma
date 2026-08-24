@@ -154,6 +154,8 @@ model Module {
   course Course @relation(fields: [courseId], references: [id])
 
   lessons Lesson[]
+
+  @@unique([courseId, orderIndex])
 }
 
 model Lesson {
@@ -181,6 +183,8 @@ model Lesson {
 
   progresses  UserLessonProgress[]
   xpHistories XPHistory[]
+
+  @@unique([moduleId, orderIndex])
 }
 
 model Vocabulary {

@@ -16,6 +16,19 @@ class ModuleRepository {
             }
         });
     }
+    public async findByCourseAndOrderIndex(
+        courseId: string,
+        orderIndex: number
+    ) {
+        return prisma.module.findUnique({
+            where: {
+                courseId_orderIndex: {
+                    courseId,
+                    orderIndex
+                }
+            }
+        });
+    }
     public async create(data: ModuleData) {
         return prisma.module.create({
             data
