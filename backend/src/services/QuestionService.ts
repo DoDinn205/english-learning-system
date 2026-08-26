@@ -1,5 +1,6 @@
 import QuestionRepository from "../repositories/QuestionRepository";
 import QuizRepository from "../repositories/QuizRepository";
+import AnswerRepository from "../repositories/AnswerRepository";
 import ApiError from "../common/ApiError";
 import { QuestionData } from "../types/Question";
 
@@ -26,6 +27,12 @@ class QuestionService {
                 "Quiz not found"
             );
         }
+        if (existedQuiz.isPublished) {
+            throw new ApiError(
+                409,
+                "Cannot create a question in a published quiz"
+            );
+        }
         const existedQuestion = await QuestionRepository.findByQuizAndOrderIndex(
             data.quizId,
             data.orderIndex
@@ -49,12 +56,31 @@ class QuestionService {
                 "Question not found"
             );
         }
+        const currentQuiz = await QuizRepository.findById(existedQuestion.quizId);
+        if (!currentQuiz) {
+            throw new ApiError(
+                404,
+                "Quiz not found"
+            );
+        }
+        if (currentQuiz.isPublished) {
+            throw new ApiError(
+                409,
+                "Cannot update a question in a published quiz"
+            );
+        }
         if (data.quizId) {
-            const existedQuiz = await QuizRepository.findById(data.quizId);
-            if (!existedQuiz) {
+            const targetQuiz = await QuizRepository.findById(data.quizId);
+            if (!targetQuiz) {
                 throw new ApiError(
                     404,
                     "Quiz not found"
+                );
+            }
+            if (targetQuiz.isPublished) {
+                throw new ApiError(
+                    409,
+                    "Cannot move a question to a published quiz"
                 );
             }
         }
@@ -78,6 +104,19 @@ class QuestionService {
                 );
             }
         }
+        if (data.questionType) {
+            const answers = await AnswerRepository.findByQuestionId(id);
+            const correctAnswerCount = answers.filter(answer => answer.isCorrect).length;
+            if (
+                data.questionType === "SINGLE_CHOICE" &&
+                correctAnswerCount > 1
+            ) {
+                throw new ApiError(
+                    409,
+                    "Cannot change question to SINGLE_CHOICE because it has multiple correct answers"
+                );
+            }
+        }
         return await QuestionRepository.update(
             id,
             data
@@ -89,6 +128,19 @@ class QuestionService {
             throw new ApiError(
                 404,
                 "Question not found"
+            );
+        }
+        const existedQuiz = await QuizRepository.findById(existedQuestion.quizId);
+        if (!existedQuiz) {
+            throw new ApiError(
+                404,
+                "Quiz not found"
+            );
+        }
+        if (existedQuiz.isPublished) {
+            throw new ApiError(
+                409,
+                "Cannot delete a question in a published quiz"
             );
         }
         return await QuestionRepository.delete(id);

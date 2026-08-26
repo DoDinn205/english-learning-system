@@ -34,6 +34,16 @@ class QuestionRepository {
             }
         });
     }
+    public async findByQuizId(quizId: string) {
+        return prisma.question.findMany({
+            where: {
+                quizId
+            },
+            orderBy: {
+                orderIndex: "asc"
+            }
+        });
+    }
     public async create(data: QuestionData) {
         return prisma.question.create({
             data
@@ -48,6 +58,26 @@ class QuestionRepository {
                 id
             },
             data
+        });
+    } public async publish(id: string) {
+        return prisma.quiz.update({
+            where: {
+                id
+            },
+            data: {
+                isPublished: true
+            }
+        });
+    }
+
+    public async unpublish(id: string) {
+        return prisma.quiz.update({
+            where: {
+                id
+            },
+            data: {
+                isPublished: false
+            }
         });
     }
     public async delete(id: string) {

@@ -16,6 +16,63 @@ class QuizRepository {
             }
         });
     }
+    public async findDetailById(id: string) {
+        return prisma.quiz.findUnique({
+            where: {
+                id
+            },
+            include: {
+                questions: {
+                    orderBy: {
+                        orderIndex: "asc"
+                    },
+                    include: {
+                        answers: {
+                            orderBy: {
+                                orderIndex: "asc"
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    public async findStudentDetailById(id: string) {
+        return prisma.quiz.findFirst({
+            where: {
+                id,
+                isPublished: true
+            },
+            select: {
+                id: true,
+                lessonId: true,
+                title: true,
+                description: true,
+                passingScore: true,
+                questions: {
+                    orderBy: {
+                        orderIndex: "asc"
+                    },
+                    select: {
+                        id: true,
+                        content: true,
+                        questionType: true,
+                        orderIndex: true,
+                        answers: {
+                            orderBy: {
+                                orderIndex: "asc"
+                            },
+                            select: {
+                                id: true,
+                                content: true,
+                                orderIndex: true
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
     public async create(data: QuizData) {
         return prisma.quiz.create({
             data
@@ -30,6 +87,26 @@ class QuizRepository {
                 id
             },
             data
+        });
+    }
+    public async publish(id: string) {
+        return prisma.quiz.update({
+            where: {
+                id
+            },
+            data: {
+                isPublished: true
+            }
+        });
+    }
+    public async unpublish(id: string) {
+        return prisma.quiz.update({
+            where: {
+                id
+            },
+            data: {
+                isPublished: false
+            }
         });
     }
     public async delete(id: string) {

@@ -21,6 +21,16 @@ class AnswerRepository {
             }
         });
     }
+    public async findByQuestionId(questionId: string) {
+        return prisma.answer.findMany({
+            where: {
+                questionId
+            },
+            orderBy: {
+                orderIndex: "asc"
+            }
+        });
+    }
     public async findByQuestionAndOrderIndex(
         questionId: string,
         orderIndex: number

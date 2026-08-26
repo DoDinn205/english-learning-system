@@ -35,6 +35,40 @@ class QuizController {
             );
         }
     );
+    public getDetailById = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const id = req.params.id;
+            if (Array.isArray(id)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Quiz id"
+                );
+            }
+            const quiz = await QuizService.findDetailById(id);
+            return ApiResponse.success(
+                res,
+                quiz,
+                "Get Quiz detail successfully"
+            );
+        }
+    )
+    public getStudentDetailById = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const id = req.params.id;
+            if (Array.isArray(id)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Quiz id"
+                );
+            }
+            const quiz = await QuizService.findStudentDetailById(id);
+            return ApiResponse.success(
+                res,
+                quiz,
+                "Get Student Quiz detail successfully"
+            );
+        }
+    )
     public create = AsyncHandler(
         async (req: Request, res: Response) => {
             const data: CreateQuizDto = req.body;
@@ -65,6 +99,40 @@ class QuizController {
             );
         }
     );
+    public publish = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const id = req.params.id;
+            if (Array.isArray(id)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Quiz id"
+                );
+            }
+            const quiz = await QuizService.publish(id);
+            return ApiResponse.success(
+                res,
+                quiz,
+                "Publish Quiz successfully"
+            );
+        }
+    );
+    public unpublish = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const id = req.params.id;
+            if (Array.isArray(id)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Quiz id"
+                );
+            }
+            const quiz = await QuizService.unpublish(id);
+            return ApiResponse.success(
+                res,
+                quiz,
+                "Unpublish Quiz successfully"
+            );
+        }
+    )
     public delete = AsyncHandler(
         async (req: Request, res: Response) => {
             const id = req.params.id;
