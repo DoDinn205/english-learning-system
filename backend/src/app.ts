@@ -14,6 +14,7 @@ import moduleRouter from "./routes/ModuleRoute";
 import lessonRouter from "./routes/LessonRoute";
 import vocabularyRouter from "./routes/VocabularyRoute";
 import grammarRouter from "./routes/GrammarRoute";
+import quizRouter from "./routes/QuizRoute";
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.use("/api/modules", moduleRouter);
 app.use("/api/lessons", lessonRouter);
 app.use("/api/vocabularies", vocabularyRouter);
 app.use("/api/grammars", grammarRouter);
+app.use("/api/quizzes",quizRouter);
 
 
 app.use(ErrorMiddleware);
