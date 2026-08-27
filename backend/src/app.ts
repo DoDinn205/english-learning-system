@@ -20,6 +20,7 @@ import answerRouter from "./routes/AnswerRoute";
 import authRouter from "./routes/AuthRoute";
 import quizAttemptRouter from "./routes/QuizAttemptRoute";
 import enrollmentRouter from "./routes/EnrollmentRoute";
+import userLessonProgressRouter from "./routes/UserLessonProgressRoute";
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use("/api/answers", answerRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/quiz-attempts", quizAttemptRouter);
 app.use("/api/enrollments", enrollmentRouter);
+app.use("/api/lesson-progress", userLessonProgressRouter);
 
 
 app.use(ErrorMiddleware);
