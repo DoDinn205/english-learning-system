@@ -17,6 +17,8 @@ import grammarRouter from "./routes/GrammarRoute";
 import quizRouter from "./routes/QuizRoute";
 import questionRouter from "./routes/QuestionRoute";
 import answerRouter from "./routes/AnswerRoute";
+import authRouter from "./routes/AuthRoute";
+import quizAttemptRouter from "./routes/QuizAttemptRoute";
 
 const app = express();
 
@@ -37,6 +39,8 @@ app.use("/api/grammars", grammarRouter);
 app.use("/api/quizzes", quizRouter);
 app.use("/api/questions", questionRouter);
 app.use("/api/answers", answerRouter);
+app.use("/api/auth", authRouter);
+app.use("/api/quiz-attempts",quizAttemptRouter);
 
 
 app.use(ErrorMiddleware);

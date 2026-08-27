@@ -44,6 +44,9 @@ class UserRepository {
         return prisma.user.findUnique({
             where: {
                 email
+            },
+            include: {
+                role: true
             }
         });
     }

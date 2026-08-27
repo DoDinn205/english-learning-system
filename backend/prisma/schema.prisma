@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -42,7 +41,7 @@ model Role {
 
 model Media {
   id        String   @id @default(uuid())
-  fileName  String 
+  fileName  String
   fileUrl   String
   mimeType  String
   fileSize  Int
@@ -276,6 +275,8 @@ model Question {
 
   answers Answer[]
 
+  attemptAnswers QuizAttemptAnswer[]
+
   @@unique([quizId, orderIndex])
 }
 
@@ -294,6 +295,8 @@ model Answer {
   updatedAt DateTime @updatedAt
 
   question Question @relation(fields: [questionId], references: [id])
+
+  selectedAttemptAnswers QuizAttemptSelectedAnswer[]
 
   @@unique([questionId, orderIndex])
 }
@@ -358,7 +361,7 @@ model QuizAttempt {
   userId String
   quizId String
 
-  score Int
+  score Int @default(0)
 
   startedAt DateTime @default(now())
 
@@ -373,7 +376,39 @@ model QuizAttempt {
   user User @relation(fields: [userId], references: [id])
   quiz Quiz @relation(fields: [quizId], references: [id])
 
+  attemptAnswers QuizAttemptAnswer[]
+
   @@unique([userId, quizId, attemptNumber])
+}
+
+model QuizAttemptAnswer {
+  id String @id @default(uuid())
+
+  attemptId  String
+  questionId String
+
+  createdAt DateTime @default(now())
+
+  attempt QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  selectedAnswers QuizAttemptSelectedAnswer[]
+
+  @@unique([attemptId, questionId])
+}
+
+model QuizAttemptSelectedAnswer {
+  id String @id @default(uuid())
+
+  attemptAnswerId String
+  answerId        String
+
+  attemptAnswer QuizAttemptAnswer @relation(fields: [attemptAnswerId], references: [id], onDelete: Cascade)
+
+  answer Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptAnswerId, answerId])
 }
 
 model XPHistory {
