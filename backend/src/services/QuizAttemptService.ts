@@ -1,5 +1,6 @@
 import QuizAttemptRepository from "../repositories/QuizAttemptRepository";
 import QuizRepository from "../repositories/QuizRepository";
+import { SubmitQuizAttemptDto } from "../dtos/QuizAttemptDto";
 import ApiError from "../common/ApiError";
 
 class QuizAttemptService {
@@ -37,6 +38,100 @@ class QuizAttemptService {
             score: 0,
             attemptNumber
         });
+    }
+    public async submit(
+        userId: string,
+        attemptId: string,
+        data: SubmitQuizAttemptDto
+    ) {
+        const attempt = await QuizAttemptRepository.findByIdAndUser(
+            attemptId,
+            userId
+        );
+        if (!attempt) {
+            throw new ApiError(
+                404,
+                "Quiz attempt not found"
+            );
+        }
+        if (attempt.submittedAt) {
+            throw new ApiError(
+                409,
+                "Quiz attempt has already been submitted"
+            );
+        }
+        const quiz = await QuizRepository.findDetailById(attempt.quizId);
+        if (!quiz) {
+            throw new ApiError(
+                404,
+                "Quiz not found"
+            );
+        }
+        let correctQuestionCount = 0;
+        for (const submittedAnswer of data.answers) {
+            const question = quiz.questions.find(
+                question =>
+                    question.id === submittedAnswer.questionId
+            );
+            if (!question) {
+                throw new ApiError(
+                    400,
+                    "Question does not belong to this quiz"
+                );
+            }
+            const selectedAnswers = question.answers.filter(
+                answer =>
+                    submittedAnswer.answerIds.includes(
+                        answer.id
+                    )
+            );
+            if (
+                selectedAnswers.length !== submittedAnswer.answerIds.length
+            ) {
+                throw new ApiError(
+                    400,
+                    "Invalid answer for this question"
+                );
+            }
+            if (
+                question.questionType === "SINGLE_CHOICE" &&
+                submittedAnswer.answerIds.length !== 1
+            ) {
+                throw new ApiError(
+                    400,
+                    "SINGLE_CHOICE question must have exactly one answer"
+                );
+            }
+            const attemptAnswer = await QuizAttemptRepository.createAttemptAnswer(
+                attempt.id,
+                question.id
+            );
+            for (const selectedAnswer of selectedAnswers) {
+                await QuizAttemptRepository.createSelectedAnswer(
+                    attemptAnswer.id,
+                    selectedAnswer.id
+                );
+            } 
+            const correctAnswerIds = question.answers
+                .filter(answer => answer.isCorrect)
+                .map(answer => answer.id);
+            const selectedAnswerIds = submittedAnswer.answerIds;
+            const isCorrect = correctAnswerIds.length === selectedAnswerIds.length &&
+                correctAnswerIds.every(
+                    answerId => selectedAnswerIds.includes(answerId)
+                );
+            if (isCorrect) {
+                correctQuestionCount++;
+            }
+        }
+        const totalQuestions = quiz.questions.length;
+        const score = totalQuestions > 0 ? Math.round(
+            (correctQuestionCount / totalQuestions) * 100
+        ) : 0;
+        return await QuizAttemptRepository.submit(
+            attempt.id,
+            score
+        );
     }
 }
 

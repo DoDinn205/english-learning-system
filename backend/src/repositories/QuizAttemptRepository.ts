@@ -48,6 +48,53 @@ class QuizAttemptRepository {
             }
         });
     }
+    public async findByIdAndUser(
+        id: string,
+        userId: string
+    ) {
+        return prisma.quizAttempt.findFirst({
+            where: {
+                id,
+                userId
+            }
+        });
+    }
+    public async createAttemptAnswer(
+        attemptId: string,
+        questionId: string
+    ) {
+        return prisma.quizAttemptAnswer.create({
+            data: {
+                attemptId,
+                questionId
+            }
+        });
+    }
+    public async createSelectedAnswer(
+        attemptAnswerId: string,
+        answerId: string
+    ) {
+        return prisma.quizAttemptSelectedAnswer.create({
+            data: {
+                attemptAnswerId,
+                answerId
+            }
+        });
+    }
+    public async submit(
+        id: string,
+        score: number
+    ) {
+        return prisma.quizAttempt.update({
+            where: {
+                id
+            },
+            data: {
+                score,
+                submittedAt: new Date()
+            }
+        });
+    }
 }
 
 export default new QuizAttemptRepository();

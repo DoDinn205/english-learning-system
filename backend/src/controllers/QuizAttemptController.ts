@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { StartQuizAttemptDto } from "../dtos/QuizAttemptDto";
+import { StartQuizAttemptDto, SubmitQuizAttemptDto } from "../dtos/QuizAttemptDto";
 
 import AsyncHandler from "../utils/AsyncHandler";
 import ApiResponse from "../common/ApiResponse";
@@ -26,6 +26,35 @@ class QuizAttemptController {
                 attempt,
                 "Start Quiz Attempt successfully",
                 201
+            );
+        }
+    );
+    public submit = AsyncHandler(
+        async (req: Request, res: Response) => {
+            if (!req.user) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
+            const userId = req.user.userId;
+            const attemptId = req.params.id;
+            if (Array.isArray(attemptId)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Quiz Attempt id"
+                );
+            }
+            const data: SubmitQuizAttemptDto = req.body;
+            const result = await QuizAttemptService.submit(
+                userId,
+                attemptId,
+                data
+            );
+            return ApiResponse.success(
+                res,
+                result,
+                "Submit Quiz successfully"
             );
         }
     );
