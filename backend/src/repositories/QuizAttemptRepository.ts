@@ -95,6 +95,57 @@ class QuizAttemptRepository {
             }
         });
     }
+    public async findDetailByIdAndUser(
+        id: string,
+        userId: string
+    ) {
+        return prisma.quizAttempt.findFirst({
+            where: {
+                id,
+                userId
+            },
+            include: {
+                attemptAnswers: {
+                    include: {
+                        question: {
+                            include: {
+                                answers: {
+                                    orderBy: {
+                                        orderIndex: "asc"
+                                    }
+                                }
+                            }
+                        },
+                        selectedAnswers: {
+                            include: {
+                                answer: true
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    public async findAllByUser(userId: string) {
+        return prisma.quizAttempt.findMany({
+            where: {
+                userId
+            },
+            include: {
+                quiz: {
+                    select: {
+                        id: true,
+                        title: true,
+                        description: true,
+                        passingScore: true
+                    }
+                }
+            },
+            orderBy: {
+                startedAt: "desc"
+            }
+        });
+    }
 }
 
 export default new QuizAttemptRepository();

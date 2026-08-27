@@ -58,6 +58,50 @@ class QuizAttemptController {
             );
         }
     );
+    public getResult = AsyncHandler(
+        async (req: Request, res: Response) => {
+            if (!req.user) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
+            const attemptId = req.params.id;
+            if (Array.isArray(attemptId)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Quiz Attempt id"
+                );
+            }
+            const result = await QuizAttemptService.getResult(
+                req.user.userId,
+                attemptId
+            );
+            return ApiResponse.success(
+                res,
+                result,
+                "Get Quiz Attempt result successfully"
+            );
+        }
+    );
+    public getHistory = AsyncHandler(
+        async (req: Request, res: Response) => {
+            if (!req.user) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
+            const attempts = await QuizAttemptService.getHistory(
+                req.user.userId
+            );
+            return ApiResponse.success(
+                res,
+                attempts,
+                "Get Quiz Attempt history successfully"
+            );
+        }
+    );
 }
 
 export default new QuizAttemptController();
