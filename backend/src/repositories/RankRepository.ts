@@ -67,7 +67,18 @@ class RankRepository {
             }
         });
     }
-
+    public async findByXP(totalXP: number) {
+        return prisma.rank.findFirst({
+            where: {
+                minXP: {
+                    lte: totalXP
+                },
+                maxXP: {
+                    gte: totalXP
+                }
+            }
+        });
+    }
 }
 
 export default new RankRepository();

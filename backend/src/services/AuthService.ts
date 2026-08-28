@@ -44,6 +44,12 @@ class AuthService {
                 "Invalid email or password"
             );
         }
+        if (user.status !== "ACTIVE") {
+            throw new ApiError(
+                403,
+                "User account is not active"
+            );
+        }
         const isPasswordValid = await bcrypt.compare(
             password,
             user.password

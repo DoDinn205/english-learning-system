@@ -23,6 +23,14 @@ class CEFRLevelRepository {
             }
         });
     }
+    public async hasCourses(levelId: string) {
+        const count = await prisma.course.count({
+            where: {
+                levelId
+            }
+        });
+        return count > 0;
+    }
     public async create(data: CEFRLevelData) {
         return prisma.cEFRLevel.create({
             data

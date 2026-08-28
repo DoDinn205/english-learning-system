@@ -80,7 +80,7 @@ class RankService {
             throw new ApiError(
                 409,
                 "Rank XP range overlaps with an existing rank"
-            )
+            );
         }
         return await RankRepository.update(id, data);
     }
@@ -96,4 +96,4 @@ class RankService {
     }
 }
 
-export default new RankService()
+export default new RankService(); 

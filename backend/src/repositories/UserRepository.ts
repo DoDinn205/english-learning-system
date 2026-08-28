@@ -90,10 +90,33 @@ class UserRepository {
             }
         });
     }
+    public async updateRank(
+        userId: string,
+        rankId: string | null
+    ) {
+        return prisma.user.update({
+            where: {
+                id: userId
+            },
+            data: {
+                rankId
+            },
+            select: {
+                id: true,
+                rankId: true,
+                totalXP: true
+            }
+        });
+    }
     public async delete(id: string) {
         return prisma.user.delete({
             where: {
                 id
+            },
+            select: {
+                id: true,
+                fullName: true,
+                email: true
             }
         });
     }

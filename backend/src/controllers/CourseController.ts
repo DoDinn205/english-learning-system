@@ -38,8 +38,17 @@ class CourseController {
     );
     public create = AsyncHandler(
         async (req: Request, res: Response) => {
+            if (!req.user) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
             const data: CreateCourseDto = req.body;
-            const course = await CourseService.create(data);
+            const course = await CourseService.create({
+                ...data,
+                createdBy: req.user.userId
+            });
             return ApiResponse.success(
                 res,
                 course,

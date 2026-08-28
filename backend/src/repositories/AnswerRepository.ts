@@ -1,5 +1,5 @@
 import prisma from "../config/Prisma";
-import { AnswerData } from "../types/Answer";
+import { AnswerData, UpdateAnswerData } from "../types/Answer";
 
 class AnswerRepository {
     public async findAll() {
@@ -51,7 +51,7 @@ class AnswerRepository {
     }
     public async update(
         id: string,
-        data: Partial<AnswerData>
+        data: UpdateAnswerData
     ) {
         return prisma.answer.update({
             where: {

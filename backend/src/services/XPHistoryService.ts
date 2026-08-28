@@ -1,5 +1,7 @@
 import prisma from "../config/Prisma";
 import XPHistoryRepository from "../repositories/XPHistoryRepository";
+import RankRepository from "../repositories/RankRepository";
+import UserRepository from "../repositories/UserRepository";
 
 class XPHistoryService {
     private readonly LESSON_XP = 10;
@@ -12,7 +14,7 @@ class XPHistoryService {
         if (existingXP) {
             return null;
         }
-        return await prisma.$transaction(
+        const result = await prisma.$transaction(
             async (tx) => {
                 const xpHistory = await tx.xPHistory.create({
                     data: {
@@ -22,7 +24,7 @@ class XPHistoryService {
                         reason: "Completed lesson"
                     }
                 });
-                await tx.user.update({
+                const user = await tx.user.update({
                     where: {
                         id: userId
                     },
@@ -30,11 +32,23 @@ class XPHistoryService {
                         totalXP: {
                             increment: this.LESSON_XP
                         }
+                    },
+                    select: {
+                        id: true,
+                        totalXP: true
                     }
                 });
-                return xpHistory;
+                return {
+                    xpHistory,
+                    totalXP: user.totalXP
+                };
             }
         );
+        await this.updateUserRank(
+            userId,
+            result.totalXP
+        );
+        return result.xpHistory;
     }
     public async rewardQuizXP(
         userId: string,
@@ -44,7 +58,7 @@ class XPHistoryService {
         if (existingXP) {
             return null;
         }
-        return await prisma.$transaction(
+        const result = await prisma.$transaction(
             async (tx) => {
                 const xpHistory = await tx.xPHistory.create({
                     data: {
@@ -54,7 +68,7 @@ class XPHistoryService {
                         reason: "Completed quiz"
                     }
                 });
-                await tx.user.update({
+                const user = await tx.user.update({
                     where: {
                         id: userId
                     },
@@ -62,10 +76,32 @@ class XPHistoryService {
                         totalXP: {
                             increment: this.QUIZ_XP
                         }
+                    },
+                    select: {
+                        id: true,
+                        totalXP: true
                     }
                 });
-                return xpHistory;
+                return {
+                    xpHistory,
+                    totalXP: user.totalXP
+                };
             }
+        );
+        await this.updateUserRank(
+            userId,
+            result.totalXP
+        );
+        return result.xpHistory;
+    }
+    private async updateUserRank(
+        userId: string,
+        totalXP: number
+    ) {
+        const rank = await RankRepository.findByXP(totalXP);
+        await UserRepository.updateRank(
+            userId,
+            rank ? rank.id : null
         );
     }
     public async getMyXPHistory(userId: string) {

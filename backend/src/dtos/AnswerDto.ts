@@ -5,7 +5,6 @@ export interface CreateAnswerDto {
     orderIndex: number;
 }
 export interface UpdateAnswerDto {
-    questionId?: string;
     content?: string;
     isCorrect?: boolean;
     orderIndex?: number;

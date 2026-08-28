@@ -6,4 +6,8 @@ export const createAnswerSchema = z.object({
     isCorrect: z.boolean(),
     orderIndex: z.number().int().nonnegative()
 });
-export const updateAnswerSchema = createAnswerSchema.partial();
+export const updateAnswerSchema = z.object({
+    content: z.string().trim().min(1),
+    isCorrect: z.boolean(),
+    orderIndex: z.number().int().nonnegative()
+});

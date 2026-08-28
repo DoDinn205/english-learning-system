@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import { Request, Response } from "express";
 import { RegisterDto, LoginDto } from "../dtos/AuthDto";
 import AsyncHandler from "../utils/AsyncHandler";
 import ApiResponse from "../common/ApiResponse";

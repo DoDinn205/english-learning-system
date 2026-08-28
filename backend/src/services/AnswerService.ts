@@ -2,7 +2,7 @@ import AnswerRepository from "../repositories/AnswerRepository";
 import QuestionRepository from "../repositories/QuestionRepository";
 import QuizRepository from "../repositories/QuizRepository";
 import ApiError from "../common/ApiError";
-import { AnswerData } from "../types/Answer";
+import { AnswerData, UpdateAnswerData } from "../types/Answer";
 
 class AnswerService {
     public async findAll() {
@@ -67,7 +67,7 @@ class AnswerService {
     }
     public async update(
         id: string,
-        data: Partial<AnswerData>
+        data: UpdateAnswerData
     ) {
         const existedAnswer = await AnswerRepository.findById(id);
         if (!existedAnswer) {
@@ -76,59 +76,30 @@ class AnswerService {
                 "Answer not found"
             );
         }
-        const currentQuestion = await QuestionRepository.findById(existedAnswer.questionId);
-        if (!currentQuestion) {
+        const question = await QuestionRepository.findById(existedAnswer.questionId);
+        if (!question) {
             throw new ApiError(
                 404,
                 "Question not found"
             );
         }
-        const currentQuiz = await QuizRepository.findById(currentQuestion.quizId);
-        if (!currentQuiz) {
+        const quiz = await QuizRepository.findById(question.quizId);
+        if (!quiz) {
             throw new ApiError(
                 404,
                 "Quiz not found"
             );
         }
-        if (currentQuiz.isPublished) {
+        if (quiz.isPublished) {
             throw new ApiError(
                 409,
                 "Cannot update an answer in a published quiz"
             );
         }
-        let targetQuestion = currentQuestion;
-        if (data.questionId) {
-            const existedQuestion = await QuestionRepository.findById(data.questionId);
-            if (!existedQuestion) {
-                throw new ApiError(
-                    404,
-                    "Question not found"
-                );
-            }
-            targetQuestion = existedQuestion;
-            const targetQuiz = await QuizRepository.findById(targetQuestion.quizId);
-            if (!targetQuiz) {
-                throw new ApiError(
-                    404,
-                    "Quiz not found"
-                );
-            }
-            if (targetQuiz.isPublished) {
-                throw new ApiError(
-                    409,
-                    "Cannot move an answer to a published quiz"
-                );
-            }
-        }
-        if (
-            data.questionId ||
-            data.orderIndex !== undefined
-        ) {
-            const questionId = data.questionId ?? existedAnswer.questionId;
-            const orderIndex = data.orderIndex ?? existedAnswer.orderIndex;
+        if (data.orderIndex !== undefined) {
             const answerWithSameOrder = await AnswerRepository.findByQuestionAndOrderIndex(
-                questionId,
-                orderIndex
+                existedAnswer.questionId,
+                data.orderIndex
             );
             if (
                 answerWithSameOrder &&
@@ -142,10 +113,10 @@ class AnswerService {
         }
         const finalIsCorrect = data.isCorrect ?? existedAnswer.isCorrect;
         if (
-            targetQuestion.questionType === "SINGLE_CHOICE" &&
+            question.questionType === "SINGLE_CHOICE" &&
             finalIsCorrect
         ) {
-            const answers = await AnswerRepository.findByQuestionId(targetQuestion.id);
+            const answers = await AnswerRepository.findByQuestionId(question.id);
             const correctAnswerExists = answers.some(
                 answer => answer.isCorrect &&
                     answer.id !== existedAnswer.id
@@ -165,6 +136,30 @@ class AnswerService {
             throw new ApiError(
                 404,
                 "Answer not found"
+            );
+        }
+        const question = await QuestionRepository.findById(
+            existedAnswer.questionId
+        );
+        if (!question) {
+            throw new ApiError(
+                404,
+                "Question not found"
+            );
+        }
+        const quiz = await QuizRepository.findById(
+            question.quizId
+        );
+        if (!quiz) {
+            throw new ApiError(
+                404,
+                "Quiz not found"
+            );
+        }
+        if (quiz.isPublished) {
+            throw new ApiError(
+                409,
+                "Cannot delete an answer in a published quiz"
             );
         }
         return await AnswerRepository.delete(id);

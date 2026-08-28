@@ -4,3 +4,8 @@ export interface AnswerData {
     isCorrect: boolean;
     orderIndex: number;
 }
+export interface UpdateAnswerData {
+    content?: string;
+    isCorrect?: boolean;
+    orderIndex?: number;
+}
