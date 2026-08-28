@@ -1,5 +1,6 @@
 import UserLessonProgressRepository from "../repositories/UserLessonProgressRepository";
 import LessonRepository from "../repositories/LessonRepository";
+import XPHistoryService from "./XPHistoryService";
 import ApiError from "../common/ApiError";
 
 class UserLessonProgressService {
@@ -68,7 +69,9 @@ class UserLessonProgressService {
                 "Lesson has already been completed"
             );
         }
-        return await UserLessonProgressRepository.complete(userId, lessonId);
+        const completedProgress = await UserLessonProgressRepository.complete(userId, lessonId);
+        await XPHistoryService.rewardLessonXP(userId, lessonId);
+        return completedProgress;
     }
     public async getMyProgress(userId: string) {
         return await UserLessonProgressRepository.findAllByUser(userId);

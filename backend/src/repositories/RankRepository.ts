@@ -67,6 +67,7 @@ class RankRepository {
             }
         });
     }
+
 }
 
 export default new RankRepository();

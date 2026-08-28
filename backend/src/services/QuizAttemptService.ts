@@ -1,5 +1,6 @@
 import QuizAttemptRepository from "../repositories/QuizAttemptRepository";
 import QuizRepository from "../repositories/QuizRepository";
+import XPHistoryService from "./XPHistoryService";
 import { SubmitQuizAttemptDto } from "../dtos/QuizAttemptDto";
 import ApiError from "../common/ApiError";
 
@@ -128,10 +129,17 @@ class QuizAttemptService {
         const score = totalQuestions > 0 ? Math.round(
             (correctQuestionCount / totalQuestions) * 100
         ) : 0;
-        return await QuizAttemptRepository.submit(
+        const submittedAttempt = await QuizAttemptRepository.submit(
             attempt.id,
             score
         );
+        if (score >= quiz.passingScore) {
+            await XPHistoryService.rewardQuizXP(
+                userId,
+                attempt.quizId
+            );
+        }
+        return submittedAttempt;
     }
     public async getResult(
         userId: string,
