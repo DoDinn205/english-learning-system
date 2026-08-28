@@ -41,6 +41,13 @@ class MediaService {
                 "Media not found"
             );
         }
+        const isUsed = await MediaRepository.isUsed(id);
+        if (isUsed) {
+            throw new ApiError(
+                409,
+                "Cannot delete media because it is being used"
+            );
+        }
         return await MediaRepository.delete(id);
     }
 }

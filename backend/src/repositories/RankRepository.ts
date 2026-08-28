@@ -5,7 +5,7 @@ class RankRepository {
     public async findAll() {
         return prisma.rank.findMany({
             orderBy: {
-                name: "asc"
+                minXP: "asc"
             }
         });
     }

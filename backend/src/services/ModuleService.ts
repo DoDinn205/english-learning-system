@@ -82,6 +82,14 @@ class ModuleService {
                 "Module not found"
             );
         }
+        const hasLessons =
+            await ModuleRepository.hasLessons(id);
+        if (hasLessons) {
+            throw new ApiError(
+                409,
+                "Cannot delete Module because it contains lessons"
+            );
+        }
         return await ModuleRepository.delete(id);
     }
 }

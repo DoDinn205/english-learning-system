@@ -59,26 +59,6 @@ class QuestionRepository {
             },
             data
         });
-    } public async publish(id: string) {
-        return prisma.quiz.update({
-            where: {
-                id
-            },
-            data: {
-                isPublished: true
-            }
-        });
-    }
-
-    public async unpublish(id: string) {
-        return prisma.quiz.update({
-            where: {
-                id
-            },
-            data: {
-                isPublished: false
-            }
-        });
     }
     public async delete(id: string) {
         return prisma.question.delete({

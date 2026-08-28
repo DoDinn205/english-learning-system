@@ -69,7 +69,13 @@ class UserService {
                 "User not found"
             );
         }
-        return await UserRepository.delete(id);
+        if (existedUser.status === "INACTIVE") {
+            throw new ApiError(
+                409,
+                "User is already inactive"
+            );
+        }
+        return await UserRepository.deactivate(id);
     }
 }
 

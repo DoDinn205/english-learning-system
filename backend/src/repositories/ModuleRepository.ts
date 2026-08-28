@@ -29,6 +29,14 @@ class ModuleRepository {
             }
         });
     }
+    public async hasLessons(moduleId: string) {
+        const count = await prisma.lesson.count({
+            where: {
+                moduleId
+            }
+        });
+        return count > 0;
+    }
     public async create(data: ModuleData) {
         return prisma.module.create({
             data

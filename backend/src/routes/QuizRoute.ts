@@ -9,7 +9,7 @@ import QuizController from "../controllers/QuizController";
 const quizRouter = Router();
 quizRouter.get("/", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), QuizController.getAll);
 quizRouter.post("/:id/publish", Authenticate, Authorize("LECTURER", "ADMIN"), QuizController.publish);
-quizRouter.post("/:id/unpublish", Authenticate, Authorize("LECTURR", "ADMIN"), QuizController.unpublish);
+quizRouter.post("/:id/unpublish", Authenticate, Authorize("LECTURER", "ADMIN"), QuizController.unpublish);
 quizRouter.get("/:id/detail", Authenticate, Authorize("LECTURER", "ADMIN"), QuizController.getDetailById);
 quizRouter.get("/:id/student", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), QuizController.getStudentDetailById);
 quizRouter.get("/:id", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), QuizController.getById);

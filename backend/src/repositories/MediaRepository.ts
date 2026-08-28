@@ -16,6 +16,21 @@ class MediaRepository {
             }
         });
     }
+    public async isUsed(id: string) {
+        const [courseCount, grammarCount] = await Promise.all([
+            prisma.course.count({
+                where: {
+                    thumbnailId: id
+                }
+            }),
+            prisma.grammar.count({
+                where: {
+                    imageId: id
+                }
+            })
+        ]);
+        return courseCount > 0 || grammarCount > 0;
+    }
     public async create(data: MediaData) {
         return prisma.media.create({
             data

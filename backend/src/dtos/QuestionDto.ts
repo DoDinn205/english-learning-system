@@ -12,5 +12,5 @@ export interface UpdateQuestionDto {
     content?: string;
     questionType?: QuestionType;
     explanation?: string | null;
-    orderIndex: number;
+    orderIndex?: number;
 }

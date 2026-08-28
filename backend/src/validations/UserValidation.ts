@@ -3,8 +3,8 @@ import { UserStatus } from "@prisma/client";
 
 export const createUserSchema = z.object({
     roleId: z.string(),
-    rankId: z.string().optional(),
-    avatarMediaId: z.string().optional(),
+    rankId: z.string().optional().optional(),
+    avatarMediaId: z.string().optional().optional(),
     fullName: z.string().min(1),
     email: z.email(),
     password: z.string().min(6),

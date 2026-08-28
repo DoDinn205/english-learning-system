@@ -98,15 +98,6 @@ class CourseService {
                 );
             }
         }
-        if (data.createdBy) {
-            const user = await UserRepository.findById(data.createdBy);
-            if (!user) {
-                throw new ApiError(
-                    404,
-                    "User not found"
-                );
-            }
-        }
         if (data.thumbnailId) {
             const media = await MediaRepository.findById(data.thumbnailId);
             if (!media) {

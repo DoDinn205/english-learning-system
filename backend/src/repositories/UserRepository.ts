@@ -108,15 +108,19 @@ class UserRepository {
             }
         });
     }
-    public async delete(id: string) {
-        return prisma.user.delete({
+    public async deactivate(id: string) {
+        return prisma.user.update({
             where: {
                 id
+            },
+            data: {
+                status: "INACTIVE"
             },
             select: {
                 id: true,
                 fullName: true,
-                email: true
+                email: true,
+                status: true
             }
         });
     }

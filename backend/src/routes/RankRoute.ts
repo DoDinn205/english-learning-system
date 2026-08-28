@@ -9,8 +9,8 @@ import RankController from "../controllers/RankController";
 const rankRouter = Router();
 rankRouter.get("/", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), RankController.getAll);
 rankRouter.get("/:id", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), RankController.getById);
-rankRouter.post("/", Authenticate, Authorize("LECTURER", "ADMIN"), validate(createRankSchema), RankController.create);
-rankRouter.put("/:id", Authenticate, Authorize("LECTURER", "ADMIN"), validate(updateRankSchema), RankController.update);
-rankRouter.delete("/:id", Authenticate, Authorize("LECTURER", "ADMIN"), RankController.delete);
+rankRouter.post("/", Authenticate, Authorize("ADMIN"), validate(createRankSchema), RankController.create);
+rankRouter.put("/:id", Authenticate, Authorize("ADMIN"), validate(updateRankSchema), RankController.update);
+rankRouter.delete("/:id", Authenticate, Authorize("ADMIN"), RankController.delete);
 
 export default rankRouter;

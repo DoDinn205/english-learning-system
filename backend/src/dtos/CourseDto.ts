@@ -1,6 +1,5 @@
 export interface CreateCourseDto {
     levelId: string;
-    createdBy: string;
     code: string;
     title: string;
     slug: string;
@@ -10,7 +9,6 @@ export interface CreateCourseDto {
 }
 export interface UpdateCourseDto {
     levelId?: string;
-    createdBy?: string;
     code?: string;
     title?: string;
     slug?: string;
