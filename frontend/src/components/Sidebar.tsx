@@ -9,151 +9,308 @@ function Sidebar() {
     const role = user.role;
 
     return (
-        <div
-            className="border-end bg-white"
-            id="sidebar-wrapper"
-        >
-            <div className="sidebar-heading border-bottom bg-light">
-                English Learning System
+
+        <aside id="sidebar-wrapper">
+
+            {/* Logo */}
+            <div className="sidebar-brand">
+
+                <div className="brand-icon">
+                    <i className="bi bi-mortarboard-fill"></i>
+                </div>
+
+                <div>
+
+                    <div className="brand-title">
+                        English Learning
+                    </div>
+
+                    <div className="brand-subtitle">
+                        SYSTEM
+                    </div>
+
+                </div>
+
             </div>
 
-            <div className="list-group list-group-flush">
 
-                <NavLink
-                    to="/admin"
-                    className="list-group-item list-group-item-action"
-                >
-                    <i className="bi bi-speedometer2 me-2"></i>
-                    Dashboard
-                </NavLink>
+            <div className="sidebar-menu">
+
+                {/* Dashboard */}
+
+                <div className="sidebar-section">
+
+                    <div className="sidebar-section-title">
+                        MAIN MENU
+                    </div>
+
+                    <NavLink
+                        to={
+                            role === "ADMIN"
+                                ? "/admin"
+                                : role === "LECTURER"
+                                    ? "/lecturer"
+                                    : "/student"
+                        }
+                        end
+                        className="sidebar-link"
+                    >
+
+                        <i className="bi bi-grid-1x2-fill"></i>
+
+                        <span>
+                            Dashboard
+                        </span>
+
+                    </NavLink>
+
+                </div>
+
+
+                {/* ADMIN */}
 
                 {role === "ADMIN" && (
-                    <>
-                        <div className="px-3 pt-3 pb-2 text-muted small">
-                            ADMIN MANAGEMENT
+
+                    <div className="sidebar-section">
+
+                        <div className="sidebar-section-title">
+                            ADMINISTRATION
                         </div>
 
                         <NavLink
                             to="/admin/users"
-                            className="list-group-item list-group-item-action"
+                            className="sidebar-link"
                         >
-                            <i className="bi bi-people me-2"></i>
-                            Users
+
+                            <i className="bi bi-people-fill"></i>
+
+                            <span>
+                                Users
+                            </span>
+
                         </NavLink>
+
 
                         <NavLink
                             to="/admin/roles"
-                            className="list-group-item list-group-item-action"
+                            className="sidebar-link"
                         >
-                            <i className="bi bi-person-badge me-2"></i>
-                            Roles
+
+                            <i className="bi bi-shield-lock-fill"></i>
+
+                            <span>
+                                Roles
+                            </span>
+
                         </NavLink>
+
 
                         <NavLink
                             to="/admin/ranks"
-                            className="list-group-item list-group-item-action"
+                            className="sidebar-link"
                         >
-                            <i className="bi bi-trophy me-2"></i>
-                            Ranks
+
+                            <i className="bi bi-trophy-fill"></i>
+
+                            <span>
+                                Ranks
+                            </span>
+
                         </NavLink>
-                    </>
+
+                    </div>
+
                 )}
 
+
+                {/* LECTURER */}
+
                 {role === "LECTURER" && (
-                    <>
-                        <div className="px-3 pt-3 pb-2 text-muted small">
+
+                    <div className="sidebar-section">
+
+                        <div className="sidebar-section-title">
                             CONTENT MANAGEMENT
                         </div>
 
                         <NavLink
                             to="/lecturer/modules"
-                            className="list-group-item list-group-item-action"
+                            className="sidebar-link"
                         >
-                            <i className="bi bi-collection me-2"></i>
-                            Modules
+
+                            <i className="bi bi-collection-fill"></i>
+
+                            <span>
+                                Modules
+                            </span>
+
                         </NavLink>
+
 
                         <NavLink
                             to="/lecturer/lessons"
-                            className="list-group-item list-group-item-action"
+                            className="sidebar-link"
                         >
-                            <i className="bi bi-book me-2"></i>
-                            Lessons
+
+                            <i className="bi bi-journal-bookmark-fill"></i>
+
+                            <span>
+                                Lessons
+                            </span>
+
                         </NavLink>
+
 
                         <NavLink
                             to="/lecturer/vocabularies"
-                            className="list-group-item list-group-item-action"
+                            className="sidebar-link"
                         >
-                            <i className="bi bi-translate me-2"></i>
-                            Vocabulary
+
+                            <i className="bi bi-translate"></i>
+
+                            <span>
+                                Vocabulary
+                            </span>
+
                         </NavLink>
+
 
                         <NavLink
                             to="/lecturer/quizzes"
-                            className="list-group-item list-group-item-action"
+                            className="sidebar-link"
                         >
-                            <i className="bi bi-question-circle me-2"></i>
-                            Quizzes
+
+                            <i className="bi bi-patch-question-fill"></i>
+
+                            <span>
+                                Quizzes
+                            </span>
+
                         </NavLink>
-                    </>
+
+                    </div>
+
                 )}
 
+
+                {/* STUDENT */}
+
                 {role === "STUDENT" && (
+
                     <>
-                        <div className="px-3 pt-3 pb-2 text-muted small">
-                            MY LEARNING
+
+                        <div className="sidebar-section">
+
+                            <div className="sidebar-section-title">
+                                MY LEARNING
+                            </div>
+
+                            <NavLink
+                                to="/student/modules"
+                                className="sidebar-link"
+                            >
+                                <i className="bi bi-collection-fill"></i>
+
+                                <span>
+                                    Modules
+                                </span>
+                            </NavLink>
+
+
+                            <NavLink
+                                to="/student/lessons"
+                                className="sidebar-link"
+                            >
+                                <i className="bi bi-book-fill"></i>
+
+                                <span>
+                                    Lessons
+                                </span>
+                            </NavLink>
+
+
+                            <NavLink
+                                to="/student/vocabularies"
+                                className="sidebar-link"
+                            >
+                                <i className="bi bi-translate"></i>
+
+                                <span>
+                                    Vocabulary
+                                </span>
+                            </NavLink>
+
+
+                            <NavLink
+                                to="/student/quizzes"
+                                className="sidebar-link"
+                            >
+                                <i className="bi bi-patch-question-fill"></i>
+
+                                <span>
+                                    Quizzes
+                                </span>
+                            </NavLink>
+
                         </div>
 
-                        <NavLink
-                            to="/student/modules"
-                            className="list-group-item list-group-item-action"
-                        >
-                            <i className="bi bi-collection me-2"></i>
-                            Modules
-                        </NavLink>
 
-                        <NavLink
-                            to="/student/lessons"
-                            className="list-group-item list-group-item-action"
-                        >
-                            <i className="bi bi-book me-2"></i>
-                            Lessons
-                        </NavLink>
+                        <div className="sidebar-section">
 
-                        <NavLink
-                            to="/student/vocabularies"
-                            className="list-group-item list-group-item-action"
-                        >
-                            <i className="bi bi-translate me-2"></i>
-                            Vocabulary
-                        </NavLink>
+                            <div className="sidebar-section-title">
+                                PROGRESS
+                            </div>
 
-                        <NavLink
-                            to="/student/quizzes"
-                            className="list-group-item list-group-item-action"
-                        >
-                            <i className="bi bi-question-circle me-2"></i>
-                            Quizzes
-                        </NavLink>
+                            <NavLink
+                                to="/student/xp-history"
+                                className="sidebar-link"
+                            >
+                                <i className="bi bi-star-fill"></i>
 
-                        <div className="px-3 pt-3 pb-2 text-muted small">
-                            PROGRESS
+                                <span>
+                                    XP History
+                                </span>
+                            </NavLink>
+
                         </div>
 
-                        <NavLink
-                            to="/student/xp-history"
-                            className="list-group-item list-group-item-action"
-                        >
-                            <i className="bi bi-star me-2"></i>
-                            XP History
-                        </NavLink>
                     </>
+
                 )}
 
             </div>
-        </div>
+
+
+            <div className="sidebar-footer">
+
+                <div className="sidebar-user-icon">
+
+                    {user.fullName?.charAt(0) || "U"}
+
+                </div>
+
+                <div className="sidebar-user-info">
+
+                    <div className="sidebar-user-name">
+
+                        {user.fullName || "User"}
+
+                    </div>
+
+                    <div className="sidebar-user-role">
+
+                        {role || "USER"}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
     );
+
 }
 
 export default Sidebar;

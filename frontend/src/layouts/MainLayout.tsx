@@ -1,31 +1,25 @@
 import { Outlet } from "react-router-dom";
-
 import Sidebar from "../components/Sidebar";
-
 import Header from "../components/Header";
+import "../styles/admin.css";
 
 function MainLayout() {
-
     return (
-
-        <div className="d-flex" id="wrapper">
-
+        <div
+            className="d-flex admin-layout"
+            id="wrapper"
+        >
             <Sidebar />
-
-            <div id="page-content-wrapper">
-
+            <div
+                className="admin-content-wrapper"
+                id="page-content-wrapper"
+            >
                 <Header />
-
-                <div className="container-fluid p-4">
-
+                <main className="admin-content">
                     <Outlet />
-
-                </div>
-
+                </main>
             </div>
-
         </div>
-
     );
 }
 

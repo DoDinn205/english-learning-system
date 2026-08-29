@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoginPage from "./pages/auth/LoginPage";
 import MainLayout from "./layouts/MainLayout";
 import UsersPage from "./pages/admin/UsersPage";
+import RolesPage from "./pages/admin/RolesPage";
 
 function AdminPage() {
   return <h1>ADMIN PAGE</h1>;
@@ -28,6 +29,7 @@ function App() {
         <Route
           element={<MainLayout />}
         >
+
           <Route
             path="/admin"
             element={<AdminPage />}
@@ -37,9 +39,15 @@ function App() {
             element={<UsersPage />}
           />
           <Route
+            path="/admin/roles"
+            element={<RolesPage />}
+          />
+
+          <Route
             path="/lecturer"
             element={<LecturerPage />}
           />
+
           <Route
             path="/student"
             element={<StudentPage />}

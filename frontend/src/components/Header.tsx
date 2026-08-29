@@ -28,52 +28,93 @@ function Header() {
     };
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-light bg-light border-bottom">
 
-            <div className="container-fluid">
+        <header className="admin-header">
+
+            <div className="admin-header-left">
 
                 <button
-                    className="btn btn-primary"
+                    className="sidebar-toggle-btn"
                     onClick={handleToggleSidebar}
                 >
+
                     <i className="bi bi-list"></i>
+
                 </button>
 
-                <div className="ms-auto d-flex align-items-center">
+                <div className="header-title">
 
-                    <span className="me-3">
-
-                        <i className="bi bi-person-circle me-2"></i>
-
-                        {user.fullName}
-
-                        {" "}
-
-                        <span className="badge text-bg-secondary">
-
-                            {user.role}
-
-                        </span>
-
+                    <span className="header-system-name">
+                        English Learning System
                     </span>
 
-                    <button
-                        className="btn btn-outline-danger btn-sm"
-                        onClick={handleLogout}
-                    >
-
-                        <i className="bi bi-box-arrow-right me-1"></i>
-
-                        Logout
-
-                    </button>
+                    <span className="header-welcome">
+                        Management Portal
+                    </span>
 
                 </div>
 
             </div>
 
-        </nav>
+
+            <div className="admin-header-right">
+
+                <button
+                    className="header-icon-btn"
+                    type="button"
+                >
+
+                    <i className="bi bi-bell"></i>
+
+                </button>
+
+
+                <div className="header-user">
+
+                    <div className="header-user-avatar">
+
+                        {user.fullName?.charAt(0) || "U"}
+
+                    </div>
+
+                    <div className="header-user-info">
+
+                        <div className="header-user-name">
+
+                            {user.fullName || "User"}
+
+                        </div>
+
+                        <div className="header-user-role">
+
+                            {user.role || "USER"}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    className="logout-btn"
+                    onClick={handleLogout}
+                >
+
+                    <i className="bi bi-box-arrow-right"></i>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </button>
+
+            </div>
+
+        </header>
+
     );
+
 }
 
 export default Header;
