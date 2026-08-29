@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getUsers, createUser, type User } from "../../api/user.api";
+import { getUsers, createUser, updateUser, deleteUser, type User } from "../../api/user.api";
 import { getRoles, type Role } from "../../api/role.api";
 
 function UsersPage() {
@@ -7,6 +7,7 @@ function UsersPage() {
     const [roles, setRoles] = useState<Role[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
     const [showModal, setShowModal] = useState(false);
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
@@ -14,6 +15,15 @@ function UsersPage() {
     const [roleId, setRoleId] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const [formError, setFormError] = useState("");
+
+    const [showEditModal, setShowEditModal] = useState(false);
+    const [selectedUser, setSelectedUser] = useState<User | null>(null);
+    const [editFullName, setEditFullName] = useState("");
+    const [editEmail, setEditEmail] = useState("");
+    const [editRoleId, setEditRoleId] = useState("");
+    const [editStatus, setEditStatus] = useState("");
+    const [updating, setUpdating] = useState(false);
+    const [editError, setEditError] = useState("");
 
     useEffect(() => {
         const fetchUsers = async () => {
@@ -69,6 +79,73 @@ function UsersPage() {
             );
         } finally {
             setSubmitting(false);
+        }
+    };
+    const handleOpenEditModal = (user: User) => {
+        setSelectedUser(user);
+        setEditFullName(user.fullName);
+        setEditEmail(user.email);
+        setEditRoleId(user.roleId);
+        setEditStatus(user.status);
+        setEditError("");
+        setShowEditModal(true);
+    };
+    const handleUpdateUser = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!selectedUser) {
+            return;
+        }
+        try {
+            setUpdating(true);
+            setEditError("");
+            const response = await updateUser(
+                selectedUser.id,
+                {
+                    fullName: editFullName,
+                    email: editEmail,
+                    roleId: editRoleId,
+                    status: editStatus
+                }
+            );
+            setUsers(
+                users.map((user) =>
+                    user.id === selectedUser.id
+                        ? response.data
+                        : user
+                )
+            );
+            setShowEditModal(false);
+            setSelectedUser(null);
+        } catch (error: any) {
+            setEditError(
+                error.response?.data?.message ||
+                "Failed to update user"
+            );
+        } finally {
+            setUpdating(false);
+        }
+    };
+    const handleDeleteUser = async (
+        user: User
+    ) => {
+        const confirmed = window.confirm(
+            `Are you sure you want to delete ${user.fullName}?`
+        );
+        if (!confirmed) {
+            return;
+        }
+        try {
+            await deleteUser(user.id);
+            setUsers(
+                users.filter(
+                    (item) => item.id !== user.id
+                )
+            );
+        } catch (error: any) {
+            alert(
+                error.response?.data?.message ||
+                "Failed to delete user"
+            );
         }
     };
     if (loading) {
@@ -142,7 +219,9 @@ function UsersPage() {
                                                 className={
                                                     user.status === "ACTIVE"
                                                         ? "badge text-bg-success"
-                                                        : "badge text-bg-secondary"
+                                                        : user.status === "BANNED"
+                                                            ? "text-bg-danger"
+                                                            : "badge text-bg-secondary"
                                                 }
                                             >
                                                 {user.status}
@@ -152,10 +231,10 @@ function UsersPage() {
                                             {user.totalXP}
                                         </td>
                                         <td>
-                                            <button className="btn btn-sm btn-outline-primary me-2">
+                                            <button className="btn btn-sm btn-outline-primary me-2" onClick={() => handleOpenEditModal(user)}>
                                                 <i className="bi bi-pencil"></i>
                                             </button>
-                                            <button className="btn btn-sm btn-outline-danger">
+                                            <button className="btn btn-sm btn-outline-danger" onClick={() => handleDeleteUser(user)}>
                                                 <i className="bi bi-trash"></i>
                                             </button>
                                         </td>
@@ -288,6 +367,139 @@ function UsersPage() {
                                         {submitting
                                             ? "Creating..."
                                             : "Create User"
+                                        }
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+            {showEditModal && selectedUser && (
+                <div
+                    className="modal d-block"
+                    tabIndex={-1}
+                >
+                    <div className="modal-dialog">
+                        <div className="modal-content">
+                            <form onSubmit={handleUpdateUser}>
+                                <div className="modal-header">
+                                    <h5 className="modal-title">
+                                        Edit User
+                                    </h5>
+                                    <button
+                                        type="button"
+                                        className="btn-close"
+                                        onClick={() =>
+                                            setShowEditModal(false)
+                                        }
+                                    ></button>
+                                </div>
+                                <div className="modal-body">
+                                    {editError && (
+                                        <div className="alert alert-danger">
+                                            {editError}
+                                        </div>
+                                    )}
+                                    <div className="mb-3">
+                                        <label className="form-label">
+                                            Full Name
+                                        </label>
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={editFullName}
+                                            onChange={(e) =>
+                                                setEditFullName(
+                                                    e.target.value
+                                                )
+                                            }
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">
+                                            Email
+                                        </label>
+                                        <input
+                                            type="email"
+                                            className="form-control"
+                                            value={editEmail}
+                                            onChange={(e) =>
+                                                setEditEmail(
+                                                    e.target.value
+                                                )
+                                            }
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">
+                                            Role
+                                        </label>
+                                        <select
+                                            className="form-select"
+                                            value={editRoleId}
+                                            onChange={(e) =>
+                                                setEditRoleId(
+                                                    e.target.value
+                                                )
+                                            }
+                                            required
+                                        >
+                                            {roles.map((role) => (
+                                                <option
+                                                    key={role.id}
+                                                    value={role.id}
+                                                >
+                                                    {role.name}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">
+                                            Status
+                                        </label>
+                                        <select
+                                            className="form-select"
+                                            value={editStatus}
+                                            onChange={(e) =>
+                                                setEditStatus(
+                                                    e.target.value
+                                                )
+                                            }
+                                        >
+                                            <option value="ACTIVE">
+                                                ACTIVE
+                                            </option>
+                                            <option value="INACTIVE">
+                                                INACTIVE
+                                            </option>
+                                            <option value="BANNED">
+                                                BANNED
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div className="modal-footer">
+                                    <button
+                                        type="button"
+                                        className="btn btn-secondary"
+                                        onClick={() =>
+                                            setShowEditModal(false)
+                                        }
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        className="btn btn-primary"
+                                        disabled={updating}
+                                    >
+                                        {updating
+                                            ? "Updating..."
+                                            : "Update User"
                                         }
                                     </button>
                                 </div>

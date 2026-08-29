@@ -18,6 +18,16 @@ export interface CreateUserData {
     email: string;
     password: string;
 }
+export interface UpdateUserData {
+    roleId?: string;
+    rankId?: string | null;
+    avatarMediaId?: string | null;
+    fullName?: string;
+    email?: string;
+    password?: string;
+    totalXP?: number;
+    status?: string;
+}
 export const getUsers = async () => {
     const response = await api.get("/users");
     return response.data;
@@ -32,7 +42,7 @@ export const createUser = async (data: CreateUserData) => {
 };
 export const updateUser = async (
     id: string,
-    data: Partial<User>
+    data: UpdateUserData
 ) => {
     const response = await api.put(`/users/${id}`, data);
     return response.data;
