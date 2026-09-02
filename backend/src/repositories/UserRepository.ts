@@ -17,7 +17,16 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
             }
         });
     }
@@ -36,7 +45,16 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
             }
         });
     }
@@ -63,7 +81,16 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
             }
         });
     }
@@ -86,7 +113,16 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
             }
         });
     }

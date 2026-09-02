@@ -1,4 +1,7 @@
 import UserRepository from "../repositories/UserRepository";
+import RoleRepository from "../repositories/RoleRepository";
+import RankRepository from "../repositories/RankRepository";
+import MediaRepository from "../repositories/MediaRepository";
 import ApiError from "../common/ApiError";
 import { UserData } from "../types/User";
 import bcrypt from "bcrypt";
@@ -26,6 +29,38 @@ class UserService {
                 "User email already exists"
             );
         }
+        const existedRole = await RoleRepository.findById(
+            data.roleId
+        );
+        if (!existedRole) {
+            throw new ApiError(
+                404,
+                "Role not found"
+            );
+        }
+        if (data.rankId) {
+            const existedRank = await RankRepository.findById(
+                data.rankId
+            );
+            if (!existedRank) {
+                throw new ApiError(
+                    404,
+                    "Rank not found"
+                );
+            }
+        }
+        if (data.avatarMediaId) {
+            const existedMedia =
+                await MediaRepository.findById(
+                    data.avatarMediaId
+                );
+            if (!existedMedia) {
+                throw new ApiError(
+                    404,
+                    "Media not found"
+                );
+            }
+        }
         const hashedPassword = await bcrypt.hash(data.password, 10);
         const userData: UserData = {
             ...data,
@@ -50,6 +85,42 @@ class UserService {
                 throw new ApiError(
                     409,
                     "User email already exists"
+                );
+            }
+        }
+        if (data.roleId) {
+            const existedRole =
+                await RoleRepository.findById(
+                    data.roleId
+                );
+            if (!existedRole) {
+                throw new ApiError(
+                    404,
+                    "Role not found"
+                );
+            }
+        }
+        if (data.rankId) {
+            const existedRank =
+                await RankRepository.findById(
+                    data.rankId
+                );
+            if (!existedRank) {
+                throw new ApiError(
+                    404,
+                    "Rank not found"
+                );
+            }
+        }
+        if (data.avatarMediaId) {
+            const existedMedia =
+                await MediaRepository.findById(
+                    data.avatarMediaId
+                );
+            if (!existedMedia) {
+                throw new ApiError(
+                    404,
+                    "Media not found"
                 );
             }
         }

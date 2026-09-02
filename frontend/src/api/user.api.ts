@@ -4,7 +4,7 @@ export interface User {
     id: string;
     roleId: string;
     rankId: string | null;
-    avatarMadiaId: string | null;
+    avatarMediaId: string | null;
     fullName: string;
     email: string;
     totalXP: number;
@@ -17,6 +17,7 @@ export interface CreateUserData {
     fullName: string;
     email: string;
     password: string;
+    avatarMediaId: string | null;
 }
 export interface UpdateUserData {
     roleId?: string;
