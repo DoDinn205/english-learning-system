@@ -1,48 +1,60 @@
 import { useEffect, useState } from "react";
 import { createCourse, deleteCourse, getCourses, updateCourse, type Course, type CreateCourseData } from "../../api/course.api";
 import { getCEFRLevels, type CEFRLevel } from "../../api/cefrLevel.api";
+import { getMedia, type Media } from "../../api/media.api";
 
 function CoursesPage() {
     const [courses, setCourses] = useState<Course[]>([]);
     const [levels, setLevels] = useState<CEFRLevel[]>([]);
+    const [medias, setMedias] = useState<Media[]>([]);
     const [loading, setLoading] = useState(false);
     const [showModal, setShowModal] = useState(false);
-    const [editingCourse, setEditingCourse] = useState<Course | null>(null);
-    const [formData, setFormData] = useState<CreateCourseData>({
-        levelId: "",
-        code: "",
-        title: "",
-        slug: "",
-        description: "",
-        thumbnailId: null,
-        isPublished: false
-    });
-
+    const [editingCourse, setEditingCourse] =
+        useState<Course | null>(null);
+    const [formData, setFormData] =
+        useState<CreateCourseData>({
+            levelId: "",
+            code: "",
+            title: "",
+            slug: "",
+            description: "",
+            thumbnailId: null,
+            isPublished: false
+        });
     const fetchData = async () => {
         try {
             setLoading(true);
-            const [coursesResponse, levelsResponse] = await Promise.all([
+            const [
+                coursesResponse,
+                levelsResponse,
+                mediasResponse
+            ] = await Promise.all([
                 getCourses(),
-                getCEFRLevels()
+                getCEFRLevels(),
+                getMedia()
             ]);
             setCourses(coursesResponse.data);
             setLevels(levelsResponse.data);
+            setMedias(mediasResponse.data);
         } catch (error) {
-            console.error("Failed to fetch data:", error);
+            console.error(
+                "Failed to fetch data:",
+                error
+            );
             alert("Failed to load courses");
         } finally {
             setLoading(false);
         }
     };
-
-    useEffect(() => {
-        fetchData();
-    }, []);
+    useEffect(() => { fetchData(); }, []);
 
     const handleOpenCreate = () => {
         setEditingCourse(null);
         setFormData({
-            levelId: levels.length > 0 ? levels[0].id : "",
+            levelId:
+                levels.length > 0
+                    ? levels[0].id
+                    : "",
             code: "",
             title: "",
             slug: "",
@@ -52,21 +64,28 @@ function CoursesPage() {
         });
         setShowModal(true);
     };
-
-    const handleOpenEdit = (course: Course) => {
+    const handleOpenEdit = (
+        course: Course
+    ) => {
         setEditingCourse(course);
         setFormData({
-            levelId: course.levelId,
-            code: course.code,
-            title: course.title,
-            slug: course.slug,
-            description: course.description,
-            thumbnailId: course.thumbnailId,
-            isPublished: course.isPublished
+            levelId:
+                course.levelId,
+            code:
+                course.code,
+            title:
+                course.title,
+            slug:
+                course.slug,
+            description:
+                course.description,
+            thumbnailId:
+                course.thumbnailId,
+            isPublished:
+                course.isPublished
         });
         setShowModal(true);
     };
-
     const handleChange = (
         e: React.ChangeEvent<
             HTMLInputElement |
@@ -79,19 +98,30 @@ function CoursesPage() {
             value,
             type
         } = e.target;
-        const checked =
+        let newValue:
+            string |
+            boolean |
+            null = value;
+        if (
             type === "checkbox"
-                ? (e.target as HTMLInputElement).checked
-                : undefined;
+        ) {
+            newValue =
+                (
+                    e.target as
+                    HTMLInputElement
+                ).checked;
+        }
+        if (
+            name === "thumbnailId" &&
+            value === ""
+        ) {
+            newValue = null;
+        }
         setFormData({
             ...formData,
-            [name]:
-                type === "checkbox"
-                    ? checked
-                    : value
+            [name]: newValue
         });
     };
-
     const handleSubmit = async (
         e: React.FormEvent
     ) => {
@@ -102,10 +132,16 @@ function CoursesPage() {
                     editingCourse.id,
                     formData
                 );
-                alert("Update Course successfully");
+                alert(
+                    "Update Course successfully"
+                );
             } else {
-                await createCourse(formData);
-                alert("Create Course successfully");
+                await createCourse(
+                    formData
+                );
+                alert(
+                    "Create Course successfully"
+                );
             }
             setShowModal(false);
             fetchData();
@@ -117,19 +153,21 @@ function CoursesPage() {
             );
         }
     };
-
     const handleDelete = async (
         id: string
     ) => {
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this Course?"
-        );
+        const confirmed =
+            window.confirm(
+                "Are you sure you want to delete this Course?"
+            );
         if (!confirmed) {
             return;
         }
         try {
             await deleteCourse(id);
-            alert("Delete Course successfully");
+            alert(
+                "Delete Course successfully"
+            );
             fetchData();
         } catch (error: any) {
             console.error(error);
@@ -139,16 +177,27 @@ function CoursesPage() {
             );
         }
     };
-
     const getLevelCode = (
         levelId: string
     ) => {
-        const level = levels.find(
-            (item) => item.id === levelId
-        );
+        const level =
+            levels.find(
+                (item) =>
+                    item.id === levelId
+            );
         return level?.code || "-";
     };
-
+    const getThumbnail = (
+        thumbnailId: string | null
+    ) => {
+        if (!thumbnailId) {
+            return null;
+        }
+        return medias.find(
+            (media) =>
+                media.id === thumbnailId
+        );
+    };
     return (
         <div>
             <div className="d-flex justify-content-between align-items-center mb-4">
@@ -186,24 +235,12 @@ function CoursesPage() {
                             <table className="table table-hover align-middle">
                                 <thead>
                                     <tr>
-                                        <th>
-                                            STT
-                                        </th>
-                                        <th>
-                                            Code
-                                        </th>
-                                        <th>
-                                            Title
-                                        </th>
-                                        <th>
-                                            Level
-                                        </th>
-                                        <th>
-                                            Slug
-                                        </th>
-                                        <th>
-                                            Status
-                                        </th>
+                                        <th>Thumbnail</th>
+                                        <th> Code </th>
+                                        <th> Title  </th>
+                                        <th> Level</th>
+                                        <th> Slug </th>
+                                        <th>  Status </th>
                                         <th className="text-end">
                                             Actions
                                         </th>
@@ -214,73 +251,84 @@ function CoursesPage() {
                                         <tr>
                                             <td
                                                 colSpan={7}
-                                                className="text-center text-muted py-4"
+                                                className="text-center"
                                             >
-                                                No Courses found
+                                                No courses found
                                             </td>
                                         </tr>
                                     ) : (
                                         courses.map(
-                                            (course, index) => (
-                                                <tr
-                                                    key={course.id}
-                                                >
-                                                    <td>
-                                                        {index + 1}
-                                                    </td>
-                                                    <td>
-                                                        <span className="fw-semibold">
-                                                            {course.code}
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        {course.title}
-                                                    </td>
-                                                    <td>
-                                                        <span className="badge text-bg-primary">
-                                                            {getLevelCode(
-                                                                course.levelId
+                                            (course) => {
+                                                const thumbnail =
+                                                    getThumbnail(
+                                                        course.thumbnailId
+                                                    );
+                                                return (
+                                                    <tr
+                                                        key={course.id}
+                                                    >
+                                                        <td>
+                                                            {thumbnail ? (
+                                                                <img
+                                                                    src={
+                                                                        thumbnail.fileUrl
+                                                                    }
+                                                                    alt={
+                                                                        course.title
+                                                                    }
+                                                                    className="img-thumbnail"
+                                                                    style={{
+                                                                        width: "60px",
+                                                                        height: "60px",
+                                                                        objectFit: "cover"
+                                                                    }}
+                                                                />
+                                                            ) : (
+                                                                <span>
+                                                                    -
+                                                                </span>
                                                             )}
-                                                        </span>
-                                                    </td>
-                                                    <td className="text-muted">
-                                                        {course.slug}
-                                                    </td>
-                                                    <td>
-                                                        {course.isPublished ? (
-                                                            <span className="badge text-bg-success">
-                                                                Published
-                                                            </span>
-                                                        ) : (
-                                                            <span className="badge text-bg-secondary">
-                                                                Draft
-                                                            </span>
-                                                        )}
-                                                    </td>
-                                                    <td className="text-end">
-                                                        <button
-                                                            className="btn btn-sm btn-outline-primary me-2"
-                                                            onClick={() =>
-                                                                handleOpenEdit(
-                                                                    course
-                                                                )
-                                                            }
-                                                        >
-                                                            <i className="bi bi-pencil"></i>
-                                                        </button>
-                                                        <button
-                                                            className="btn btn-sm btn-outline-danger"
-                                                            onClick={() =>
-                                                                handleDelete(
-                                                                    course.id
-                                                                )
-                                                            }
-                                                        >
-                                                            <i className="bi bi-trash"></i>
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                            )
+                                                        </td>
+                                                        <td> {course.code} </td>
+                                                        <td>{course.title} </td>
+                                                        <td> {getLevelCode(course.levelId)}</td>
+                                                        <td> {course.slug} </td>
+                                                        <td>
+                                                            {course.isPublished ? (
+                                                                <span className="badge bg-success">
+                                                                    Published
+                                                                </span>
+                                                            ) : (
+                                                                <span className="badge bg-secondary">
+                                                                    Draft
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                        <td className="text-end">
+                                                            <button
+                                                                className="btn btn-outline-primary btn-sm me-2"
+                                                                onClick={() =>
+                                                                    handleOpenEdit(
+                                                                        course
+                                                                    )
+                                                                }
+                                                            >
+                                                                <i className="bi bi-pencil"></i>
+                                                            </button>
+                                                            <button
+                                                                className="btn btn-outline-danger btn-sm"
+                                                                onClick={() =>
+                                                                    handleDelete(
+                                                                        course.id
+                                                                    )
+                                                                }
+                                                            >
+                                                                <i className="bi bi-trash"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            }
                                         )
                                     )}
                                 </tbody>
@@ -289,7 +337,6 @@ function CoursesPage() {
                     )}
                 </div>
             </div>
-
             {showModal && (
                 <div
                     className="modal d-block"
@@ -325,7 +372,7 @@ function CoursesPage() {
                                     <div className="row">
                                         <div className="col-md-6 mb-3">
                                             <label className="form-label">
-                                                CEFR Level
+                                                Level
                                             </label>
                                             <select
                                                 className="form-select"
@@ -339,15 +386,19 @@ function CoursesPage() {
                                                 required
                                             >
                                                 <option value="">
-                                                    Select CEFR Level
+                                                    Select level
                                                 </option>
                                                 {levels.map(
                                                     (level) => (
                                                         <option
-                                                            key={level.id}
-                                                            value={level.id}
+                                                            key={
+                                                                level.id
+                                                            }
+                                                            value={
+                                                                level.id
+                                                            }
                                                         >
-                                                            {level.code} - {level.name}
+                                                            {level.code}
                                                         </option>
                                                     )
                                                 )}
@@ -355,7 +406,7 @@ function CoursesPage() {
                                         </div>
                                         <div className="col-md-6 mb-3">
                                             <label className="form-label">
-                                                Course Code
+                                                Code
                                             </label>
                                             <input
                                                 type="text"
@@ -370,92 +421,149 @@ function CoursesPage() {
                                                 required
                                             />
                                         </div>
-                                    </div>
-                                    <div className="mb-3">
-                                        <label className="form-label">
-                                            Title
-                                        </label>
-                                        <input
-                                            type="text"
-                                            className="form-control"
-                                            name="title"
-                                            value={
-                                                formData.title
-                                            }
-                                            onChange={
-                                                handleChange
-                                            }
-                                            required
-                                        />
-                                    </div>
-                                    <div className="mb-3">
-                                        <label className="form-label">
-                                            Slug
-                                        </label>
-                                        <input
-                                            type="text"
-                                            className="form-control"
-                                            name="slug"
-                                            value={
-                                                formData.slug
-                                            }
-                                            onChange={
-                                                handleChange
-                                            }
-                                            required
-                                        />
-                                        <div className="form-text">
-                                            Example: english-a1-basic
+                                        <div className="col-md-6 mb-3">
+                                            <label className="form-label">
+                                                Title
+                                            </label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                name="title"
+                                                value={
+                                                    formData.title
+                                                }
+                                                onChange={
+                                                    handleChange
+                                                }
+                                                required
+                                            />
                                         </div>
-                                    </div>
-                                    <div className="mb-3">
-                                        <label className="form-label">
-                                            Description
-                                        </label>
-                                        <textarea
-                                            className="form-control"
-                                            name="description"
-                                            rows={4}
-                                            value={
-                                                formData.description || ""
-                                            }
-                                            onChange={
-                                                handleChange
-                                            }
-                                        />
-                                    </div>
-                                    <div className="form-check form-switch">
-                                        <input
-                                            className="form-check-input"
-                                            type="checkbox"
-                                            name="isPublished"
-                                            checked={
-                                                formData.isPublished
-                                            }
-                                            onChange={
-                                                handleChange
-                                            }
-                                            id="isPublished"
-                                        />
-                                        <label
-                                            className="form-check-label"
-                                            htmlFor="isPublished"
-                                        >
-                                            Published
-                                        </label>
+                                        <div className="col-md-6 mb-3">
+                                            <label className="form-label">
+                                                Slug
+                                            </label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                name="slug"
+                                                value={
+                                                    formData.slug
+                                                }
+                                                onChange={
+                                                    handleChange
+                                                }
+                                                required
+                                            />
+                                        </div>
+                                        <div className="col-md-6 mb-3">
+                                            <label className="form-label">
+                                                Thumbnail
+                                            </label>
+                                            <select
+                                                className="form-select"
+                                                name="thumbnailId"
+                                                value={
+                                                    formData.thumbnailId || ""
+                                                }
+                                                onChange={
+                                                    handleChange
+                                                }
+                                            >
+                                                <option value="">
+                                                    No thumbnail
+                                                </option>
+                                                {medias.map(
+                                                    (media) => (
+                                                        <option
+                                                            key={
+                                                                media.id
+                                                            }
+                                                            value={
+                                                                media.id
+                                                            }
+                                                        >
+                                                            {media.fileName}
+                                                        </option>
+                                                    )
+                                                )}
+                                            </select>
+                                        </div>
+                                        <div className="col-md-6 mb-3">
+                                            <label className="form-label">
+                                                Status
+                                            </label>
+                                            <div className="form-check mt-2">
+                                                <input
+                                                    type="checkbox"
+                                                    className="form-check-input"
+                                                    name="isPublished"
+                                                    checked={
+                                                        formData.isPublished
+                                                    }
+                                                    onChange={
+                                                        handleChange
+                                                    }
+                                                />
+                                                <label className="form-check-label">
+                                                    Published
+                                                </label>
+                                            </div>
+                                        </div>
+                                        {formData.thumbnailId && (
+                                            <div className="col-12 mb-3">
+                                                <label className="form-label">
+                                                    Thumbnail Preview
+                                                </label>
+                                                <div>
+                                                    {getThumbnail(
+                                                        formData.thumbnailId
+                                                    ) && (
+                                                            <img
+                                                                src={
+                                                                    getThumbnail(
+                                                                        formData.thumbnailId
+                                                                    )?.fileUrl
+                                                                }
+                                                                alt="Thumbnail preview"
+                                                                className="img-thumbnail"
+                                                                style={{
+                                                                    width: "150px",
+                                                                    height: "100px",
+                                                                    objectFit: "cover"
+                                                                }}
+                                                            />
+                                                        )}
+                                                </div>
+                                            </div>
+                                        )}
+                                        <div className="col-12 mb-3">
+                                            <label className="form-label">
+                                                Description
+                                            </label>
+                                            <textarea
+                                                className="form-control"
+                                                name="description"
+                                                rows={4}
+                                                value={
+                                                    formData.description || ""
+                                                }
+                                                onChange={
+                                                    handleChange
+                                                }
+                                            ></textarea>
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="modal-footer">
                                     <button
                                         type="button"
-                                        className="btn btn-light"
+                                        className="btn btn-secondary"
                                         onClick={() =>
                                             setShowModal(false)
                                         }
                                     >
                                         Cancel
                                     </button>
-
                                     <button
                                         type="submit"
                                         className="btn btn-primary"
@@ -474,5 +582,4 @@ function CoursesPage() {
         </div>
     );
 }
-
 export default CoursesPage;

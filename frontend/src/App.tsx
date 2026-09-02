@@ -8,6 +8,14 @@ import RanksPage from "./pages/admin/RanksPage";
 import CEFRLevelsPage from "./pages/admin/CEFRLevelsPage";
 import CoursesPage from "./pages/admin/CoursesPage";
 import ModulesPage from "./pages/admin/ModulesPage";
+import LessonsPage from "./pages/admin/LessonsPage";
+import GrammarPage from "./pages/admin/GrammarPage";
+import VocabulariesPage from "./pages/admin/VocabulariesPage";
+import QuizzesPage from "./pages/admin/QuizzesPage";
+import QuestionsPage from "./pages/admin/QuestionsPage";
+import AnswersPage from "./pages/admin/AnswersPage";
+import MediaPage from "./pages/admin/MediaPage";
+
 
 function AdminPage() {
   return <h1>ADMIN PAGE</h1>;
@@ -62,6 +70,35 @@ function App() {
             path="/admin/modules"
             element={<ModulesPage />}
           />
+          <Route
+            path="/admin/lessons"
+            element={<LessonsPage />}
+          />
+          <Route
+            path="/admin/grammars"
+            element={<GrammarPage />}
+          />
+          <Route
+            path="/admin/vocabularies"
+            element={<VocabulariesPage />}
+          />
+          <Route
+            path="/admin/quizzes"
+            element={<QuizzesPage />}
+          />
+          <Route
+            path="/admin/questions"
+            element={<QuestionsPage />}
+          />
+          <Route
+            path="/admin/answers"
+            element={<AnswersPage />}
+          />
+          <Route
+            path="/admin/media"
+            element={<MediaPage />}
+          />
+
 
           <Route
             path="/lecturer"

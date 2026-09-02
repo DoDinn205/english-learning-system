@@ -70,57 +70,40 @@ function Sidebar() {
                 {/* ADMIN */}
 
                 {role === "ADMIN" && (
-
                     <div className="sidebar-section">
-
                         <div className="sidebar-section-title">
                             ADMINISTRATION
                         </div>
-
                         <NavLink
                             to="/admin/users"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-people-fill"></i>
-
                             <span>
                                 Users
                             </span>
-
                         </NavLink>
-
-
                         <NavLink
                             to="/admin/roles"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-shield-lock-fill"></i>
-
                             <span>
                                 Roles
                             </span>
-
                         </NavLink>
-
-
                         <NavLink
                             to="/admin/ranks"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-trophy-fill"></i>
-
                             <span>
                                 Ranks
                             </span>
-
                         </NavLink>
                         <div className="sidebar-section-title">
                             CONTENT MANAGEMENT
                         </div>
-
                         <NavLink
                             to="/admin/cefr-levels"
                             className="sidebar-link"
@@ -142,6 +125,55 @@ function Sidebar() {
                         >
                             <i className="bi bi-collection me-2"></i>
                             Modules
+                        </NavLink>
+                        <NavLink
+                            to="/admin/lessons"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-book me-2"></i>
+                            Lessons
+                        </NavLink>
+                        <NavLink
+                            to="/admin/grammars"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-book me-2"></i>
+                            Grammar
+                        </NavLink>
+                        <NavLink
+                            to="/admin/vocabularies"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-translate me-2"></i>
+                            Vocabulary
+                        </NavLink>
+                        <NavLink
+                            to="/admin/quizzes"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-ui-checks me-2"></i>
+                            Quiz
+                        </NavLink>
+                        <NavLink
+                            to="/admin/questions"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-question-circle me-2"></i>
+                            Question
+                        </NavLink>
+                        <NavLink
+                            to="/admin/answers"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-check-circle me-2"></i>
+                            Answer
+                        </NavLink>
+                        <NavLink
+                            to="/admin/media"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-images me-2"></i>
+                            Media
                         </NavLink>
                     </div>
 

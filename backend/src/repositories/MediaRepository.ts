@@ -17,7 +17,12 @@ class MediaRepository {
         });
     }
     public async isUsed(id: string) {
-        const [courseCount, grammarCount] = await Promise.all([
+        const [
+            courseCount,
+            grammarCount,
+            vocabularyCount,
+            userCount
+        ] = await Promise.all([
             prisma.course.count({
                 where: {
                     thumbnailId: id
@@ -27,9 +32,24 @@ class MediaRepository {
                 where: {
                     imageId: id
                 }
+            }),
+            prisma.vocabulary.count({
+                where: {
+                    imageId: id
+                }
+            }),
+            prisma.user.count({
+                where: {
+                    avatarMediaId: id
+                }
             })
         ]);
-        return courseCount > 0 || grammarCount > 0;
+        return (
+            courseCount > 0 ||
+            grammarCount > 0 ||
+            vocabularyCount > 0 ||
+            userCount > 0
+        );
     }
     public async create(data: MediaData) {
         return prisma.media.create({
