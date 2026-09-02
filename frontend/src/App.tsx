@@ -4,6 +4,10 @@ import LoginPage from "./pages/auth/LoginPage";
 import MainLayout from "./layouts/MainLayout";
 import UsersPage from "./pages/admin/UsersPage";
 import RolesPage from "./pages/admin/RolesPage";
+import RanksPage from "./pages/admin/RanksPage";
+import CEFRLevelsPage from "./pages/admin/CEFRLevelsPage";
+import CoursesPage from "./pages/admin/CoursesPage";
+import ModulesPage from "./pages/admin/ModulesPage";
 
 function AdminPage() {
   return <h1>ADMIN PAGE</h1>;
@@ -41,6 +45,22 @@ function App() {
           <Route
             path="/admin/roles"
             element={<RolesPage />}
+          />
+          <Route
+            path="/admin/ranks"
+            element={<RanksPage />}
+          />
+          <Route
+            path="/admin/cefr-levels"
+            element={<CEFRLevelsPage />}
+          />
+          <Route
+            path="/admin/courses"
+            element={<CoursesPage />}
+          />
+          <Route
+            path="/admin/modules"
+            element={<ModulesPage />}
           />
 
           <Route

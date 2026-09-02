@@ -117,7 +117,32 @@ function Sidebar() {
                             </span>
 
                         </NavLink>
+                        <div className="sidebar-section-title">
+                            CONTENT MANAGEMENT
+                        </div>
 
+                        <NavLink
+                            to="/admin/cefr-levels"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-bar-chart-steps me-2"></i>
+                            CEFR Levels
+                        </NavLink>
+
+                        <NavLink
+                            to="/admin/courses"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-mortarboard me-2"></i>
+                            Courses
+                        </NavLink>
+                        <NavLink
+                            to="/admin/modules"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-collection me-2"></i>
+                            Modules
+                        </NavLink>
                     </div>
 
                 )}

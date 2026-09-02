@@ -171,7 +171,7 @@ function UsersPage() {
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h1 className="h2 mb-1">
-                        Users
+                        Users Management
                     </h1>
                     <p className="text-muted mb-0">
                         Manage system users
@@ -194,7 +194,7 @@ function UsersPage() {
                                     <th>Role</th>
                                     <th>Status</th>
                                     <th>Total XP</th>
-                                    <th>Actions</th>
+                                    <th className="text-end">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -203,7 +203,7 @@ function UsersPage() {
                                         <td>
                                             {index + 1}
                                         </td>
-                                        <td>
+                                        <td className="fw-semibold">
                                             {user.fullName}
                                         </td>
                                         <td>
@@ -230,7 +230,7 @@ function UsersPage() {
                                         <td>
                                             {user.totalXP}
                                         </td>
-                                        <td>
+                                        <td className="text-end">
                                             <button className="btn btn-sm btn-outline-primary me-2" onClick={() => handleOpenEditModal(user)}>
                                                 <i className="bi bi-pencil"></i>
                                             </button>
