@@ -134,6 +134,9 @@ class XPHistoryService {
             }
         );
     }
+    public async getAll() {
+        return await XPHistoryRepository.findAll();
+    }
     public async getMyXPHistory(
         userId: string
     ) {

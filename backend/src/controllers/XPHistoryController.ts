@@ -7,6 +7,16 @@ import ApiError from "../common/ApiError";
 import XPHistoryService from "../services/XPHistoryService";
 
 class XPHistoryController {
+    public getAll = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const xpHistories = await XPHistoryService.getAll();
+            return ApiResponse.success(
+                res,
+                xpHistories,
+                "Get all XP histories successfully"
+            );
+        }
+    );
     public getMyXPHistory = AsyncHandler(
         async (req: Request, res: Response) => {
             if (!req.user) {

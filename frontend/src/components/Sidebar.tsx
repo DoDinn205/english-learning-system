@@ -39,11 +39,9 @@ function Sidebar() {
                 {/* Dashboard */}
 
                 <div className="sidebar-section">
-
                     <div className="sidebar-section-title">
                         MAIN MENU
                     </div>
-
                     <NavLink
                         to={
                             role === "ADMIN"
@@ -55,9 +53,7 @@ function Sidebar() {
                         end
                         className="sidebar-link"
                     >
-
                         <i className="bi bi-grid-1x2-fill"></i>
-
                         <span>
                             Dashboard
                         </span>
@@ -135,6 +131,15 @@ function Sidebar() {
                             <i className="bi bi-clipboard-check me-2"></i>
                             <span>
                                 Quiz Attempts
+                            </span>
+                        </NavLink>
+                        <NavLink
+                            to="/admin/xp-histories"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-star-fill me-2"></i>
+                            <span>
+                                XP History
                             </span>
                         </NavLink>
                         <div className="sidebar-section-title">
@@ -272,9 +277,7 @@ function Sidebar() {
                             to="/lecturer/quizzes"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-patch-question-fill"></i>
-
                             <span>
                                 Quizzes
                             </span>

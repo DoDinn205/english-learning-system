@@ -19,11 +19,11 @@ import EnrollmentPage from "./pages/admin/EnrollmentsPage";
 import UserLessonProgressPage from "./pages/admin/UserLessonProgressPage";
 import UserVocabularyPage from "./pages/admin/UserVocabularyPage";
 import QuizAttemptPage from "./pages/admin/QuizAttemptPage";
+import XPHistoryPage from "./pages/admin/XPHistoryPage";
+import DashboardPage from "./pages/admin/DashboardPage";
 
 
-function AdminPage() {
-  return <h1>ADMIN PAGE</h1>;
-}
+
 function LecturerPage() {
   return <h1>LECTURER PAGE</h1>;
 }
@@ -48,7 +48,7 @@ function App() {
 
           <Route
             path="/admin"
-            element={<AdminPage />}
+            element={<DashboardPage />}
           />
           <Route
             path="/admin/users"
@@ -77,6 +77,10 @@ function App() {
           <Route
             path="/admin/quiz-attempts"
             element={<QuizAttemptPage />}
+          />
+          <Route
+            path="/admin/xp-histories"
+            element={<XPHistoryPage />}
           />
           <Route
             path="/admin/cefr-levels"

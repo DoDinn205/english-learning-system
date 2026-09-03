@@ -22,6 +22,7 @@ import enrollmentRouter from "./routes/EnrollmentRoute";
 import userLessonProgressRouter from "./routes/UserLessonProgressRoute";
 import userVocabularyRouter from "./routes/UserVocabularyRoute";
 import xpHistoryRouter from "./routes/XPHistoryRoute";
+import dashboardRouter from "./routes/DashboardRoute";
 
 const app = express();
 
@@ -46,7 +47,9 @@ app.use("/api/quiz-attempts", quizAttemptRouter);
 app.use("/api/enrollments", enrollmentRouter);
 app.use("/api/user-lesson-progress", userLessonProgressRouter);
 app.use("/api/user-vocabularies", userVocabularyRouter);
-app.use("/api/xp-history", xpHistoryRouter);
+app.use("/api/xp-histories", xpHistoryRouter);
+app.use("/api/dashboard", dashboardRouter);
+
 
 
 app.use(ErrorMiddleware);

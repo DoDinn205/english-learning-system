@@ -1,6 +1,41 @@
 import prisma from "../config/Prisma";
 
 class XPHistoryRepository {
+    public async findAll() {
+        return prisma.xPHistory.findMany({
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        fullName: true,
+                        email: true,
+                        totalXP: true,
+                        rank: {
+                            select: {
+                                id: true,
+                                name: true
+                            }
+                        }
+                    }
+                },
+                lesson: {
+                    select: {
+                        id: true,
+                        title: true
+                    }
+                },
+                quiz: {
+                    select: {
+                        id: true,
+                        title: true
+                    }
+                }
+            },
+            orderBy: {
+                createdAt: "desc"
+            }
+        });
+    }
     public async create(
         userId: string,
         earnedXP: number,
