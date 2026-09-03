@@ -1,6 +1,31 @@
 import prisma from "../config/Prisma";
 
 class UserLessonProgressRepository {
+    public async findAll() {
+        return prisma.userLessonProgress.findMany({
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        fullName: true,
+                        email: true,
+                        status: true
+                    }
+                },
+                lesson: {
+                    select: {
+                        id: true,
+                        title: true,
+                        description: true,
+                        moduleId: true
+                    }
+                }
+            },
+            orderBy: {
+                updatedAt: "desc"
+            }
+        });
+    }
     public async findByUserAndLesson(
         userId: string,
         lessonId: string

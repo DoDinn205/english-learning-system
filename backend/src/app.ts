@@ -44,7 +44,7 @@ app.use("/api/answers", answerRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/quiz-attempts", quizAttemptRouter);
 app.use("/api/enrollments", enrollmentRouter);
-app.use("/api/lesson-progress", userLessonProgressRouter);
+app.use("/api/user-lesson-progress", userLessonProgressRouter);
 app.use("/api/user-vocabularies", userVocabularyRouter);
 app.use("/api/xp-history", xpHistoryRouter);
 

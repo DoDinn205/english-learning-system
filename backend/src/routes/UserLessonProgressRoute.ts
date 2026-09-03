@@ -6,6 +6,7 @@ import UserLessonProgressController from "../controllers/UserLessonProgressContr
 
 const userLessonProgressRouter = Router();
 
+userLessonProgressRouter.get("/",Authenticate,Authorize("ADMIN"),UserLessonProgressController.getAll);
 userLessonProgressRouter.get("/my", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), UserLessonProgressController.getMyProgress);
 userLessonProgressRouter.post("/:lessonId/start", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), UserLessonProgressController.start);
 userLessonProgressRouter.post("/:lessonId/complete", Authenticate, Authorize("STUDENT", "LECTURER", "ADMIN"), UserLessonProgressController.complete);

@@ -15,6 +15,8 @@ import QuizzesPage from "./pages/admin/QuizzesPage";
 import QuestionsPage from "./pages/admin/QuestionsPage";
 import AnswersPage from "./pages/admin/AnswersPage";
 import MediaPage from "./pages/admin/MediaPage";
+import EnrollmentPage from "./pages/admin/EnrollmentsPage";
+import UserLessonProgressPage from "./pages/admin/UserLessonProgressPage";
 
 
 function AdminPage() {
@@ -51,12 +53,20 @@ function App() {
             element={<UsersPage />}
           />
           <Route
+            path="/admin/enrollments"
+            element={<EnrollmentPage />}
+          />
+          <Route
             path="/admin/roles"
             element={<RolesPage />}
           />
           <Route
             path="/admin/ranks"
             element={<RanksPage />}
+          />
+          <Route
+            path="/admin/user-lesson-progress"
+            element={<UserLessonProgressPage />}
           />
           <Route
             path="/admin/cefr-levels"

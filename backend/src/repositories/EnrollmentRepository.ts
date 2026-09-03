@@ -2,6 +2,39 @@ import prisma from "../config/Prisma";
 import { EnrollmentData } from "../types/Enrollment";
 
 class EnrollmentRepository {
+    public async findAll() {
+        return prisma.enrollment.findMany({
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        fullName: true,
+                        email: true,
+                        status: true
+                    }
+                },
+                course: {
+                    select: {
+                        id: true,
+                        code: true,
+                        title: true,
+                        slug: true,
+                        isPublished: true
+                    }
+                }
+            },
+            orderBy: {
+                enrolledAt: "desc"
+            }
+        });
+    }
+    public async findById(id: string) {
+        return prisma.enrollment.findUnique({
+            where: {
+                id
+            }
+        });
+    }
     public async findByUserAndCourse(
         userId: string,
         courseId: string
@@ -20,6 +53,25 @@ class EnrollmentRepository {
             data: {
                 userId: data.userId,
                 courseId: data.courseId
+            },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        fullName: true,
+                        email: true,
+                        status: true
+                    }
+                },
+                course: {
+                    select: {
+                        id: true,
+                        code: true,
+                        title: true,
+                        slug: true,
+                        isPublished: true
+                    }
+                }
             }
         });
     }
@@ -38,6 +90,13 @@ class EnrollmentRepository {
             },
             orderBy: {
                 enrolledAt: "desc"
+            }
+        });
+    }
+    public async deleteById(id: string) {
+        return prisma.enrollment.delete({
+            where: {
+                id
             }
         });
     }

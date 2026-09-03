@@ -84,6 +84,15 @@ function Sidebar() {
                             </span>
                         </NavLink>
                         <NavLink
+                            to="/admin/enrollments"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-journal-check"></i>
+                            <span>
+                                Enrollments
+                            </span>
+                        </NavLink>
+                        <NavLink
                             to="/admin/roles"
                             className="sidebar-link"
                         >
@@ -99,6 +108,15 @@ function Sidebar() {
                             <i className="bi bi-trophy-fill"></i>
                             <span>
                                 Ranks
+                            </span>
+                        </NavLink>
+                        <NavLink
+                            to="/admin/user-lesson-progress"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-bar-chart-line"></i>
+                            <span>
+                                User Lesson Progress
                             </span>
                         </NavLink>
                         <div className="sidebar-section-title">

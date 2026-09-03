@@ -6,6 +6,17 @@ import ApiError from "../common/ApiError";
 import UserLessonProgressService from "../services/UserLessonProgressService";
 
 class UserLessonProgressController {
+    public getAll = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const progresses =
+                await UserLessonProgressService.findAll();
+            return ApiResponse.success(
+                res,
+                progresses,
+                "Get all lesson progress successfully"
+            );
+        }
+    );
     public start = AsyncHandler(
         async (req: Request, res: Response) => {
             if (!req.user) {

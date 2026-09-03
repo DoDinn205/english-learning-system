@@ -4,6 +4,9 @@ import XPHistoryService from "./XPHistoryService";
 import ApiError from "../common/ApiError";
 
 class UserLessonProgressService {
+    public async findAll() {
+        return await UserLessonProgressRepository.findAll();
+    }
     public async start(
         userId: string,
         lessonId: string
