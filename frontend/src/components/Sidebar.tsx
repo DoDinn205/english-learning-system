@@ -119,6 +119,15 @@ function Sidebar() {
                                 User Lesson Progress
                             </span>
                         </NavLink>
+                        <NavLink
+                            to="/admin/user-vocabularies"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-bank"></i>
+                            <span>
+                                User Vocabulary
+                            </span>
+                        </NavLink>
                         <div className="sidebar-section-title">
                             CONTENT MANAGEMENT
                         </div>

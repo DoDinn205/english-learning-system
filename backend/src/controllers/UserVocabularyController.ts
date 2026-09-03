@@ -7,6 +7,17 @@ import ApiError from "../common/ApiError";
 import UserVocabularyService from "../services/UserVocabularyService";
 
 class UserVocabularyController {
+    public getAll = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const userVocabularies =
+                await UserVocabularyService.findAll();
+            return ApiResponse.success(
+                res,
+                userVocabularies,
+                "Get all user vocabularies successfully"
+            );
+        }
+    );
     public start = AsyncHandler(
         async (req: Request, res: Response) => {
             if (!req.user) {

@@ -17,6 +17,7 @@ import AnswersPage from "./pages/admin/AnswersPage";
 import MediaPage from "./pages/admin/MediaPage";
 import EnrollmentPage from "./pages/admin/EnrollmentsPage";
 import UserLessonProgressPage from "./pages/admin/UserLessonProgressPage";
+import UserVocabularyPage from "./pages/admin/UserVocabularyPage";
 
 
 function AdminPage() {
@@ -67,6 +68,10 @@ function App() {
           <Route
             path="/admin/user-lesson-progress"
             element={<UserLessonProgressPage />}
+          />
+          <Route
+            path="/admin/user-vocabularies"
+            element={<UserVocabularyPage />}
           />
           <Route
             path="/admin/cefr-levels"

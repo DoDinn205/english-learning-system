@@ -3,6 +3,9 @@ import VocabularyRepository from "../repositories/VocabularyRepository";
 import ApiError from "../common/ApiError";
 
 class UserVocabularyService {
+    public async findAll() {
+        return await UserVocabularyRepository.findAll();
+    }
     public async start(
         userId: string,
         vocabularyId: string

@@ -1,6 +1,34 @@
 import prisma from "../config/Prisma";
 
 class UserVocabularyRepository {
+    public async findAll() {
+        return prisma.userVocabulary.findMany({
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        fullName: true,
+                        email: true,
+                        status: true
+                    }
+                },
+                vocabulary: {
+                    include: {
+                        lesson: {
+                            select: {
+                                id: true,
+                                title: true,
+                                moduleId: true
+                            }
+                        }
+                    }
+                }
+            },
+            orderBy: {
+                updatedAt: "desc"
+            }
+        });
+    }
     public async findByUserAndVocabulary(
         userId: string,
         vocabularyId: string
