@@ -8,6 +8,16 @@ import ApiError from "../common/ApiError";
 import QuizAttemptService from "../services/QuizAttemptService";
 
 class QuizAttemptController {
+    public getAll = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const attempts = await QuizAttemptService.findAll();
+            return ApiResponse.success(
+                res,
+                attempts,
+                "Get all Quiz Attempts successfully"
+            );
+        }
+    );
     public start = AsyncHandler(
         async (req: Request, res: Response) => {
             if (!req.user) {
@@ -81,6 +91,24 @@ class QuizAttemptController {
                 res,
                 result,
                 "Get Quiz Attempt result successfully"
+            );
+        }
+    );
+    public getDetail = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const attemptId = req.params.id;
+            if (Array.isArray(attemptId)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Quiz Attempt id"
+                );
+            }
+            const result =
+                await QuizAttemptService.getDetail(attemptId);
+            return ApiResponse.success(
+                res,
+                result,
+                "Get Quiz Attempt detail successfully"
             );
         }
     );

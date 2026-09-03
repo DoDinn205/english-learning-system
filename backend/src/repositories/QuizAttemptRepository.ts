@@ -2,6 +2,31 @@ import prisma from "../config/Prisma";
 import { QuizAttemptData } from "../types/QuizAttempt";
 
 class QuizAttemptRepository {
+    public async findAll() {
+        return prisma.quizAttempt.findMany({
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        fullName: true,
+                        email: true,
+                        status: true
+                    }
+                },
+                quiz: {
+                    select: {
+                        id: true,
+                        title: true,
+                        description: true,
+                        passingScore: true
+                    }
+                }
+            },
+            orderBy: {
+                startedAt: "desc"
+            }
+        });
+    }
     public async findById(id: string) {
         return prisma.quizAttempt.findUnique({
             where: {
@@ -95,6 +120,50 @@ class QuizAttemptRepository {
             }
         });
     }
+    public async findDetailById(
+    id: string
+) {
+    return prisma.quizAttempt.findUnique({
+        where: {
+            id
+        },
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    fullName: true,
+                    email: true
+                }
+            },
+            quiz: {
+                select: {
+                    id: true,
+                    title: true,
+                    description: true,
+                    passingScore: true
+                }
+            },
+            attemptAnswers: {
+                include: {
+                    question: {
+                        include: {
+                            answers: {
+                                orderBy: {
+                                    orderIndex: "asc"
+                                }
+                            }
+                        }
+                    },
+                    selectedAnswers: {
+                        include: {
+                            answer: true
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
     public async findDetailByIdAndUser(
         id: string,
         userId: string

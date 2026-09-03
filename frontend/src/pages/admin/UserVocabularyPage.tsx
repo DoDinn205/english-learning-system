@@ -59,7 +59,7 @@ function UserVocabularyPage() {
                     User Vocabulary Progress
                 </h1>
                 <p className="text-muted mb-0">
-                    Monitor users vocabulary learning progress
+                    Manage users vocabulary learning progress
                 </p>
             </div>
             <div className="card">

@@ -68,7 +68,7 @@ function UserLessonProgressPage() {
                     User Lesson Progress
                 </h1>
                 <p className="text-muted mb-0">
-                    Monitor users' learning progress
+                    Manage users' learning progress
                 </p>
             </div>
             <div className="card">

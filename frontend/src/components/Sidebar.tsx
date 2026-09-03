@@ -123,9 +123,18 @@ function Sidebar() {
                             to="/admin/user-vocabularies"
                             className="sidebar-link"
                         >
-                            <i className="bi bi-bank"></i>
+                            <i className="bi bi-translate"></i>
                             <span>
                                 User Vocabulary
+                            </span>
+                        </NavLink>
+                         <NavLink
+                            to="/admin/quiz-attempts"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-clipboard-check me-2"></i>
+                            <span>
+                                Quiz Attempts
                             </span>
                         </NavLink>
                         <div className="sidebar-section-title">

@@ -5,6 +5,9 @@ import { SubmitQuizAttemptDto } from "../dtos/QuizAttemptDto";
 import ApiError from "../common/ApiError";
 
 class QuizAttemptService {
+    public async findAll() {
+        return await QuizAttemptRepository.findAll();
+    }
     public async start(
         userId: string,
         quizId: string
@@ -210,6 +213,83 @@ class QuizAttemptService {
             )
         };
         return result;
+    }
+    public async getDetail(
+        attemptId: string
+    ) {
+        const attempt = await QuizAttemptRepository.findDetailById(
+            attemptId
+        );
+        if (!attempt) {
+            throw new ApiError(
+                404,
+                "Quiz attempt not found"
+            );
+        }
+        if (!attempt.submittedAt) {
+            throw new ApiError(
+                409,
+                "Quiz attempt has not been submitted yet"
+            );
+        }
+        return {
+            id: attempt.id,
+            user: attempt.user,
+            quiz: attempt.quiz,
+            score: attempt.score,
+            attemptNumber: attempt.attemptNumber,
+            startedAt: attempt.startedAt,
+            submittedAt: attempt.submittedAt,
+            questions: attempt.attemptAnswers.map(
+                attemptAnswer => {
+                    const correctAnswerIds =
+                        attemptAnswer.question.answers
+                            .filter(answer => answer.isCorrect)
+                            .map(answer => answer.id);
+                    const selectedAnswerIds =
+                        attemptAnswer.selectedAnswers
+                            .map(
+                                selectedAnswer =>
+                                    selectedAnswer.answerId
+                            );
+                    const isCorrect =
+                        correctAnswerIds.length ===
+                        selectedAnswerIds.length &&
+                        correctAnswerIds.every(
+                            answerId =>
+                                selectedAnswerIds.includes(
+                                    answerId
+                                )
+                        );
+                    return {
+                        questionId:
+                            attemptAnswer.question.id,
+                        question:
+                            attemptAnswer.question.content,
+                        selectedAnswers:
+                            attemptAnswer.selectedAnswers.map(
+                                selectedAnswer => ({
+                                    id: selectedAnswer.answer.id,
+                                    content:
+                                        selectedAnswer.answer.content
+                                })
+                            ),
+                        correctAnswers:
+                            attemptAnswer.question.answers
+                                .filter(
+                                    answer =>
+                                        answer.isCorrect
+                                )
+                                .map(answer => ({
+                                    id: answer.id,
+                                    content:
+                                        answer.content
+                                })),
+                        isCorrect
+                    };
+                }
+            )
+        };
     }
     public async getHistory(userId: string) {
         const attempts = await QuizAttemptRepository.findAllByUser(userId);
