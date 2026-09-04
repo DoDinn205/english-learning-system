@@ -121,49 +121,49 @@ class QuizAttemptRepository {
         });
     }
     public async findDetailById(
-    id: string
-) {
-    return prisma.quizAttempt.findUnique({
-        where: {
-            id
-        },
-        include: {
-            user: {
-                select: {
-                    id: true,
-                    fullName: true,
-                    email: true
-                }
+        id: string
+    ) {
+        return prisma.quizAttempt.findUnique({
+            where: {
+                id
             },
-            quiz: {
-                select: {
-                    id: true,
-                    title: true,
-                    description: true,
-                    passingScore: true
-                }
-            },
-            attemptAnswers: {
-                include: {
-                    question: {
-                        include: {
-                            answers: {
-                                orderBy: {
-                                    orderIndex: "asc"
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        fullName: true,
+                        email: true
+                    }
+                },
+                quiz: {
+                    select: {
+                        id: true,
+                        title: true,
+                        description: true,
+                        passingScore: true
+                    }
+                },
+                attemptAnswers: {
+                    include: {
+                        question: {
+                            include: {
+                                answers: {
+                                    orderBy: {
+                                        orderIndex: "asc"
+                                    }
                                 }
                             }
-                        }
-                    },
-                    selectedAnswers: {
-                        include: {
-                            answer: true
+                        },
+                        selectedAnswers: {
+                            include: {
+                                answer: true
+                            }
                         }
                     }
                 }
             }
-        }
-    });
-}
+        });
+    }
     public async findDetailByIdAndUser(
         id: string,
         userId: string
@@ -174,6 +174,12 @@ class QuizAttemptRepository {
                 userId
             },
             include: {
+                quiz: {
+                    select: {
+                        id: true,
+                        passingScore: true,
+                    }
+                },
                 attemptAnswers: {
                     include: {
                         question: {

@@ -124,7 +124,7 @@ function Sidebar() {
                                 User Vocabulary
                             </span>
                         </NavLink>
-                         <NavLink
+                        <NavLink
                             to="/admin/quiz-attempts"
                             className="sidebar-link"
                         >
@@ -292,27 +292,20 @@ function Sidebar() {
                 {/* STUDENT */}
 
                 {role === "STUDENT" && (
-
                     <>
-
                         <div className="sidebar-section">
-
                             <div className="sidebar-section-title">
                                 MY LEARNING
                             </div>
-
                             <NavLink
-                                to="/student/modules"
+                                to="/student/courses"
                                 className="sidebar-link"
                             >
-                                <i className="bi bi-collection-fill"></i>
-
+                                <i className="bi bi-mortarboard-fill"></i>
                                 <span>
-                                    Modules
+                                    My Courses
                                 </span>
                             </NavLink>
-
-
                             <NavLink
                                 to="/student/lessons"
                                 className="sidebar-link"

@@ -22,7 +22,10 @@ import enrollmentRouter from "./routes/EnrollmentRoute";
 import userLessonProgressRouter from "./routes/UserLessonProgressRoute";
 import userVocabularyRouter from "./routes/UserVocabularyRoute";
 import xpHistoryRouter from "./routes/XPHistoryRoute";
-import dashboardRouter from "./routes/DashboardRoute";
+import adminDashboardRouter from "./routes/AdminDashboardRoute";
+import studentDashboardRouter from "./routes/StudentDashboardRoute";
+import studentCourseRouter from "./routes/StudentCourseRoute";
+import studentLearningRouter from "./routes/StudentLearningRoute";
 
 const app = express();
 
@@ -48,8 +51,10 @@ app.use("/api/enrollments", enrollmentRouter);
 app.use("/api/user-lesson-progress", userLessonProgressRouter);
 app.use("/api/user-vocabularies", userVocabularyRouter);
 app.use("/api/xp-histories", xpHistoryRouter);
-app.use("/api/dashboard", dashboardRouter);
-
+app.use("/api/admin-dashboard", adminDashboardRouter);
+app.use("/api/student-dashboard", studentDashboardRouter);
+app.use("/api/student", studentCourseRouter);
+app.use("/api/student", studentLearningRouter);
 
 
 app.use(ErrorMiddleware);

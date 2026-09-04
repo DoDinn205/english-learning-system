@@ -2,6 +2,8 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import "../styles/admin.css";
+import "../styles/studentDashboard.css";
+import "../styles/studentLearning.css";
 
 function MainLayout() {
     return (

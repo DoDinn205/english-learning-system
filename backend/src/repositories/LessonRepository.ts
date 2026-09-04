@@ -16,6 +16,14 @@ class LessonRepository {
             }
         });
     }
+    public async findPublishedById(id: string) {
+        return prisma.lesson.findFirst({
+            where: {
+                id,
+                isPublished: true
+            }
+        });
+    }
     public async findByModuleAndOrderIndex(
         moduleId: string,
         orderIndex: number

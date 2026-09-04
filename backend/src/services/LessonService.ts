@@ -18,6 +18,16 @@ class LessonService {
         }
         return lesson;
     }
+    public async findPublishedById(id: string) {
+        const lesson = await LessonRepository.findPublishedById(id);
+        if (!lesson) {
+            throw new ApiError(
+                404,
+                "Lesson not found"
+            );
+        }
+        return lesson;
+    }
     public async create(data: LessonData) {
         const existedModule = await ModuleRepository.findById(data.moduleId);
         if (!existedModule) {

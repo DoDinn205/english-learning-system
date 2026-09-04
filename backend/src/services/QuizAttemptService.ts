@@ -164,55 +164,62 @@ class QuizAttemptService {
                 "Quiz attempt has not been submitted yet"
             );
         }
-        const result = {
+        const totalQuestions = attempt.attemptAnswers.length;
+        let correctQuestionCount = 0;
+        const questions = attempt.attemptAnswers.map(
+            attemptAnswer => {
+                const correctAnswerIds = attemptAnswer.question.answers
+                    .filter(answer => answer.isCorrect)
+                    .map(answer => answer.id);
+                const selectedAnswerIds = attemptAnswer.selectedAnswers
+                    .map(
+                        selectedAnswer => selectedAnswer.answerId
+                    );
+                const isCorrect =
+                    correctAnswerIds.length === selectedAnswerIds.length &&
+                    correctAnswerIds.every(
+                        answerId =>
+                            selectedAnswerIds.includes(answerId)
+                    );
+                if (isCorrect) {
+                    correctQuestionCount++;
+                }
+                return {
+                    questionId: attemptAnswer.question.id,
+                    question: attemptAnswer.question.content,
+                    questionType: attemptAnswer.question.questionType,
+                    explanation: attemptAnswer.question.explanation,
+                    selectedAnswers: attemptAnswer.selectedAnswers.map(
+                        selectedAnswer => ({
+                            id: selectedAnswer.answer.id,
+                            content: selectedAnswer.answer.content
+                        })
+                    ),
+                    correctAnswers: attemptAnswer.question.answers
+                        .filter(answer => answer.isCorrect)
+                        .map(answer => ({
+                            id: answer.id,
+                            content: answer.content
+                        })),
+                    isCorrect
+                };
+            }
+        );
+        const passingScore = attempt.quiz.passingScore;
+        const passed = attempt.score >= passingScore;
+        return {
             id: attempt.id,
             quizId: attempt.quizId,
             score: attempt.score,
             attemptNumber: attempt.attemptNumber,
+            passingScore,
+            passed,
+            totalQuestions,
+            correctQuestionCount,
             startedAt: attempt.startedAt,
             submittedAt: attempt.submittedAt,
-            questions: attempt.attemptAnswers.map(
-                attemptAnswer => {
-                    const correctAnswerIds = attemptAnswer.question.answers
-                        .filter(answer => answer.isCorrect
-                        )
-                        .map(
-                            answer => answer.id
-                        );
-                    const selectedAnswerIds = attemptAnswer.selectedAnswers
-                        .map(
-                            selectedAnswer => selectedAnswer.answerId
-                        );
-                    const isCorrect = correctAnswerIds.length === selectedAnswerIds.length &&
-                        correctAnswerIds.every(
-                            answerId => selectedAnswerIds.includes(
-                                answerId
-                            )
-                        );
-                    return {
-                        questionId: attemptAnswer.question.id,
-                        question: attemptAnswer.question.content,
-                        selectedAnswers: attemptAnswer.selectedAnswers.map(
-                            selectedAnswer => ({
-                                id: selectedAnswer.answer.id,
-                                content: selectedAnswer.answer.content
-                            })
-                        ),
-                        correctAnswers: attemptAnswer.question.answers.filter(
-                            answer => answer.isCorrect
-                        )
-                            .map(
-                                answer => ({
-                                    id: answer.id,
-                                    content: answer.content
-                                })
-                            ),
-                        isCorrect
-                    };
-                }
-            )
+            questions
         };
-        return result;
     }
     public async getDetail(
         attemptId: string

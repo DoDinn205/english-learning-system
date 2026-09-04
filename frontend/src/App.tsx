@@ -23,14 +23,18 @@ import UserVocabularyPage from "./pages/admin/UserVocabularyPage";
 import QuizAttemptPage from "./pages/admin/QuizAttemptPage";
 import XPHistoryPage from "./pages/admin/XPHistoryPage";
 import DashboardPage from "./pages/admin/DashboardPage";
+import StudentDashboardPage from "./pages/student/StudentDashboardPage";
+import StudentCoursesPage from "./pages/student/StudentCoursePage";
+import StudentLearningLayout from "./components/layout/StudentLearningLayout";
+import StudentLearningWelcomePage from "./pages/student/StudentLearningWelcomePage";
+import LessonLearningPage from "./pages/student/LessonLearningPage";
+import QuizLearningPage from "./pages/student/QuizLearningPage";
+
 
 
 
 function LecturerPage() {
   return <h1>LECTURER PAGE</h1>;
-}
-function StudentPage() {
-  return <h1>STUDENT PAGE</h1>;
 }
 function App() {
   return (
@@ -163,8 +167,31 @@ function App() {
         >
           <Route
             path="/student"
-            element={<StudentPage />}
+            element={<StudentDashboardPage />}
           />
+          <Route
+            path="/student/courses"
+            element={<StudentCoursesPage />}
+          />
+          <Route
+            path="/student/courses/:courseId/learn"
+            element={<StudentLearningLayout />}
+          >
+            <Route
+              index
+              element={<StudentLearningWelcomePage />}
+            />
+            
+            
+            <Route
+              path="quiz/:quizId"
+              element={<QuizLearningPage />}
+            />
+            <Route
+              path="lesson/:lessonId"
+              element={<LessonLearningPage />}
+            />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

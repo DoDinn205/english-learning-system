@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import AsyncHandler from "../utils/AsyncHandler";
 import ApiResponse from "../common/ApiResponse";
-import DashboardService from "../services/DashboardService";
+import DashboardService from "../services/AdminDashboardService";
 
-class DashboardController {
+class AdminDashboardController {
     public getDashboard = AsyncHandler(
         async (req: Request, res: Response) => {
             const dashboard =
@@ -17,4 +17,4 @@ class DashboardController {
     );
 }
 
-export default new DashboardController();
+export default new AdminDashboardController();

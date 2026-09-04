@@ -48,6 +48,6 @@ export interface DashboardData {
 }
 
 export const getDashboard = async () => {
-    const response = await api.get("/dashboard");
+    const response = await api.get("/admin-dashboard");
     return response.data;
 };

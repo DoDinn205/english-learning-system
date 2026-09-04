@@ -35,6 +35,23 @@ class LessonController {
             );
         }
     );
+    public getStudentLessonById = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const id = req.params.id;
+            if (Array.isArray(id)) {
+                throw new ApiError(
+                    400,
+                    "Invalid Lesson id"
+                );
+            }
+            const lesson = await LessonService.findPublishedById(id);
+            return ApiResponse.success(
+                res,
+                lesson,
+                "Get Lesson successfully"
+            );
+        }
+    );
     public create = AsyncHandler(
         async (req: Request, res: Response) => {
             const data: CreateLessonDto = req.body;

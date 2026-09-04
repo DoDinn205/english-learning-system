@@ -1,6 +1,6 @@
 import prisma from "../config/Prisma";
 
-class DashboardRepository {
+class AdminDashboardRepository {
     public async getDashboard() {
         const [
             totalUsers,
@@ -122,4 +122,4 @@ class DashboardRepository {
     }
 }
 
-export default new DashboardRepository();
+export default new AdminDashboardRepository();

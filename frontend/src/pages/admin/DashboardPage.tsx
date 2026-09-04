@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getDashboard, type DashboardData } from "../../api/dashboard.api";
+import { getDashboard, type DashboardData } from "../../api/adminDashboard.api";
 
 function DashboardPage() {
     const [dashboard, setDashboard] =
