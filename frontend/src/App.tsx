@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import LoginPage from "./pages/auth/LoginPage";
+import RegisterPage from "./pages/auth/RegisterPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 import MainLayout from "./layouts/MainLayout";
 import UsersPage from "./pages/admin/UsersPage";
 import RolesPage from "./pages/admin/RolesPage";
@@ -39,13 +41,24 @@ function App() {
           element={<LoginPage />}
         />
         <Route
+          path="/register"
+          element={<RegisterPage />}
+        />
+        <Route
           path="/login"
           element={<LoginPage />}
         />
-        <Route
-          element={<MainLayout />}
-        >
 
+
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["ADMIN"]}
+            >
+              <MainLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route
             path="/admin"
             element={<DashboardPage />}
@@ -122,13 +135,32 @@ function App() {
             path="/admin/media"
             element={<MediaPage />}
           />
+        </Route>
 
-
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["LECTURER"]}
+            >
+              <MainLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route
             path="/lecturer"
             element={<LecturerPage />}
           />
+        </Route>
 
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["STUDENT"]}
+            >
+              <MainLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route
             path="/student"
             element={<StudentPage />}
