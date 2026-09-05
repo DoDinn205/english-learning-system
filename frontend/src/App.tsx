@@ -29,7 +29,9 @@ import StudentLearningLayout from "./components/layout/StudentLearningLayout";
 import StudentLearningWelcomePage from "./pages/student/StudentLearningWelcomePage";
 import LessonLearningPage from "./pages/student/LessonLearningPage";
 import QuizLearningPage from "./pages/student/QuizLearningPage";
-
+import StudentXPHistoryPage from "./pages/student/StudentXPHistoryPage";
+import StudentVocabularyPage from "./pages/student/StudentVocabulariesPage";
+import GrammarLearningPage from "./pages/student/StudentGrammarLearningPage";
 
 
 
@@ -181,17 +183,27 @@ function App() {
               index
               element={<StudentLearningWelcomePage />}
             />
-            
-            
-            <Route
-              path="quiz/:quizId"
-              element={<QuizLearningPage />}
-            />
             <Route
               path="lesson/:lessonId"
               element={<LessonLearningPage />}
             />
+            <Route
+              path="lesson/:lessonId/vocabulary"
+              element={<StudentVocabularyPage />}
+            />
+            <Route
+              path="lesson/:lessonId/grammar"
+              element={<GrammarLearningPage />}
+            />
+            <Route
+              path="quiz/:quizId"
+              element={<QuizLearningPage />}
+            />
           </Route>
+          <Route
+            path="/student/xp-histories"
+            element={<StudentXPHistoryPage />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>

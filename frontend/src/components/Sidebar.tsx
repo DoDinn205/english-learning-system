@@ -306,100 +306,40 @@ function Sidebar() {
                                     My Courses
                                 </span>
                             </NavLink>
-                            <NavLink
-                                to="/student/lessons"
-                                className="sidebar-link"
-                            >
-                                <i className="bi bi-book-fill"></i>
-
-                                <span>
-                                    Lessons
-                                </span>
-                            </NavLink>
-
-
-                            <NavLink
-                                to="/student/vocabularies"
-                                className="sidebar-link"
-                            >
-                                <i className="bi bi-translate"></i>
-
-                                <span>
-                                    Vocabulary
-                                </span>
-                            </NavLink>
-
-
-                            <NavLink
-                                to="/student/quizzes"
-                                className="sidebar-link"
-                            >
-                                <i className="bi bi-patch-question-fill"></i>
-
-                                <span>
-                                    Quizzes
-                                </span>
-                            </NavLink>
-
                         </div>
-
-
                         <div className="sidebar-section">
-
                             <div className="sidebar-section-title">
                                 PROGRESS
                             </div>
-
                             <NavLink
-                                to="/student/xp-history"
+                                to="/student/xp-histories"
                                 className="sidebar-link"
                             >
                                 <i className="bi bi-star-fill"></i>
-
                                 <span>
                                     XP History
                                 </span>
                             </NavLink>
-
                         </div>
-
                     </>
-
                 )}
-
             </div>
-
 
             <div className="sidebar-footer">
-
                 <div className="sidebar-user-icon">
-
                     {user.fullName?.charAt(0) || "U"}
-
                 </div>
-
                 <div className="sidebar-user-info">
-
                     <div className="sidebar-user-name">
-
                         {user.fullName || "User"}
-
                     </div>
-
                     <div className="sidebar-user-role">
-
                         {role || "USER"}
-
                     </div>
-
                 </div>
-
             </div>
-
         </aside>
-
     );
-
 }
 
 export default Sidebar;

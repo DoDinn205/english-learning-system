@@ -1744,3 +1744,609 @@
     }
 
 }
+
+/* ================================
+   LESSON SECTIONS
+================================ */
+
+.lesson-learning-section {
+    margin-top: 32px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #edf0f4;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(20, 35, 60, 0.05);
+}
+
+.lesson-section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.lesson-section-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eef5ff;
+    color: #0d6efd;
+    font-size: 21px;
+}
+
+.lesson-section-icon.vocabulary {
+    background: #eef5ff;
+    color: #0d6efd;
+}
+
+.lesson-section-icon.grammar {
+    background: #f3efff;
+    color: #6f42c1;
+}
+
+.lesson-section-icon.quiz {
+    background: #fff5e8;
+    color: #f59f00;
+}
+
+.lesson-section-header > div:nth-child(2) {
+    min-width: 0;
+}
+
+.lesson-section-header span {
+    display: block;
+    margin-bottom: 3px;
+    color: #8a94a6;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.lesson-section-header h2 {
+    margin: 0;
+    color: #212529;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.lesson-section-count {
+    margin-left: auto;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: #f6f8fb;
+    color: #6c757d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ================================
+   VOCABULARY
+================================ */
+
+.vocabulary-learning-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.vocabulary-learning-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid #edf0f4;
+    border-radius: 14px;
+    background: #ffffff;
+    transition: transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.vocabulary-learning-card:hover {
+    transform: translateY(-2px);
+    border-color: #cfe0ff;
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.08);
+}
+
+.vocabulary-number {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eef5ff;
+    color: #0d6efd;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.vocabulary-learning-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.vocabulary-word-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+}
+
+.vocabulary-word-row h3 {
+    margin: 0;
+    color: #212529;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.vocabulary-pronunciation {
+    color: #8a94a6;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.vocabulary-audio-btn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: #eef5ff;
+    color: #0d6efd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.vocabulary-audio-btn:hover {
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+.vocabulary-meaning {
+    margin: 0 0 10px;
+    color: #495057;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.vocabulary-example {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #f8f9fb;
+    color: #6c757d;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.vocabulary-example i {
+    color: #0d6efd;
+}
+
+.vocabulary-difficulty {
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: #f8f9fb;
+    color: #8a94a6;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ================================
+   GRAMMAR
+================================ */
+
+.grammar-learning-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.grammar-learning-card {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #ece8f8;
+    border-radius: 14px;
+    background: #ffffff;
+    transition: transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.grammar-learning-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(111, 66, 193, 0.09);
+}
+
+.grammar-card-number {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #f3efff;
+    color: #6f42c1;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.grammar-learning-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.grammar-learning-content h3 {
+    margin: 0 0 9px;
+    color: #343a40;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.grammar-learning-content > p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.grammar-example {
+    margin-top: 15px;
+    padding: 12px;
+    border-left: 3px solid #6f42c1;
+    border-radius: 0 8px 8px 0;
+    background: #faf9ff;
+}
+
+.grammar-example span {
+    display: block;
+    margin-bottom: 4px;
+    color: #6f42c1;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.grammar-example p {
+    margin: 0;
+    color: #495057;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ================================
+   QUIZ
+================================ */
+
+.lesson-quiz-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.lesson-quiz-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 22px;
+    border: 1px solid #f0e5d4;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #fffbf5 100%
+    );
+}
+
+.lesson-quiz-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.lesson-quiz-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #fff1d6;
+    color: #f59f00;
+    font-size: 21px;
+}
+
+.lesson-quiz-info h3 {
+    margin: 0 0 5px;
+    color: #343a40;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.lesson-quiz-info p {
+    margin: 0 0 10px;
+    color: #6c757d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.lesson-quiz-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #b7791f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lesson-quiz-score i {
+    color: #f59f00;
+}
+
+.btn-start-lesson-quiz {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 125px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 10px;
+    background: #f59f00;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.btn-start-lesson-quiz:hover {
+    transform: translateY(-2px);
+    background: #e89100;
+}
+
+.btn-start-lesson-quiz i {
+    font-size: 16px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+    .grammar-learning-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .lesson-learning-section {
+        padding: 22px;
+    }
+
+    .lesson-section-header {
+        align-items: flex-start;
+    }
+
+    .lesson-section-count {
+        display: none;
+    }
+
+    .lesson-quiz-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-start-lesson-quiz {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .lesson-learning-section {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .lesson-section-header h2 {
+        font-size: 18px;
+    }
+
+    .vocabulary-learning-card {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .vocabulary-difficulty {
+        display: none;
+    }
+
+    .vocabulary-word-row h3 {
+        font-size: 17px;
+    }
+
+    .grammar-learning-card {
+        padding: 16px;
+    }
+
+    .lesson-quiz-card {
+        padding: 18px;
+    }
+
+    .lesson-quiz-info {
+        gap: 12px;
+    }
+}
+
+.lesson-grammar-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 28px;
+    border: 1px solid #e7ebf0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #faf8ff 100%);
+}
+
+.lesson-grammar-preview-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-grammar-preview-text h3 {
+    margin: 0 0 8px;
+    color: #263547;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.lesson-grammar-preview-text p {
+    max-width: 700px;
+    margin: 0;
+    color: #687385;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.lesson-grammar-preview-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.lesson-grammar-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #e5def8;
+    border-radius: 9px;
+    background: #f8f6ff;
+    color: #5d4b8a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lesson-grammar-topic i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7c5cc4;
+    font-size: 14px;
+}
+
+.lesson-grammar-more {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: #f0edf8;
+    color: #756a91;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-start-grammar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 190px;
+    height: 50px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 12px;
+    background: #7256b8;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(114, 86, 184, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-start-grammar:hover {
+    background: #6246a8;
+    box-shadow: 0 10px 24px rgba(114, 86, 184, 0.28);
+    transform: translateY(-2px);
+}
+
+.btn-start-grammar:active {
+    transform: translateY(0);
+}
+
+.btn-start-grammar i {
+    font-size: 14px;
+}
+
+.btn-start-grammar i:last-child {
+    margin-left: 2px;
+    transition: transform 0.2s ease;
+}
+
+.btn-start-grammar:hover i:last-child {
+    transform: translateX(3px);
+}
+
+.grammar-section .lesson-section-icon.grammar {
+    background: #f1edff;
+    color: #7256b8;
+}
+
+@media (max-width: 768px) {
+    .lesson-grammar-preview {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 24px;
+        padding: 22px;
+    }
+
+    .lesson-grammar-preview-text h3 {
+        font-size: 20px;
+    }
+
+    .btn-start-grammar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .lesson-grammar-preview {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .lesson-grammar-preview-topics {
+        gap: 8px;
+    }
+
+    .lesson-grammar-topic,
+    .lesson-grammar-more {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+}

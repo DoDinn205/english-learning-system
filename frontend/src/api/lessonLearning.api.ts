@@ -2,12 +2,67 @@ import api from "./axios";
 
 export interface StudentLesson {
     id: string;
+    lessonId: string;
+    word: string;
+    pronunciation: string | null;
+    meaning: string;
+    example: string | null;
+    audioUrl: string | null;
+    imageId: string | null;
+    difficulty: number;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface StudentGrammar {
+    id: string;
+    lessonId: string;
+    title: string;
+    explanation: string;
+    example: string | null;
+    imageId: string | null;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface StudentLessonQuiz {
+    id: string;
+    lessonId: string;
+    title: string;
+    description: string | null;
+    passingScore: number;
+    isPublished: boolean;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface StudentVocabulary {
+    id: string;
+    lessonId: string;
+    word: string;
+    pronunciation: string | null;
+    meaning: string;
+    example: string | null;
+    audioUrl: string | null;
+    imageId: string | null;
+    difficulty: number;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface StudentLesson {
+    id: string;
     moduleId: string;
     title: string;
-    description?: string | null;
-    content?: string | null;
+    description: string | null;
+    content: string | null;
     orderIndex: number;
     isPublished: boolean;
+    createdAt: string;
+    updatedAt: string;
+    vocabularies: StudentVocabulary[];
+    grammars: StudentGrammar[];
+    quizzes: StudentLessonQuiz[];
 }
 
 export interface UserLessonProgress {
@@ -32,7 +87,7 @@ export const startLesson = async (
     lessonId: string
 ): Promise<UserLessonProgress> => {
     const response = await api.post(
-        `/user-lesson-progress/${lessonId}/start`
+        `/user-lesson-progress/start/${lessonId}`
     );
     return response.data.data;
 };
@@ -41,7 +96,7 @@ export const completeLesson = async (
     lessonId: string
 ): Promise<UserLessonProgress> => {
     const response = await api.post(
-        `/user-lesson-progress/${lessonId}/complete`
+        `/user-lesson-progress/complete/${lessonId}`
     );
     return response.data.data;
 };

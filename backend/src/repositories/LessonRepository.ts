@@ -21,6 +21,26 @@ class LessonRepository {
             where: {
                 id,
                 isPublished: true
+            },
+            include: {
+                vocabularies: {
+                    orderBy: {
+                        word: "asc"
+                    }
+                },
+                grammars: {
+                    orderBy: {
+                        createdAt: "desc"
+                    }
+                },
+                quizzes: {
+                    where: {
+                        isPublished: true
+                    },
+                    orderBy: {
+                        createdAt: "desc"
+                    }
+                }
             }
         });
     }

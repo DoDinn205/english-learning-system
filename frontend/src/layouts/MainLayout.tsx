@@ -4,6 +4,10 @@ import Header from "../components/Header";
 import "../styles/admin.css";
 import "../styles/studentDashboard.css";
 import "../styles/studentLearning.css";
+import "../styles/studentXPHistory.css";
+import "../styles/studentVocabulary.css";
+import "../styles/studentGrammar.css";
+import "../styles/studentQuiz.css";
 
 function MainLayout() {
     return (
