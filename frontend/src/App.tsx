@@ -32,6 +32,11 @@ import QuizLearningPage from "./pages/student/QuizLearningPage";
 import StudentXPHistoryPage from "./pages/student/StudentXPHistoryPage";
 import StudentVocabularyPage from "./pages/student/StudentVocabulariesPage";
 import GrammarLearningPage from "./pages/student/StudentGrammarLearningPage";
+import ProfilePage from "./pages/account/ProfilePage";
+import ChangePasswordPage from "./pages/account/ChangePasswordPage";
+import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
+import VerifyOtpPage from "./pages/auth/VerifyOtpPage";
+import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
 
 
 
@@ -54,7 +59,18 @@ function App() {
           path="/login"
           element={<LoginPage />}
         />
-
+        <Route
+          path="/forgot-password"
+          element={<ForgotPasswordPage />}
+        />
+        <Route
+          path="/verify-otp"
+          element={<VerifyOtpPage />}
+        />
+        <Route
+          path="/reset-password"
+          element={<ResetPasswordPage />}
+        />
 
         <Route
           element={
@@ -68,6 +84,14 @@ function App() {
           <Route
             path="/admin"
             element={<DashboardPage />}
+          />
+          <Route
+            path="/admin/profile"
+            element={<ProfilePage />}
+          />
+          <Route
+            path="/admin/change-password"
+            element={<ChangePasswordPage />}
           />
           <Route
             path="/admin/users"
@@ -156,6 +180,14 @@ function App() {
             path="/lecturer"
             element={<LecturerPage />}
           />
+          <Route
+            path="/lecturer/profile"
+            element={<ProfilePage />}
+          />
+          <Route
+            path="/lecturer/change-password"
+            element={<ChangePasswordPage />}
+          />
         </Route>
 
         <Route
@@ -170,6 +202,14 @@ function App() {
           <Route
             path="/student"
             element={<StudentDashboardPage />}
+          />
+          <Route
+            path="/student/profile"
+            element={<ProfilePage />}
+          />
+          <Route
+            path="/student/change-password"
+            element={<ChangePasswordPage />}
           />
           <Route
             path="/student/courses"

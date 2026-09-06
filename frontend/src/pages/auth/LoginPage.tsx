@@ -218,6 +218,12 @@ function LoginPage() {
 
                         </div>
 
+                        <div className="auth-forgot-password">
+                            <Link to="/forgot-password">
+                                Forgot Password?
+                            </Link>
+                        </div>
+
 
                         {error && (
 

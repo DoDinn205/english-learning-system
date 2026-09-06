@@ -1,6 +1,7 @@
 import MediaRepository from "../repositories/MediaRepository";
 import ApiError from "../common/ApiError";
 import { MediaData } from "../types/Media";
+import path from "path";
 
 class MediaService {
     public async findAll() {
@@ -49,6 +50,40 @@ class MediaService {
             );
         }
         return await MediaRepository.delete(id);
+    }
+    public async upload(file: Express.Multer.File) {
+        if (!file) {
+            throw new ApiError(
+                400,
+                "Image file is required"
+            );
+        }
+
+        const fileUrl = `/uploads/${file.filename}`;
+
+        const extension = path
+            .extname(file.originalname)
+            .toLowerCase();
+
+        const mimeTypeMap: Record<string, string> = {
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".png": "image/png",
+            ".webp": "image/webp"
+        };
+
+        const mimeType =
+            file.mimetype === "application/octet-stream"
+                ? mimeTypeMap[extension] || file.mimetype
+                : file.mimetype;
+        const media = await MediaRepository.create({
+            fileName: file.originalname,
+            fileUrl,
+            mimeType,
+            fileSize: file.size
+        });
+
+        return media;
     }
 }
 

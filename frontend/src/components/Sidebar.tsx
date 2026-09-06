@@ -1,12 +1,50 @@
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 
 function Sidebar() {
 
-    const user = JSON.parse(
-        localStorage.getItem("user") || "{}"
+    const navigate = useNavigate();
+
+    const [user, setUser] = useState(
+        JSON.parse(
+            localStorage.getItem("user") || "{}"
+        )
     );
+    useEffect(() => {
+
+        const handleUserUpdated = () => {
+
+            const updatedUser = JSON.parse(
+                localStorage.getItem("user") || "{}"
+            );
+
+            setUser(updatedUser);
+        };
+
+        window.addEventListener(
+            "userUpdated",
+            handleUserUpdated
+        );
+
+        return () => {
+
+            window.removeEventListener(
+                "userUpdated",
+                handleUserUpdated
+            );
+
+        };
+
+    }, []);
 
     const role = user.role;
+
+    const profilePath =
+        role === "ADMIN"
+            ? "/admin/profile"
+            : role === "LECTURER"
+                ? "/lecturer/profile"
+                : "/student/profile";
 
     return (
 
@@ -325,18 +363,37 @@ function Sidebar() {
                 )}
             </div>
 
-            <div className="sidebar-footer">
+            <div
+                className="sidebar-footer"
+                onClick={() => navigate(profilePath)}
+                role="button"
+                tabIndex={0}
+            >
                 <div className="sidebar-user-icon">
-                    {user.fullName?.charAt(0) || "U"}
+                    {user.avatar?.fileUrl ? (
+                        <img
+                            src={`http://localhost:3000${user.avatar.fileUrl}`}
+                            alt={user.fullName || "User"}
+                        />
+                    ) : (
+                        user.fullName?.charAt(0).toUpperCase() || "U"
+                    )}
                 </div>
+
                 <div className="sidebar-user-info">
+
                     <div className="sidebar-user-name">
                         {user.fullName || "User"}
                     </div>
+
                     <div className="sidebar-user-role">
                         {role || "USER"}
                     </div>
+
                 </div>
+
+                <i className="bi bi-chevron-right sidebar-profile-arrow"></i>
+
             </div>
         </aside>
     );

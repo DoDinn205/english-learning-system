@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+import path from "path";
 
 import ErrorMiddleware from "./middlewares/ErrorMiddleware";
 import cEFRLevelRouter from "./routes/CEFRLevelRoute";
@@ -32,6 +33,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
+app.use(
+    "/uploads",
+    express.static(
+        path.join(process.cwd(), "uploads")
+    )
+);
+
 app.use("/api/cefr-levels", cEFRLevelRouter);
 app.use("/api/ranks", rankRouter);
 app.use("/api/users", userRouter);

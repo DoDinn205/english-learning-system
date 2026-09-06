@@ -18,6 +18,12 @@ export interface RegisterData {
     password: string;
 }
 
+export interface ChangePasswordData {
+    currentPassword: string;
+    newPassword: string;
+    confirmPassword: string;
+}
+
 export const login = async (
     email: string,
     password: string
@@ -43,3 +49,57 @@ export const register = async (
 
     return response.data.data;
 };
+
+export const changePassword = (
+    data: ChangePasswordData
+) => {
+    return api.put(
+        "/auth/change-password",
+        data
+    );
+};
+
+export const forgotPassword = (
+    email: string
+) => {
+    return api.post(
+        "/auth/forgot-password",
+        {
+            email
+        }
+    );
+};
+
+
+export const verifyResetOtp = (
+    email: string,
+    otp: string
+) => {
+    return api.post(
+        "/auth/verify-reset-otp",
+        {
+            email,
+            otp
+        }
+    );
+};
+
+export const resetPassword = (
+    email: string,
+    otp: string,
+    newPassword: string,
+    confirmPassword: string
+) => {
+    return api.post(
+        "/auth/reset-password",
+        {
+            email,
+            otp,
+            newPassword,
+            confirmPassword
+        }
+    );
+};
+
+
+

@@ -8,6 +8,8 @@ import "../styles/studentXPHistory.css";
 import "../styles/studentVocabulary.css";
 import "../styles/studentGrammar.css";
 import "../styles/studentQuiz.css";
+import "../styles/profilePage.css";
+import "../styles/changePasswordPage.css";
 
 function MainLayout() {
     return (

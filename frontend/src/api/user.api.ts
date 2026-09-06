@@ -1,3 +1,4 @@
+import type { ChangePasswordData } from "./auth.api";
 import api from "./axios";
 
 export interface User {
@@ -51,4 +52,24 @@ export const updateUser = async (
 export const deleteUser = async (id: string) => {
     const response = await api.delete(`/users/${id}`);
     return response.data;
+};
+export const getCurrentUser = async () => {
+    const response = await api.get("/users/me");
+    return response.data;
+};
+export const updateCurrentUser = async (
+    data: UpdateUserData
+) => {
+    const response = await api.put("/users/me", data);
+    return response.data;
+};
+export const changePassword = (
+    data:ChangePasswordData
+) => {
+    return api.put(
+        "/auth/change-password",
+        
+            data
+        
+    );
 };

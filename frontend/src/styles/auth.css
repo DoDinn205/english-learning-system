@@ -371,3 +371,18 @@
         font-size: 27px;
     }
 }
+
+.auth-forgot-password {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 20px;
+}
+.auth-forgot-password a {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.auth-forgot-password a:hover {
+    text-decoration: underline;
+}

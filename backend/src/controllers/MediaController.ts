@@ -82,6 +82,26 @@ class MediaController {
             );
         }
     );
+    public upload = AsyncHandler(
+        async (req: Request, res: Response) => {
+            if (!req.file) {
+                throw new ApiError(
+                    400,
+                    "Image file is required"
+                );
+            }
+
+            const media = await MediaService.upload(
+                req.file
+            );
+
+            return ApiResponse.success(
+                res,
+                media,
+                "Image uploaded successfully"
+            );
+        }
+    );
 }
 
 export default new MediaController();
