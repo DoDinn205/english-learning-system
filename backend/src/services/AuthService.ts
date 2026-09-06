@@ -1,8 +1,10 @@
 import UserRepository from "../repositories/UserRepository";
 import RoleRepository from "../repositories/RoleRepository";
+import PasswordResetTokenRepository from "../repositories/PasswordResetTokenRepository";
 import ApiError from "../common/ApiError";
 import Jwt from "../utils/Jwt";
 import bcrypt from "bcrypt";
+import MailService from "./MailService";
 
 class AuthService {
     public async register(
@@ -73,6 +75,154 @@ class AuthService {
                 role: user.role.name
             }
         };
+    }
+    public async changePassword(
+        userId: string,
+        currentPassword: string,
+        newPassword: string,
+        confirmPassword: string
+    ) {
+        if (newPassword !== confirmPassword) {
+            throw new ApiError(
+                400,
+                "New password and confirm password do not match"
+            );
+        }
+        const user = await UserRepository.findByIdWithPassword(
+            userId
+        );
+        if (!user) {
+            throw new ApiError(
+                404,
+                "User not found"
+            );
+        }
+        const isCurrentPasswordValid = await bcrypt.compare(
+            currentPassword,
+            user.password
+        );
+        if (!isCurrentPasswordValid) {
+            throw new ApiError(
+                400,
+                "Current password is incorrect"
+            );
+        }
+        if (currentPassword === newPassword) {
+            throw new ApiError(
+                400,
+                "New password must be different from current password"
+            );
+        }
+        const hashedPassword = await bcrypt.hash(
+            newPassword,
+            10
+        );
+        await UserRepository.update(userId, {
+            password: hashedPassword
+        });
+    }
+    public async forgotPassword(email: string) {
+        const user = await UserRepository.findByEmail(email);
+
+        if (!user) {
+            throw new ApiError(
+                404,
+                "User not found"
+            );
+        }
+
+        const otp = Math.floor(
+            100000 + Math.random() * 900000
+        ).toString();
+
+        const expiresAt = new Date(
+            Date.now() + 10 * 60 * 1000
+        );
+
+        await PasswordResetTokenRepository.deleteByUserId(
+            user.id
+        );
+
+        await PasswordResetTokenRepository.create(
+            user.id,
+            otp,
+            expiresAt
+        );
+
+        await MailService.sendResetPasswordOtp(
+            user.email,
+            otp
+        );
+
+        return {
+            email: user.email
+        };
+    }
+    public async verifyResetOtp(
+        email: string,
+        otp: string
+    ) {
+        const user = await UserRepository.findByEmail(email);
+        if (!user) {
+            throw new ApiError(
+                404,
+                "User not found"
+            );
+        }
+        const passwordResetToken =
+            await PasswordResetTokenRepository.findValidToken(
+                user.id,
+                otp
+            );
+
+        if (!passwordResetToken) {
+            throw new ApiError(
+                400,
+                "Invalid or expired OTP"
+            );
+        }
+        return true;
+    }
+    public async resetPassword(
+        email: string,
+        otp: string,
+        newPassword: string,
+        confirmPassword: string
+    ) {
+        if (newPassword !== confirmPassword) {
+            throw new ApiError(
+                400,
+                "New password and confirm password do not match"
+            );
+        }
+        const user = await UserRepository.findByEmail(email);
+        if (!user) {
+            throw new ApiError(
+                404,
+                "User not found"
+            );
+        }
+        const passwordResetToken =
+            await PasswordResetTokenRepository.findValidToken(
+                user.id,
+                otp
+            );
+        if (!passwordResetToken) {
+            throw new ApiError(
+                400,
+                "Invalid or expired OTP"
+            );
+        }
+        const hashedPassword = await bcrypt.hash(
+            newPassword,
+            10
+        );
+        await UserRepository.update(user.id, {
+            password: hashedPassword
+        });
+        await PasswordResetTokenRepository.deleteByUserId(
+            user.id
+        );
     }
 }
 

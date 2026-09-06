@@ -58,6 +58,17 @@ class UserRepository {
             }
         });
     }
+    public async findByIdWithPassword(id: string) {
+        return prisma.user.findUnique({
+            where: {
+                id
+            },
+            select: {
+                id: true,
+                password: true
+            }
+        });
+    }
     public async findByEmail(email: string) {
         return prisma.user.findUnique({
             where: {

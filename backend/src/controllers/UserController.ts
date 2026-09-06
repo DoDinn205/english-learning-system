@@ -18,6 +18,44 @@ class UserController {
             );
         }
     );
+    public getMyProfile = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const userId = req.user?.userId;
+            if (!userId) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
+            const user = await UserService.findById(userId);
+            return ApiResponse.success(
+                res,
+                user,
+                "Get profile successfully"
+            );
+        }
+    );
+    public updateMyProfile = AsyncHandler(
+        async (req: Request, res: Response) => {
+            const userId = req.user?.userId;
+            if (!userId) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
+            const data: UpdateUserDto = req.body;
+            const user = await UserService.update(userId, {
+                fullName: data.fullName,
+                avatarMediaId: data.avatarMediaId
+            });
+            return ApiResponse.success(
+                res,
+                user,
+                "Update profile successfully"
+            );
+        }
+    );
     public getById = AsyncHandler(
         async (req: Request, res: Response) => {
             const id = req.params.id;
@@ -27,7 +65,6 @@ class UserController {
                     "Invalid User id"
                 );
             }
-
             const user = await UserService.findById(id);
             return ApiResponse.success(
                 res,
