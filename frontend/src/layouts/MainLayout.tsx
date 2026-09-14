@@ -10,6 +10,7 @@ import "../styles/studentGrammar.css";
 import "../styles/studentQuiz.css";
 import "../styles/profilePage.css";
 import "../styles/changePasswordPage.css";
+import "../styles/course.css";
 
 function MainLayout() {
     return (

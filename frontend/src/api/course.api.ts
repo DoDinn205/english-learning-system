@@ -9,6 +9,15 @@ export interface Course {
     slug: string;
     description: string | null;
     thumbnailId: string | null;
+    thumbnail: {
+        id: string;
+        fileName: string;
+        fileUrl: string;
+        mimeType: string;
+        fileSize: number;
+        createdAt: string;
+        updatedAt: string;
+    } | null;
     isPublished: boolean;
     createdAt: string;
     updatedAt: string;

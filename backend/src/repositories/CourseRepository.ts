@@ -4,6 +4,9 @@ import { CourseData } from "../types/Course";
 class CourseRepository {
     public async findAll() {
         return prisma.course.findMany({
+            include: {
+                thumbnail: true
+            },
             orderBy: {
                 createdAt: "desc"
             }
@@ -13,6 +16,9 @@ class CourseRepository {
         return prisma.course.findUnique({
             where: {
                 id
+            },
+            include: {
+                thumbnail: true
             }
         });
     }
@@ -54,5 +60,4 @@ class CourseRepository {
         });
     }
 }
-
 export default new CourseRepository();

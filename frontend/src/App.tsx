@@ -37,6 +37,7 @@ import ChangePasswordPage from "./pages/account/ChangePasswordPage";
 import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
 import VerifyOtpPage from "./pages/auth/VerifyOtpPage";
 import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
+import CourseListPage from "./pages/guest/CourseListPage";
 
 
 
@@ -245,6 +246,9 @@ function App() {
             element={<StudentXPHistoryPage />}
           />
         </Route>
+        <Route path="/courses"
+          element={<CourseListPage />}
+        />
       </Routes>
     </BrowserRouter>
   );
