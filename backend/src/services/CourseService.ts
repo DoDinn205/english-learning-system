@@ -20,6 +20,16 @@ class CourseService {
         }
         return course;
     }
+    public async findPublishedById(id: string) {
+        const course = await CourseRepository.findPublishedById(id);
+        if (!course) {
+            throw new ApiError(
+                404,
+                "Course not found"
+            );
+        }
+        return course;
+    }
     public async create(data: CourseData) {
         const existedCourseCode = await CourseRepository.findByCode(data.code);
         if (existedCourseCode) {

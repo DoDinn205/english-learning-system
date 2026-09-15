@@ -27,8 +27,7 @@ class CourseController {
                     "Invalid Course id"
                 );
             }
-
-            const course = await CourseService.findById(id);
+            const course = await CourseService.findPublishedById(id);
             return ApiResponse.success(
                 res,
                 course,

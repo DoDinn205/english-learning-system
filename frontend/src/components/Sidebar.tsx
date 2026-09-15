@@ -281,7 +281,18 @@ function Sidebar() {
                             </span>
 
                         </NavLink>
+                        <NavLink
+                            to="/lecturer/grammars"
+                            className="sidebar-link"
+                        >
 
+                            <i className="bi bi-book me"></i>
+
+                            <span>
+                                Grammars
+                            </span>
+
+                        </NavLink>
 
                         <NavLink
                             to="/lecturer/lessons"
@@ -296,7 +307,16 @@ function Sidebar() {
 
                         </NavLink>
 
+                        <NavLink
+                            to="/lecturer/quizzes"
+                            className="sidebar-link"
+                        >
+                            <i className="bi bi-patch-question-fill"></i>
+                            <span>
+                                Quizzes
+                            </span>
 
+                        </NavLink>
                         <NavLink
                             to="/lecturer/vocabularies"
                             className="sidebar-link"
@@ -309,18 +329,31 @@ function Sidebar() {
                             </span>
 
                         </NavLink>
-
-
                         <NavLink
-                            to="/lecturer/quizzes"
+                            to="/lecturer/questions"
                             className="sidebar-link"
                         >
-                            <i className="bi bi-patch-question-fill"></i>
+
+                            <i className="bi bi-question-circle me"></i>
+
                             <span>
-                                Quizzes
+                                Questions
                             </span>
 
                         </NavLink>
+                        <NavLink
+                            to="/lecturer/answers"
+                            className="sidebar-link"
+                        >
+
+                            <i className="bi bi-check-circle me"></i>
+
+                            <span>
+                                Answers
+                            </span>
+
+                        </NavLink>
+
 
                     </div>
 

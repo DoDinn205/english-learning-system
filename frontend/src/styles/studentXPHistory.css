@@ -1,17 +1,8 @@
-/* ========================================
-   STUDENT XP HISTORY
-======================================== */
-
 .student-xp-history {
     width: 100%;
     max-width: 1400px;
     margin: 0 auto;
 }
-
-
-/* ========================================
-   HEADER
-======================================== */
 
 .xp-history-header {
     margin-bottom: 30px;
@@ -35,11 +26,6 @@
 
     font-size: 15px;
 }
-
-
-/* ========================================
-   XP SUMMARY
-======================================== */
 
 .xp-summary-grid {
     display: grid;
@@ -84,15 +70,10 @@
     box-shadow: 0 12px 30px rgba(20, 35, 60, 0.1);
 }
 
-
-/* TOTAL XP CARD */
-
 .xp-total-card {
-    background: linear-gradient(
-        135deg,
-        #0d6efd,
-        #4f8df7
-    );
+    background: linear-gradient(135deg,
+            #0d6efd,
+            #4f8df7);
 
     border: none;
 
@@ -120,9 +101,6 @@
     box-shadow:
         0 15px 35px rgba(13, 110, 253, 0.28);
 }
-
-
-/* ICON */
 
 .xp-summary-icon {
     position: relative;
@@ -153,9 +131,6 @@
 
     backdrop-filter: blur(8px);
 }
-
-
-/* CONTENT */
 
 .xp-summary-content {
     position: relative;
@@ -191,11 +166,6 @@
     color: #ffffff;
 }
 
-
-/* ========================================
-   HISTORY CARD
-======================================== */
-
 .xp-history-card {
     background: #ffffff;
 
@@ -208,9 +178,6 @@
 
     overflow: hidden;
 }
-
-
-/* CARD HEADER */
 
 .xp-history-card-header {
     display: flex;
@@ -241,9 +208,6 @@
     font-size: 13px;
 }
 
-
-/* ACTIVITY COUNT */
-
 .xp-history-count {
     display: flex;
     align-items: center;
@@ -272,18 +236,10 @@
     font-size: 15px;
 }
 
-
-/* ========================================
-   HISTORY LIST
-======================================== */
-
 .xp-history-list {
     display: flex;
     flex-direction: column;
 }
-
-
-/* ITEM */
 
 .xp-history-item {
     display: flex;
@@ -307,9 +263,6 @@
     background: #f8faff;
 }
 
-
-/* ACTIVITY ICON */
-
 .xp-history-icon {
     width: 48px;
     height: 48px;
@@ -325,28 +278,17 @@
     font-size: 20px;
 }
 
-
-/* LESSON */
-
 .xp-history-icon.lesson {
     background: #eef4ff;
 
     color: #0d6efd;
 }
 
-
-/* QUIZ */
-
 .xp-history-icon.quiz {
     background: #f3efff;
 
     color: #7048e8;
 }
-
-
-/* ========================================
-   ACTIVITY INFO
-======================================== */
 
 .xp-history-info {
     flex: 1;
@@ -391,11 +333,6 @@
     font-size: 12px;
 }
 
-
-/* ========================================
-   XP EARNED
-======================================== */
-
 .xp-earned {
     flex-shrink: 0;
 
@@ -418,11 +355,6 @@
     font-size: 14px;
     font-weight: 700;
 }
-
-
-/* ========================================
-   EMPTY STATE
-======================================== */
 
 .xp-history-empty {
     min-height: 360px;
@@ -478,11 +410,6 @@
     line-height: 1.6;
 }
 
-
-/* ========================================
-   LOADING
-======================================== */
-
 .xp-history-loading,
 .xp-history-error {
     min-height: 400px;
@@ -513,16 +440,13 @@
     margin: 15px 0 0;
 }
 
-
-/* ERROR */
-
 .xp-history-error {
     color: #dc3545;
 
     text-align: center;
 }
 
-.xp-history-error > i {
+.xp-history-error>i {
     margin-bottom: 14px;
 
     font-size: 38px;
@@ -536,11 +460,6 @@
     margin-bottom: 20px;
 }
 
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
 @media (max-width: 1000px) {
 
     .xp-summary-grid {
@@ -553,7 +472,6 @@
     }
 
 }
-
 
 @media (max-width: 768px) {
 
@@ -574,7 +492,6 @@
     }
 
 }
-
 
 @media (max-width: 576px) {
 

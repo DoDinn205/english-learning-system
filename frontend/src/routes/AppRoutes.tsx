@@ -1,22 +1,14 @@
-import {
-    BrowserRouter,
-    Routes,
-    Route,
-    Navigate
-} from "react-router-dom";
-
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "../pages/auth/LoginPage";
 
 function AppRoutes() {
     return (
         <BrowserRouter>
             <Routes>
-
                 <Route
                     path="/login"
                     element={<LoginPage />}
                 />
-
                 <Route
                     path="/"
                     element={
@@ -26,7 +18,6 @@ function AppRoutes() {
                         />
                     }
                 />
-
                 <Route
                     path="*"
                     element={
@@ -36,7 +27,6 @@ function AppRoutes() {
                         />
                     }
                 />
-
             </Routes>
         </BrowserRouter>
     );

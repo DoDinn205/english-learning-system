@@ -11,6 +11,7 @@ import "../styles/studentQuiz.css";
 import "../styles/profilePage.css";
 import "../styles/changePasswordPage.css";
 import "../styles/course.css";
+import "../styles/guest.css";
 
 function MainLayout() {
     return (

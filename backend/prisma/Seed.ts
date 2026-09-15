@@ -4,10 +4,7 @@ import { seedCEFRLevel } from "./seed/CEFRLevelSeed";
 import { seedMedia } from "./seed/MediaSeed";
 
 async function main() {
-    await seedRole();
-    await seedRank();
     await seedCEFRLevel();
-    await seedMedia();
 }
 
 main()

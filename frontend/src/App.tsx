@@ -40,19 +40,24 @@ import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
 import CourseListPage from "./pages/guest/CourseListPage";
 import CourseDetailPage from "./pages/guest/CourseDetailPage";
 import StudentBrowseCoursesPage from "./pages/student/StudentBrowseCoursesPage";
+import LecturerPage from "./pages/lecturer/LecturerPage";
+import LecturerModulePage from "./pages/lecturer/LecturerModulePage";
+import LecturerLessonPage from "./pages/lecturer/LecturerLessonPage";
+import LecturerVocabularyPage from "./pages/lecturer/LecturerVocabularyPage";
+import LecturerGrammarPage from "./pages/lecturer/LecturerGrammarPage";
+import LecturerQuizPage from "./pages/lecturer/LecturerQuizPage";
+import LecturerQuestionPage from "./pages/lecturer/LecturerQuestionPage";
+import LecturerAnswerPage from "./pages/lecturer/LecturerAnswerPage";
 
 
 
-function LecturerPage() {
-  return <h1>LECTURER PAGE</h1>;
-}
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route
           path="/"
-          element={<LoginPage />}
+          element={<CourseListPage />}
         />
         <Route
           path="/register"
@@ -190,6 +195,33 @@ function App() {
           <Route
             path="/lecturer/change-password"
             element={<ChangePasswordPage />}
+          />
+          <Route
+            path="/lecturer/modules"
+            element={<LecturerModulePage />}
+          />
+          <Route path="/lecturer/grammars"
+            element={<LecturerGrammarPage />}
+          />
+          <Route
+            path="/lecturer/lessons"
+            element={<LecturerLessonPage />}
+          />
+          <Route
+            path="/lecturer/quizzes"
+            element={<LecturerQuizPage />}
+          />
+          <Route
+            path="/lecturer/vocabularies"
+            element={<LecturerVocabularyPage />}
+          />
+          <Route
+            path="/lecturer/questions"
+            element={<LecturerQuestionPage />}
+          />
+          <Route
+            path="/lecturer/answers"
+            element={<LecturerAnswerPage />}
           />
         </Route>
 

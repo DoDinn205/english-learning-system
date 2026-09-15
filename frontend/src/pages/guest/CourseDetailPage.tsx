@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { type Course, getCourseById } from "../../api/course.api";
 import { enrollCourse } from "../../api/enrollment.api";
+import GuestHeader from "../../components/layout/GuestHeader";
+
 const API_BASE_URL = "http://localhost:3000";
 const CourseDetailPage = () => {
     const { id } = useParams<{ id: string }>();
@@ -93,110 +95,115 @@ const CourseDetailPage = () => {
         navigate("/courses");
     };
     return (
-        <div className="course-detail-page">
-            <button
-                type="button"
-                className="course-back-button"
-                onClick={handleBack}
-            >
-                ← Quay lại khóa học
-            </button>
-            <section className="course-detail-header">
-                <div className="course-detail-thumbnail">
-                    {thumbnailUrl ? (
-                        <img
-                            src={thumbnailUrl}
-                            alt={course.title}
-                        />
-                    ) : (
-                        <div className="course-thumbnail-placeholder">
-                            English Course
-                        </div>
-                    )}
-                </div>
-                <div className="course-detail-info">
-                    <span className="course-code">
-                        {course.code}
-                    </span>
-                    <h1>{course.title}</h1>
-                    <div className="course-level">
-                        {course.level.code} - {course.level.name}
-                    </div>
-                    <p>
-                        {course.description ||
-                            "Chưa có mô tả cho khóa học này."}
-                    </p>
+        <>
+            <GuestHeader />
+            <div className="course-detail-page">
+                <div className="course-detail-page">
                     <button
                         type="button"
-                        className="course-enroll-button"
-                        onClick={handleEnroll}
+                        className="course-back-button"
+                        onClick={handleBack}
                     >
-                        Đăng ký khóa học
+                        ← Quay lại khóa học
                     </button>
-                </div>
-            </section>
-            <section className="course-content-section">
-                <h2>Nội dung khóa học</h2>
-                {course.modules.length === 0 ? (
-                    <div className="course-message">
-                        Khóa học chưa có nội dung.
-                    </div>
-                ) : (
-                    <div className="course-module-list">
-                        {course.modules.map((module, moduleIndex) => (
-                            <div
-                                className="course-module"
-                                key={module.id}
-                            >
-                                <div className="course-module-header">
-                                    <div>
-                                        <span>
-                                            Module {moduleIndex + 1}
-                                        </span>
-                                        <h3>{module.title}</h3>
-                                    </div>
+                    <section className="course-detail-header">
+                        <div className="course-detail-thumbnail">
+                            {thumbnailUrl ? (
+                                <img
+                                    src={thumbnailUrl}
+                                    alt={course.title}
+                                />
+                            ) : (
+                                <div className="course-thumbnail-placeholder">
+                                    {course.title?.trim().charAt(0).toUpperCase() || "E"}
                                 </div>
-                                {module.description && (
-                                    <p className="course-module-description">
-                                        {module.description}
-                                    </p>
-                                )}
-                                {module.lessons.length === 0 ? (
-                                    <div className="course-empty-lesson">
-                                        Chưa có bài học.
-                                    </div>
-                                ) : (
-                                    <div className="course-lesson-list">
-                                        {module.lessons.map(
-                                            (lesson, lessonIndex) => (
-                                                <div
-                                                    className="course-lesson"
-                                                    key={lesson.id}
-                                                >
-                                                    <span>
-                                                        {lessonIndex + 1}
-                                                    </span>
-                                                    <div>
-                                                        <h4>
-                                                            {lesson.title}
-                                                        </h4>
-                                                        {lesson.description && (
-                                                            <p>
-                                                                {lesson.description}
-                                                            </p>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            )
+                            )}
+                        </div>
+                        <div className="course-detail-info">
+                            <span className="course-code">
+                                {course.code}
+                            </span>
+                            <h1>{course.title}</h1>
+                            <div className="course-level">
+                                {course.level.code} - {course.level.name}
+                            </div>
+                            <p>
+                                {course.description ||
+                                    "Chưa có mô tả cho khóa học này."}
+                            </p>
+                            <button
+                                type="button"
+                                className="course-enroll-button"
+                                onClick={handleEnroll}
+                            >
+                                Đăng ký khóa học
+                            </button>
+                        </div>
+                    </section>
+                    <section className="course-content-section">
+                        <h2>Nội dung khóa học</h2>
+                        {course.modules.length === 0 ? (
+                            <div className="course-message">
+                                Khóa học chưa có nội dung.
+                            </div>
+                        ) : (
+                            <div className="course-module-list">
+                                {course.modules.map((module, moduleIndex) => (
+                                    <div
+                                        className="course-module"
+                                        key={module.id}
+                                    >
+                                        <div className="course-module-header">
+                                            <div>
+                                                <span>
+                                                    Module {moduleIndex + 1}
+                                                </span>
+                                                <h3>{module.title}</h3>
+                                            </div>
+                                        </div>
+                                        {module.description && (
+                                            <p className="course-module-description">
+                                                {module.description}
+                                            </p>
+                                        )}
+                                        {module.lessons.length === 0 ? (
+                                            <div className="course-empty-lesson">
+                                                Chưa có bài học.
+                                            </div>
+                                        ) : (
+                                            <div className="course-lesson-list">
+                                                {module.lessons.map(
+                                                    (lesson, lessonIndex) => (
+                                                        <div
+                                                            className="course-lesson"
+                                                            key={lesson.id}
+                                                        >
+                                                            <span>
+                                                                {lessonIndex + 1}
+                                                            </span>
+                                                            <div>
+                                                                <h4>
+                                                                    {lesson.title}
+                                                                </h4>
+                                                                {lesson.description && (
+                                                                    <p>
+                                                                        {lesson.description}
+                                                                    </p>
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                    )
+                                                )}
+                                            </div>
                                         )}
                                     </div>
-                                )}
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                )}
-            </section>
-        </div>
+                        )}
+                    </section>
+                </div>
+            </div>
+        </>
     );
 };
 export default CourseDetailPage;
