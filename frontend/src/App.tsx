@@ -38,6 +38,8 @@ import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
 import VerifyOtpPage from "./pages/auth/VerifyOtpPage";
 import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
 import CourseListPage from "./pages/guest/CourseListPage";
+import CourseDetailPage from "./pages/guest/CourseDetailPage";
+import StudentBrowseCoursesPage from "./pages/student/StudentBrowseCoursesPage";
 
 
 
@@ -217,6 +219,10 @@ function App() {
             element={<StudentCoursesPage />}
           />
           <Route
+            path="/student/courses/browse"
+            element={<StudentBrowseCoursesPage />}
+          />
+          <Route
             path="/student/courses/:courseId/learn"
             element={<StudentLearningLayout />}
           >
@@ -248,6 +254,10 @@ function App() {
         </Route>
         <Route path="/courses"
           element={<CourseListPage />}
+        />
+        <Route
+          path="/courses/:id"
+          element={<CourseDetailPage />}
         />
       </Routes>
     </BrowserRouter>

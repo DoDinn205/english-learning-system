@@ -344,6 +344,15 @@ function Sidebar() {
                                     My Courses
                                 </span>
                             </NavLink>
+                            <NavLink
+                                to="/student/courses/browse"
+                                className="sidebar-link"
+                            >
+                                <i className="bi bi-compass-fill"></i>
+                                <span>
+                                    Browse Courses
+                                </span>
+                            </NavLink>
                         </div>
                         <div className="sidebar-section">
                             <div className="sidebar-section-title">

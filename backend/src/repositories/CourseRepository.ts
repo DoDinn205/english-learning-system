@@ -15,10 +15,30 @@ class CourseRepository {
     public async findById(id: string) {
         return prisma.course.findUnique({
             where: {
-                id
+                id,
+                isPublished: true
             },
             include: {
-                thumbnail: true
+                level: true,
+                thumbnail: true,
+                modules: {
+                    where: {
+                        isPublished: true
+                    },
+                    orderBy: {
+                        orderIndex: "asc"
+                    },
+                    include: {
+                        lessons: {
+                            where: {
+                                isPublished: true
+                            },
+                            orderBy: {
+                                orderIndex: "asc"
+                            }
+                        }
+                    }
+                }
             }
         });
     }

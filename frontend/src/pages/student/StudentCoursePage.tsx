@@ -36,7 +36,7 @@ function StudentCoursesPage() {
             return;
         }
         navigate(
-            `/student/courses/${course.id}/learn/lessons/${course.continueLesson.id}`
+            `/student/courses/${course.id}/learn/lesson/${course.continueLesson.id}`
         );
     };
     if (loading) {

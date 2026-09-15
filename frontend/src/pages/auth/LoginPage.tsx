@@ -1,13 +1,13 @@
 import { useState, type SyntheticEvent } from "react";
 import axios from "axios";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import { login } from "../../api/auth.api";
 
 import "../../styles/auth.css";
 
 function LoginPage() {
     const navigate = useNavigate();
-
+    const location = useLocation();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -59,6 +59,13 @@ function LoginPage() {
                 "user",
                 JSON.stringify(user)
             );
+
+            const from = location.state?.from;
+
+            if (from) {
+                navigate(from);
+                return;
+            }
 
             redirectByRole(user.role);
 

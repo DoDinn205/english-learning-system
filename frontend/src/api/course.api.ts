@@ -21,6 +21,39 @@ export interface Course {
     isPublished: boolean;
     createdAt: string;
     updatedAt: string;
+    level: {
+        id: string;
+        code: string;
+        name: string;
+        description: string | null;
+        createdAt: string;
+        updatedAt: string;
+    };
+    modules: CourseModule[];
+}
+
+export interface CourseLesson {
+    id: string;
+    moduleId: string;
+    title: string;
+    description: string | null;
+    content: string | null;
+    orderIndex: number;
+    isPublished: boolean;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface CourseModule {
+    id: string;
+    courseId: string;
+    title: string;
+    description: string | null;
+    orderIndex: number;
+    isPublished: boolean;
+    createdAt: string;
+    updatedAt: string;
+    lessons: CourseLesson[];
 }
 
 export interface CreateCourseData {
