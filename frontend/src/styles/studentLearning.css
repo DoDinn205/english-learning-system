@@ -228,9 +228,11 @@
 .learning-main {
     flex: 1;
     min-width: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    background: #f6f8fc;
 }
 
 .learning-main-content {
@@ -294,14 +296,6 @@
     color: #8a94a6;
     font-size: 11px;
     margin-bottom: 2px;
-}
-
-.learning-nav-btn strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #343a40;
-    font-size: 13px;
 }
 
 .learning-welcome,
@@ -468,12 +462,6 @@
     }
 }
 
-.learning-main {
-    flex: 1;
-    min-width: 0;
-    min-height: 100vh;
-    background: #f6f8fc;
-}
 
 .learning-main-inner {
     max-width: 1000px;
@@ -664,11 +652,6 @@
     flex-direction: column;
 }
 
-.learning-nav-btn span {
-    margin-bottom: 4px;
-    color: #6c757d;
-    font-size: 12px;
-}
 
 .learning-nav-btn strong {
     overflow: hidden;
@@ -1372,11 +1355,6 @@
     }
 }
 
-
-/* =========================================
-   LESSON LEARNING PAGE
-========================================= */
-
 .lesson-learning-page {
     width: 100%;
     min-height: 100%;
@@ -1388,11 +1366,6 @@
     max-width: 1100px;
     margin: 0 auto;
 }
-
-
-/* =========================================
-   LESSON HEADER
-========================================= */
 
 .lesson-learning-header {
     position: relative;
