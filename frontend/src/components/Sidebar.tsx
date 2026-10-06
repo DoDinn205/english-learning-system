@@ -2,80 +2,55 @@ import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 
 function Sidebar() {
-
     const navigate = useNavigate();
-
     const [user, setUser] = useState(
         JSON.parse(
             localStorage.getItem("user") || "{}"
         )
     );
     useEffect(() => {
-
         const handleUserUpdated = () => {
-
             const updatedUser = JSON.parse(
                 localStorage.getItem("user") || "{}"
             );
-
             setUser(updatedUser);
         };
-
         window.addEventListener(
             "userUpdated",
             handleUserUpdated
         );
-
         return () => {
-
             window.removeEventListener(
                 "userUpdated",
                 handleUserUpdated
             );
-
         };
-
     }, []);
-
     const role = user.role;
-
     const profilePath =
         role === "ADMIN"
             ? "/admin/profile"
             : role === "LECTURER"
                 ? "/lecturer/profile"
                 : "/student/profile";
-
     return (
-
         <aside id="sidebar-wrapper">
-
             {/* Logo */}
             <div className="sidebar-brand">
-
                 <div className="brand-icon">
                     <i className="bi bi-mortarboard-fill"></i>
                 </div>
-
                 <div>
-
                     <div className="brand-title">
                         English Learning
                     </div>
-
                     <div className="brand-subtitle">
                         SYSTEM
                     </div>
-
                 </div>
-
             </div>
-
-
             <div className="sidebar-menu">
-
                 {/* Dashboard */}
-
                 <div className="sidebar-section">
                     <div className="sidebar-section-title">
                         MAIN MENU
@@ -95,14 +70,9 @@ function Sidebar() {
                         <span>
                             Dashboard
                         </span>
-
                     </NavLink>
-
                 </div>
-
-
                 {/* ADMIN */}
-
                 {role === "ADMIN" && (
                     <div className="sidebar-section">
                         <div className="sidebar-section-title">
@@ -255,58 +225,40 @@ function Sidebar() {
                             Media
                         </NavLink>
                     </div>
-
                 )}
-
-
                 {/* LECTURER */}
-
                 {role === "LECTURER" && (
-
                     <div className="sidebar-section">
-
                         <div className="sidebar-section-title">
                             CONTENT MANAGEMENT
                         </div>
-
                         <NavLink
                             to="/lecturer/modules"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-collection-fill"></i>
-
                             <span>
                                 Modules
                             </span>
-
                         </NavLink>
                         <NavLink
                             to="/lecturer/grammars"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-book me"></i>
-
                             <span>
                                 Grammars
                             </span>
-
                         </NavLink>
-
                         <NavLink
                             to="/lecturer/lessons"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-journal-bookmark-fill"></i>
-
                             <span>
                                 Lessons
                             </span>
-
                         </NavLink>
-
                         <NavLink
                             to="/lecturer/quizzes"
                             className="sidebar-link"
@@ -315,53 +267,37 @@ function Sidebar() {
                             <span>
                                 Quizzes
                             </span>
-
                         </NavLink>
                         <NavLink
                             to="/lecturer/vocabularies"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-translate"></i>
-
                             <span>
                                 Vocabulary
                             </span>
-
                         </NavLink>
                         <NavLink
                             to="/lecturer/questions"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-question-circle me"></i>
-
                             <span>
                                 Questions
                             </span>
-
                         </NavLink>
                         <NavLink
                             to="/lecturer/answers"
                             className="sidebar-link"
                         >
-
                             <i className="bi bi-check-circle me"></i>
-
                             <span>
                                 Answers
                             </span>
-
                         </NavLink>
-
-
                     </div>
-
                 )}
-
-
                 {/* STUDENT */}
-
                 {role === "STUDENT" && (
                     <>
                         <div className="sidebar-section">
@@ -404,7 +340,6 @@ function Sidebar() {
                     </>
                 )}
             </div>
-
             <div
                 className="sidebar-footer"
                 onClick={() => navigate(profilePath)}
@@ -414,28 +349,22 @@ function Sidebar() {
                 <div className="sidebar-user-icon">
                     {user.avatar?.fileUrl ? (
                         <img
-                            src={`http://localhost:3000${user.avatar.fileUrl}`}
+                            src={`${user.avatar.fileUrl}`}
                             alt={user.fullName || "User"}
                         />
                     ) : (
                         user.fullName?.charAt(0).toUpperCase() || "U"
                     )}
                 </div>
-
                 <div className="sidebar-user-info">
-
                     <div className="sidebar-user-name">
                         {user.fullName || "User"}
                     </div>
-
                     <div className="sidebar-user-role">
                         {role || "USER"}
                     </div>
-
                 </div>
-
                 <i className="bi bi-chevron-right sidebar-profile-arrow"></i>
-
             </div>
         </aside>
     );

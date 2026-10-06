@@ -20,57 +20,43 @@ function LoginPage() {
             navigate("/admin");
             return;
         }
-
         if (role === "LECTURER") {
             navigate("/lecturer");
             return;
         }
-
         if (role === "STUDENT") {
             navigate("/student");
             return;
         }
-
         setError("Invalid user role");
     };
-
     const handleLogin = async (
         e: SyntheticEvent<HTMLFormElement>
     ) => {
         e.preventDefault();
-
         try {
             setLoading(true);
             setError("");
-
             const response = await login(
                 email,
                 password
             );
-
             const { accessToken, user } = response;
-
             localStorage.setItem(
                 "accessToken",
                 accessToken
             );
-
             localStorage.setItem(
                 "user",
                 JSON.stringify(user)
             );
-
             const from = location.state?.from;
-
             if (from) {
                 navigate(from);
                 return;
             }
-
             redirectByRole(user.role);
-
         } catch (error: unknown) {
-
             if (axios.isAxiosError(error)) {
                 setError(
                     error.response?.data?.message ||
@@ -81,107 +67,72 @@ function LoginPage() {
                     "Something went wrong"
                 );
             }
-
         } finally {
             setLoading(false);
         }
     };
-
     return (
         <div className="auth-page">
-
             {/* LEFT SIDE */}
-
             <div className="auth-brand">
-
                 <div className="auth-brand-content">
-
                     <div className="auth-logo">
                         <i className="bi bi-mortarboard-fill"></i>
                     </div>
-
                     <h1>
                         English Learning
                     </h1>
-
                     <span className="auth-system">
                         LEARNING MANAGEMENT SYSTEM
                     </span>
-
                     <p>
                         Learn English smarter.
                         Track your progress.
                         Achieve your goals.
                     </p>
-
                     <div className="auth-features">
-
                         <div className="auth-feature">
                             <i className="bi bi-book"></i>
-
                             <span>
                                 Interactive Learning
                             </span>
                         </div>
-
                         <div className="auth-feature">
                             <i className="bi bi-bar-chart-line"></i>
-
                             <span>
                                 Track Your Progress
                             </span>
                         </div>
-
                         <div className="auth-feature">
                             <i className="bi bi-trophy"></i>
-
                             <span>
                                 Earn XP & Achievements
                             </span>
                         </div>
-
                     </div>
-
                 </div>
-
                 <div className="auth-brand-footer">
                     © 2026 English Learning System
                 </div>
-
             </div>
-
-
             {/* RIGHT SIDE */}
-
             <div className="auth-form-side">
-
                 <div className="auth-card">
-
                     <div className="auth-card-header">
-
                         <h2>
                             Welcome back
                         </h2>
-
                         <p>
                             Sign in to continue your learning journey
                         </p>
-
                     </div>
-
-
                     <form onSubmit={handleLogin}>
-
                         <div className="auth-form-group">
-
                             <label>
                                 Email Address
                             </label>
-
                             <div className="auth-input-wrapper">
-
                                 <i className="bi bi-envelope"></i>
-
                                 <input
                                     type="email"
                                     placeholder="Enter your email"
@@ -193,22 +144,14 @@ function LoginPage() {
                                     }
                                     required
                                 />
-
                             </div>
-
                         </div>
-
-
                         <div className="auth-form-group">
-
                             <label>
                                 Password
                             </label>
-
                             <div className="auth-input-wrapper">
-
                                 <i className="bi bi-lock"></i>
-
                                 <input
                                     type="password"
                                     placeholder="Enter your password"
@@ -220,78 +163,52 @@ function LoginPage() {
                                     }
                                     required
                                 />
-
                             </div>
-
                         </div>
-
                         <div className="auth-forgot-password">
                             <Link to="/forgot-password">
                                 Forgot Password?
                             </Link>
                         </div>
-
-
                         {error && (
-
                             <div className="auth-alert auth-alert-error">
-
                                 <i className="bi bi-exclamation-circle"></i>
-
                                 <span>
                                     {error}
                                 </span>
-
                             </div>
-
                         )}
-
-
                         <button
                             type="submit"
                             className="auth-submit-btn"
                             disabled={loading}
                         >
-
                             {loading ? (
                                 <>
                                     <span className="spinner-border spinner-border-sm"></span>
-
                                     Logging in...
                                 </>
                             ) : (
                                 <>
                                     Sign In
-
                                     <i className="bi bi-arrow-right"></i>
                                 </>
                             )}
-
                         </button>
-
                     </form>
-
-
                     <div className="auth-divider">
-
                         <span>
                             New to English Learning?
                         </span>
-
                     </div>
-
-
                     <Link
                         to="/register"
                         className="auth-switch-btn"
                     >
                         Create an account
                     </Link>
-
                 </div>
-
             </div>
-
         </div>
     );
 }

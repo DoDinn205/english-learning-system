@@ -75,7 +75,12 @@ class UserRepository {
                 email
             },
             include: {
-                role: true
+                role: true,
+                avatar: {
+                    select: {
+                        fileUrl: true
+                    }
+                }
             }
         });
     }

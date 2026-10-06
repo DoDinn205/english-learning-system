@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { getCurrentUser, updateCurrentUser, type User } from "../../api/user.api";
 import { uploadMedia } from "../../api/media.api";
 
-const API_BASE_URL = "http://localhost:3000";
 
 const ProfilePage = () => {
     const navigate = useNavigate();
@@ -31,7 +30,7 @@ const ProfilePage = () => {
             setFullName(userData.fullName);
             if (userData.avatar?.fileUrl) {
                 setPreviewUrl(
-                    `${API_BASE_URL}${userData.avatar.fileUrl}`
+                    `${userData.avatar.fileUrl}`
                 );
             }
         } catch (error) {

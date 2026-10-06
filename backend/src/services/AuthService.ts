@@ -72,7 +72,8 @@ class AuthService {
                 id: user.id,
                 fullName: user.fullName,
                 email: user.email,
-                role: user.role.name
+                role: user.role.name,
+                avatar: user.avatar
             }
         };
     }
@@ -123,37 +124,30 @@ class AuthService {
     }
     public async forgotPassword(email: string) {
         const user = await UserRepository.findByEmail(email);
-
         if (!user) {
             throw new ApiError(
                 404,
                 "User not found"
             );
         }
-
         const otp = Math.floor(
             100000 + Math.random() * 900000
         ).toString();
-
         const expiresAt = new Date(
             Date.now() + 10 * 60 * 1000
         );
-
         await PasswordResetTokenRepository.deleteByUserId(
             user.id
         );
-
         await PasswordResetTokenRepository.create(
             user.id,
             otp,
             expiresAt
         );
-
         await MailService.sendResetPasswordOtp(
             user.email,
             otp
         );
-
         return {
             email: user.email
         };
