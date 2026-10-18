@@ -10,7 +10,7 @@
 
 .admin-content {
     padding: 28px;
-    min-height: calc(100vh - 65px);
+    min-height: calc(100vh - 78px);
     background-color: #f5f7fb;
 }
 
@@ -37,7 +37,6 @@
     padding-bottom: 14px;
 }
 
-/*SIDEBAR*/
 #sidebar-wrapper {
     width: 260px;
     min-width: 260px;
@@ -107,12 +106,9 @@
     padding: 11px 12px;
     margin-bottom: 3px;
     border-radius: 8px;
-
-    color: #ecece3(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.7);
     text-decoration: none;
-
     font-size: 15px;
-
     transition: all 0.2s ease;
 }
 
@@ -136,13 +132,9 @@
 .sidebar-footer {
     padding: 16px 18px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-.sidebar-footer {
     cursor: pointer;
     transition: background 0.2s ease;
 }
@@ -161,10 +153,8 @@
     width: 40px;
     height: 40px;
     min-width: 40px;
-
     border-radius: 50%;
     overflow: hidden;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -184,7 +174,6 @@
 .sidebar-user-name {
     font-size: 13px;
     font-weight: 600;
-
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -192,25 +181,18 @@
 
 .sidebar-user-role {
     margin-top: 2px;
-
     font-size: 10px;
     letter-spacing: 0.5px;
-
     color: rgba(255, 255, 255, 0.5);
 }
 
-/* HEADER*/
 .admin-header {
     height: 78px;
-
     padding: 0 28px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     background: #ffffff;
-
     border-bottom: 1px solid #e9ecef;
 }
 
@@ -231,19 +213,14 @@
 .sidebar-toggle-btn {
     width: 40px;
     height: 40px;
-
     border: none;
     border-radius: 8px;
-
     background: #f1f3f5;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 20px;
     color: #495057;
-
     cursor: pointer;
 }
 
@@ -264,7 +241,6 @@
 
 .header-welcome {
     margin-top: 2px;
-
     font-size: 11px;
     color: #868e96;
 }
@@ -272,15 +248,11 @@
 .header-icon-btn {
     width: 38px;
     height: 38px;
-
     border: none;
     border-radius: 8px;
-
     background: transparent;
-
     font-size: 18px;
     color: #6c757d;
-
     cursor: pointer;
 }
 
@@ -292,18 +264,13 @@
     display: flex;
     align-items: center;
     gap: 9px;
-
     border: none;
     background: transparent;
     padding: 6px 10px;
-
     cursor: pointer;
     border-radius: 8px;
-
     text-align: left;
-
     transition: background 0.2s ease;
-
     padding-left: 5px;
 }
 
@@ -317,7 +284,18 @@
 }
 
 .header-user-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
     overflow: hidden;
+    border-radius: 50%;
+    background: #e7f1ff;
+    color: #0d6efd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .header-user-avatar img {
@@ -325,23 +303,6 @@
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-}
-
-.header-user-avatar {
-    width: 38px;
-    height: 38px;
-
-    border-radius: 50%;
-
-    background: #e7f1ff;
-    color: #0d6efd;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 14px;
-    font-weight: 700;
 }
 
 .header-user-info {
@@ -357,10 +318,8 @@
 
 .header-user-role {
     margin-top: 1px;
-
     font-size: 10px;
     color: #868e96;
-
     text-transform: uppercase;
 }
 
@@ -368,18 +327,12 @@
     display: flex;
     align-items: center;
     gap: 7px;
-
     padding: 8px 12px;
-
     border: 1px solid #dc3545;
     border-radius: 8px;
-
     background: transparent;
-
     color: #dc3545;
-
     font-size: 13px;
-
     cursor: pointer;
 }
 
@@ -388,7 +341,6 @@
     color: #ffffff;
 }
 
-/* SIDEBAR TOGGLE */
 #wrapper.toggled #sidebar-wrapper {
     margin-left: -260px;
 }
@@ -398,7 +350,6 @@
 }
 
 @media (max-width: 768px) {
-
     #sidebar-wrapper {
         margin-left: -260px;
     }

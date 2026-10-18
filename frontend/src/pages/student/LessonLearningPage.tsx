@@ -1,13 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import axios from "axios";
-import {
-    getStudentLesson,
-    startLesson,
-    completeLesson,
-    type StudentLesson,
-    type UserLessonProgress
-} from "../../api/lessonLearning.api";
+import { getStudentLesson, startLesson, completeLesson, type StudentLesson, type UserLessonProgress } from "../../api/lessonLearning.api";
 import "../../styles/studentLearning.css";
 
 interface LearningOutletContext {
@@ -69,30 +63,21 @@ function LessonLearningPage() {
     };
 
     const handleCompleteLesson = async () => {
-        if (!lessonId || !progress) {
+        if (!lessonId) {
             return;
         }
-
-        if (progress.status === "COMPLETED") {
+        if (progress?.status === "COMPLETED") {
             return;
         }
-
         try {
             setCompleting(true);
             setError("");
-
-            const progressData =
-                await completeLesson(lessonId);
-
+            const progressData = await completeLesson(lessonId);
             setProgress(progressData);
-
             await refreshLearning();
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
-                setError(
-                    error.response?.data?.message ||
-                    "Failed to complete lesson"
-                );
+                setError(error.response?.data?.message || "Failed to complete lesson");
             } else {
                 setError("Something went wrong");
             }
@@ -100,37 +85,30 @@ function LessonLearningPage() {
             setCompleting(false);
         }
     };
-
     const handleStartVocabulary = () => {
         if (!courseId || !lessonId) {
             return;
         }
-
         navigate(
             `/student/courses/${courseId}/learn/lesson/${lessonId}/vocabulary`
         );
     };
-
     const handleStartGrammar = () => {
         if (!courseId || !lessonId) {
             return;
         }
-
         navigate(
             `/student/courses/${courseId}/learn/lesson/${lessonId}/grammar`
         );
     };
-
     const handleStartQuiz = (quizId: string) => {
         if (!courseId) {
             return;
         }
-
         navigate(
             `/student/courses/${courseId}/learn/quiz/${quizId}`
         );
     };
-
     if (loading) {
         return (
             <div className="learning-page-state">
@@ -146,7 +124,6 @@ function LessonLearningPage() {
             </div>
         );
     }
-
     if (error && !lesson) {
         return (
             <div className="learning-page-state learning-page-error">
@@ -162,14 +139,11 @@ function LessonLearningPage() {
             </div>
         );
     }
-
     if (!lesson) {
         return null;
     }
-
     const isCompleted =
         progress?.status === "COMPLETED";
-
     return (
         <div className="lesson-learning-page">
             <div className="lesson-learning-container">
@@ -178,26 +152,21 @@ function LessonLearningPage() {
                         <i className="bi bi-book-half"></i>
                         <span>LESSON</span>
                     </div>
-
                     <h1>{lesson.title}</h1>
-
                     {lesson.description && (
                         <p>{lesson.description}</p>
                     )}
                 </div>
-
                 <div className="lesson-learning-content">
                     <div className="lesson-section-header">
                         <div className="lesson-section-icon">
                             <i className="bi bi-journal-text"></i>
                         </div>
-
                         <div>
                             <span>LEARNING CONTENT</span>
                             <h2>Lesson Content</h2>
                         </div>
                     </div>
-
                     {lesson.content ? (
                         <div
                             className="lesson-content-body"
@@ -214,37 +183,31 @@ function LessonLearningPage() {
                         </div>
                     )}
                 </div>
-
                 {lesson.vocabularies.length > 0 && (
                     <div className="lesson-learning-section vocabulary-section">
                         <div className="lesson-section-header">
                             <div className="lesson-section-icon vocabulary">
                                 <i className="bi bi-translate"></i>
                             </div>
-
                             <div>
                                 <span>VOCABULARY</span>
                                 <h2>Words to Remember</h2>
                             </div>
-
                             <div className="lesson-section-count">
                                 {lesson.vocabularies.length} words
                             </div>
                         </div>
-
                         <div className="lesson-vocabulary-preview">
                             <div className="lesson-vocabulary-preview-content">
                                 <div className="lesson-vocabulary-preview-text">
                                     <h3>
                                         Build your vocabulary
                                     </h3>
-
                                     <p>
                                         Learn the important words from this
                                         lesson and track your learning progress.
                                     </p>
                                 </div>
-
                                 <div className="lesson-vocabulary-preview-words">
                                     {lesson.vocabularies
                                         .slice(0, 5)
@@ -256,7 +219,6 @@ function LessonLearningPage() {
                                                 {vocabulary.word}
                                             </span>
                                         ))}
-
                                     {lesson.vocabularies.length > 5 && (
                                         <span className="lesson-vocabulary-more">
                                             +{lesson.vocabularies.length - 5}
@@ -264,7 +226,6 @@ function LessonLearningPage() {
                                     )}
                                 </div>
                             </div>
-
                             <button
                                 className="btn-start-vocabulary"
                                 onClick={handleStartVocabulary}
@@ -276,24 +237,20 @@ function LessonLearningPage() {
                         </div>
                     </div>
                 )}
-
                 {lesson.grammars.length > 0 && (
                     <div className="lesson-learning-section grammar-section">
                         <div className="lesson-section-header">
                             <div className="lesson-section-icon grammar">
                                 <i className="bi bi-book"></i>
                             </div>
-
                             <div>
                                 <span>GRAMMAR</span>
                                 <h2>Grammar Topics</h2>
                             </div>
-
                             <div className="lesson-section-count">
                                 {lesson.grammars.length} topics
                             </div>
                         </div>
-
                         <div className="lesson-grammar-preview">
                             <div className="lesson-grammar-preview-content">
                                 <div className="lesson-grammar-preview-text">
@@ -303,7 +260,6 @@ function LessonLearningPage() {
                                         and understand how to use them in real situations.
                                     </p>
                                 </div>
-
                                 <div className="lesson-grammar-preview-topics">
                                     {lesson.grammars.slice(0, 4).map((grammar) => (
                                         <span
@@ -314,7 +270,6 @@ function LessonLearningPage() {
                                             {grammar.title}
                                         </span>
                                     ))}
-
                                     {lesson.grammars.length > 4 && (
                                         <span className="lesson-grammar-more">
                                             +{lesson.grammars.length - 4} more
@@ -322,7 +277,6 @@ function LessonLearningPage() {
                                     )}
                                 </div>
                             </div>
-
                             <button
                                 className="btn-start-grammar"
                                 onClick={handleStartGrammar}
@@ -334,20 +288,17 @@ function LessonLearningPage() {
                         </div>
                     </div>
                 )}
-
                 {lesson.quizzes.length > 0 && (
                     <div className="lesson-learning-section quiz-section">
                         <div className="lesson-section-header">
                             <div className="lesson-section-icon quiz">
                                 <i className="bi bi-patch-question"></i>
                             </div>
-
                             <div>
                                 <span>QUIZ</span>
                                 <h2>Test Your Knowledge</h2>
                             </div>
                         </div>
-
                         <div className="lesson-quiz-list">
                             {lesson.quizzes.map(
                                 (quiz) => (
@@ -359,25 +310,21 @@ function LessonLearningPage() {
                                             <div className="lesson-quiz-icon">
                                                 <i className="bi bi-patch-question-fill"></i>
                                             </div>
-
                                             <div>
                                                 <h3>
                                                     {quiz.title}
                                                 </h3>
-
                                                 {quiz.description && (
                                                     <p>
                                                         {quiz.description}
                                                     </p>
                                                 )}
-
                                                 <span className="lesson-quiz-score">
                                                     <i className="bi bi-trophy"></i>
                                                     Passing score: {quiz.passingScore}%
                                                 </span>
                                             </div>
                                         </div>
-
                                         <button
                                             className="btn-start-lesson-quiz"
                                             onClick={() =>
@@ -395,14 +342,12 @@ function LessonLearningPage() {
                         </div>
                     </div>
                 )}
-
                 {error && (
                     <div className="lesson-inline-error">
                         <i className="bi bi-exclamation-circle"></i>
                         <span>{error}</span>
                     </div>
                 )}
-
                 <div className="lesson-learning-footer">
                     <div className="lesson-progress-status">
                         {isCompleted ? (
@@ -421,7 +366,6 @@ function LessonLearningPage() {
                             </>
                         )}
                     </div>
-
                     <button
                         className={`btn-complete-lesson ${isCompleted
                             ? "completed"

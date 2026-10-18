@@ -1,12 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
-import {
-    getCourseLearning,
-    type LearningItemStatus,
-    type StudentLearningCourse,
-    type LearningModule
-} from "../../api/studentLearning.api";
+import { getCourseLearning, type LearningItemStatus, type StudentLearningCourse, type LearningModule } from "../../api/studentLearning.api";
 
 interface LearningNavigationItem {
     id: string;
@@ -134,7 +129,7 @@ function StudentLearningLayout() {
 
     const nextItem =
         currentIndex >= 0 &&
-        currentIndex < navigationItems.length - 1
+            currentIndex < navigationItems.length - 1
             ? navigationItems[currentIndex + 1]
             : null;
 

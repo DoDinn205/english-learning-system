@@ -341,20 +341,20 @@ function QuizLearningPage() {
     if (!started) {
         return (
             <div className="quiz-learning-page">
-                <div className="quiz-start-container">
-                    <div className="quiz-start-icon">
+                <div className="quiz-introduction">
+                    <div className="quiz-introduction-icon">
                         <i className="bi bi-patch-question-fill"></i>
                     </div>
-                    <span className="quiz-start-label">
+                    <span className="quiz-learning-label">
                         QUIZ
                     </span>
                     <h1>{quiz.title}</h1>
                     {quiz.description && (
-                        <p className="quiz-start-description">
+                        <p className="quiz-learning-description">
                             {quiz.description}
                         </p>
                     )}
-                    <div className="quiz-start-info">
+                    <div className="quiz-learning-info">
                         <div>
                             <i className="bi bi-list-check"></i>
                             <span>
@@ -375,7 +375,7 @@ function QuizLearningPage() {
                         </div>
                     )}
                     <button
-                        className="btn-start-quiz"
+                        className="start-quiz-btn"
                         onClick={handleStartQuiz}
                     >
                         <i className="bi bi-play-fill"></i>

@@ -41,7 +41,7 @@ function StudentCoursesPage() {
     };
     if (loading) {
         return (
-            <div className="student-page">
+            <div className="student-page student-courses-page">
                 <div className="student-page-header">
                     <div>
                         <h1>My Courses</h1>
@@ -61,7 +61,7 @@ function StudentCoursesPage() {
     }
     if (error) {
         return (
-            <div className="student-page">
+            <div className="student-page student-courses-page">
                 <div className="student-page-header">
                     <div>
                         <h1>My Courses</h1>
@@ -82,7 +82,7 @@ function StudentCoursesPage() {
         );
     }
     return (
-        <div className="student-page">
+        <div className="student-page student-courses-page">
             <div className="student-page-header">
                 <div>
                     <h1>My Courses</h1>
