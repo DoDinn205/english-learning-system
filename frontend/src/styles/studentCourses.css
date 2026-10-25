@@ -295,16 +295,13 @@
     .student-courses-page {
         padding: 18px;
     }
-
     .student-courses-page .student-page-header {
         align-items: flex-start;
         flex-direction: column;
     }
-
     .student-courses-page .student-course-grid {
         grid-template-columns: minmax(0, 1fr);
     }
-
     .student-courses-page .student-course-thumbnail {
         height: 180px;
     }

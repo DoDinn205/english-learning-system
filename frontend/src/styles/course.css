@@ -148,7 +148,6 @@
     .course-page {
         padding: 25px 20px;
     }
-
     .course-grid {
         grid-template-columns: 1fr;
     }
@@ -315,7 +314,6 @@
     .course-detail-page {
         padding: 25px 20px;
     }
-
     .course-detail-header {
         grid-template-columns: 1fr;
     }

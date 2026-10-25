@@ -215,11 +215,9 @@
     .quiz-learning-page {
         padding: 24px 18px;
     }
-
     .quiz-learning-header {
         padding: 28px 24px;
     }
-
     .quiz-learning-header h1 {
         font-size: 30px;
     }
@@ -229,32 +227,26 @@
     .quiz-learning-page {
         padding: 16px 12px;
     }
-
     .quiz-learning-header {
         padding: 24px 18px;
         border-radius: 16px;
     }
-
     .quiz-learning-icon {
         width: 48px;
         height: 48px;
         margin-bottom: 18px;
         font-size: 21px;
     }
-
     .quiz-learning-header h1 {
         font-size: 26px;
     }
-
     .quiz-learning-description {
         font-size: 14px;
     }
-
     .quiz-learning-actions {
         align-items: stretch;
         flex-direction: column;
     }
-
     .btn-start-learning-quiz,
     .btn-back-learning {
         width: 100%;

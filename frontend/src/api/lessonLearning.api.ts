@@ -87,7 +87,7 @@ export const startLesson = async (
     lessonId: string
 ): Promise<UserLessonProgress> => {
     const response = await api.post(
-        `/user-lesson-progress/start/${lessonId}`
+        `/user-lesson-progress/${lessonId}/start`
     );
     return response.data.data;
 };
@@ -96,7 +96,13 @@ export const completeLesson = async (
     lessonId: string
 ): Promise<UserLessonProgress> => {
     const response = await api.post(
-        `/user-lesson-progress/complete/${lessonId}`
+        `/user-lesson-progress/${lessonId}/complete`
     );
+    return response.data.data;
+};
+
+
+export const getMyLessonProgress = async (): Promise<UserLessonProgress[]> => {
+    const response = await api.get("/user-lesson-progress/my");
     return response.data.data;
 };

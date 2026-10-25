@@ -266,12 +266,11 @@
     gap: 9px;
     border: none;
     background: transparent;
-    padding: 6px 10px;
+    padding: 6px 10px 6px 5px;
     cursor: pointer;
     border-radius: 8px;
     text-align: left;
     transition: background 0.2s ease;
-    padding-left: 5px;
 }
 
 .header-user:hover {
@@ -353,33 +352,25 @@
     #sidebar-wrapper {
         margin-left: -260px;
     }
-
     #wrapper.toggled #sidebar-wrapper {
         margin-left: 0;
     }
-
     .admin-header {
         padding: 0 18px;
     }
-
     .admin-content {
         padding: 20px;
     }
-
     .header-title {
         display: none;
     }
-
     .header-user-info {
         display: none;
     }
-
     .logout-btn span {
         display: none;
     }
-
     .logout-btn {
         padding: 9px 11px;
     }
-
 }

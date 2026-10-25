@@ -280,36 +280,28 @@
     .guest-header {
         height: 68px;
     }
-
     .guest-header-container {
         padding: 0 16px;
     }
-
     .guest-brand-text small {
         display: none;
     }
-
     .guest-brand-text span {
         font-size: 16px;
     }
-
     .guest-brand-icon {
         width: 40px;
         height: 40px;
     }
-
     .guest-nav {
         display: none;
     }
-
     .guest-auth-actions {
         gap: 6px;
     }
-
     .guest-login-btn {
         padding: 8px 10px;
     }
-
     .guest-register-btn {
         padding: 9px 12px;
     }

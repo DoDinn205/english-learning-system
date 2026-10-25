@@ -8,10 +8,6 @@
     background: #f5f7fb;
 }
 
-/* =========================
-   BRAND SIDE
-========================= */
-
 .auth-brand {
     width: 45%;
     min-height: 100vh;
@@ -92,10 +88,6 @@
     margin-bottom: 45px;
 }
 
-/* =========================
-   FEATURES
-========================= */
-
 .auth-features {
     display: flex;
     flex-direction: column;
@@ -128,10 +120,6 @@
     color: #94a3b8;
 }
 
-/* =========================
-   FORM SIDE
-========================= */
-
 .auth-form-side {
     width: 55%;
     display: flex;
@@ -161,10 +149,6 @@
     font-size: 15px;
     margin: 0;
 }
-
-/* =========================
-   FORM
-========================= */
 
 .auth-form-group {
     margin-bottom: 22px;
@@ -213,10 +197,6 @@
     color: #94a3b8;
 }
 
-/* =========================
-   ALERT
-========================= */
-
 .auth-alert {
     display: flex;
     align-items: center;
@@ -238,10 +218,6 @@
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
 }
-
-/* =========================
-   BUTTON
-========================= */
 
 .auth-submit-btn {
     width: 100%;
@@ -273,10 +249,6 @@
     transform: none;
 }
 
-/* =========================
-   DIVIDER
-========================= */
-
 .auth-divider {
     display: flex;
     align-items: center;
@@ -306,20 +278,14 @@
     color: #2563eb;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
-
 @media (max-width: 900px) {
     .auth-brand {
         width: 40%;
         padding: 45px 35px;
     }
-
     .auth-brand h1 {
         font-size: 32px;
     }
-
     .auth-form-side {
         width: 60%;
     }
@@ -329,33 +295,27 @@
     .auth-page {
         display: block;
     }
-
     .auth-brand {
         width: 100%;
         min-height: auto;
         padding: 35px 25px;
     }
-
     .auth-brand-footer,
     .auth-features {
         display: none;
     }
-
     .auth-brand p {
         margin-bottom: 0;
     }
-
     .auth-logo {
         width: 55px;
         height: 55px;
         font-size: 26px;
         margin-bottom: 20px;
     }
-
     .auth-brand h1 {
         font-size: 30px;
     }
-
     .auth-form-side {
         width: 100%;
         padding: 40px 25px;
@@ -366,7 +326,6 @@
     .auth-form-side {
         padding: 35px 20px;
     }
-
     .auth-card-header h2 {
         font-size: 27px;
     }

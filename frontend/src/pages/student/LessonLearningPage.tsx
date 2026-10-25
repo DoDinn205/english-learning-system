@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import axios from "axios";
-import { getStudentLesson, startLesson, completeLesson, type StudentLesson, type UserLessonProgress } from "../../api/lessonLearning.api";
+import { getStudentLesson, getMyLessonProgress, startLesson, completeLesson, type StudentLesson, type UserLessonProgress } from "../../api/lessonLearning.api";
 import "../../styles/studentLearning.css";
+import { getMyUserLessonProgress } from "../../api/userLessonProgress.api";
 
 interface LearningOutletContext {
     refreshLearning: () => Promise<void>;
@@ -42,6 +43,15 @@ function LessonLearningPage() {
             setError("");
             const lessonData = await getStudentLesson(lessonId);
             setLesson(lessonData);
+            const progresses = await getMyLessonProgress();
+            const currentProgress = progresses.find((item) => item.lessonId === lessonId);
+            if (currentProgress) {
+                setProgress(currentProgress);
+            }
+            else {
+                const newProgress = await startLesson(lessonId);
+                setProgress(newProgress);
+            }
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
                 setError(
@@ -367,14 +377,8 @@ function LessonLearningPage() {
                         )}
                     </div>
                     <button
-                        className={`btn-complete-lesson ${isCompleted
-                            ? "completed"
-                            : ""
-                            }`}
-                        disabled={
-                            isCompleted ||
-                            completing
-                        }
+                        className={`btn-complete-lesson ${isCompleted ? "completed" : ""}`}
+                        disabled={isCompleted || completing}
                         onClick={handleCompleteLesson}
                     >
                         {completing ? (

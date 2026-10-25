@@ -69,7 +69,11 @@ const CourseDetailPage = () => {
     const thumbnailUrl = getThumbnailUrl();
     const handleEnroll = async () => {
         const userData = localStorage.getItem("user");
-        if (!userData) {
+        const accessToken = localStorage.getItem("accessToken");
+        console.log("user:",userData);
+        console.log("accessToken exists:",!!accessToken);
+        if (!userData || !accessToken) {
+            alert("Vui lòng đăng nhập để đăng ký khóa học!");
             navigate("/login", {
                 state: {
                     from: `/courses/${course.id}`
@@ -78,6 +82,7 @@ const CourseDetailPage = () => {
             return;
         }
         try {
+            console.log("Đang gọi API đăng ký: ",course.id);
             await enrollCourse(course.id);
             alert("Đăng ký khóa học thành công!");
         } catch (error: any) {

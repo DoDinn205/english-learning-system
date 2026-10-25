@@ -342,7 +342,6 @@
     .student-statistics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
     .student-dashboard-content {
         grid-template-columns: 1fr;
     }
@@ -353,19 +352,15 @@
         flex-direction: column;
         align-items: flex-start;
     }
-
     .student-dashboard-header h1 {
         font-size: 28px;
     }
-
     .student-rank-card {
         width: 100%;
     }
-
     .student-statistics {
         grid-template-columns: 1fr;
     }
-
     .student-dashboard-section {
         padding: 18px;
     }
@@ -375,16 +370,13 @@
     .student-stat-card {
         padding: 16px;
     }
-
     .course-progress-top {
         flex-direction: column;
         gap: 10px;
     }
-
     .student-activity-item {
         align-items: flex-start;
     }
-
     .student-activity-xp {
         margin-top: 2px;
     }
