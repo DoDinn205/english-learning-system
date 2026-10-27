@@ -109,6 +109,7 @@
     color: rgba(247, 244, 244, 0.7);
     text-decoration: none;
     font-size: 15px;
+    font-weight: 600;
     transition: all 0.2s ease;
 }
 

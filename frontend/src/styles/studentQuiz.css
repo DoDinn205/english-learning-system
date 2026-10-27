@@ -31,6 +31,7 @@
     background: #fffaf0;
     color: #d97706;
 }
+
 .quiz-learning-header {
     display: flex;
     justify-content: space-between;
@@ -110,60 +111,101 @@
     margin-top: 30px;
 }
 
-.btn-start-learning-quiz {
-    display: inline-flex;
+.quiz-question-navigation {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-top: 16px;
+    box-sizing: border-box;
+}
+
+.quiz-question-navigation .btn-quiz-navigation {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 46px;
+    white-space: nowrap;
+}
+
+.quiz-question-dots {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-width: 160px;
-    height: 48px;
-    padding: 0 22px;
-    border: none;
-    border-radius: 11px;
-    background: #f59e0b;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 18px rgba(245, 158, 11, 0.22);
-    transition: all 0.2s ease;
-}
-
-.btn-start-learning-quiz:hover {
-    background: #d97706;
-    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.3);
-    transform: translateY(-2px);
-}
-
-.btn-start-learning-quiz i {
-    transition: transform 0.2s ease;
-}
-
-.btn-start-learning-quiz:hover i {
-    transform: translateX(3px);
-}
-
-.btn-back-learning {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    flex-wrap: nowrap;
     gap: 8px;
-    height: 48px;
-    padding: 0 20px;
-    border: 1px solid #dfe5ec;
-    border-radius: 11px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 2px;
+    scrollbar-width: thin;
+}
+
+.quiz-question-dots .quiz-question-dot {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dee2e6;
+    border-radius: 9px;
     background: #ffffff;
-    color: #667085;
+    color: #495057;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.btn-back-learning:hover {
-    border-color: #94a3b8;
-    background: #f8fafc;
-    color: #334155;
+.quiz-question-dots .quiz-question-dot:hover {
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+.quiz-question-dots .quiz-question-dot.active {
+    border-color: #0d6efd;
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+.quiz-question-dots .quiz-question-dot.answered {
+    border-color: #9ec5fe;
+    background: #eaf3ff;
+    color: #0d6efd;
+}
+
+.quiz-question-dots .quiz-question-dot.active.answered {
+    border-color: #0d6efd;
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .quiz-question-navigation {
+        gap: 8px;
+    }
+
+    .quiz-question-navigation .btn-quiz-navigation {
+        min-width: 0;
+        padding: 0 12px;
+    }
+
+    .quiz-question-dots {
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .quiz-question-dots .quiz-question-dot {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
 }
 
 .quiz-learning-empty {
@@ -215,9 +257,11 @@
     .quiz-learning-page {
         padding: 24px 18px;
     }
+
     .quiz-learning-header {
         padding: 28px 24px;
     }
+
     .quiz-learning-header h1 {
         font-size: 30px;
     }
@@ -227,28 +271,51 @@
     .quiz-learning-page {
         padding: 16px 12px;
     }
+
     .quiz-learning-header {
         padding: 24px 18px;
         border-radius: 16px;
     }
+
     .quiz-learning-icon {
         width: 48px;
         height: 48px;
         margin-bottom: 18px;
         font-size: 21px;
     }
+
     .quiz-learning-header h1 {
         font-size: 26px;
     }
+
     .quiz-learning-description {
         font-size: 14px;
     }
+
     .quiz-learning-actions {
         align-items: stretch;
         flex-direction: column;
     }
+
     .btn-start-learning-quiz,
     .btn-back-learning {
-        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 10px;
+        background: #bebef1;
+        color: #180761;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-top: 10px;
     }
+
+    .btn-back-learning:hover {
+        transform: translateY(-1px);
+        background: #cfc4f3;
+    }
+
 }
