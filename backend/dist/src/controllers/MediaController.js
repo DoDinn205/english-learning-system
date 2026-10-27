@@ -42,5 +42,12 @@ class MediaController {
         await MediaService_1.default.delete(id);
         return ApiResponse_1.default.success(res, null, "Delete Media successfully");
     });
+    upload = (0, AsyncHandler_1.default)(async (req, res) => {
+        if (!req.file) {
+            throw new ApiError_1.default(400, "Image file is required");
+        }
+        const media = await MediaService_1.default.upload(req.file);
+        return ApiResponse_1.default.success(res, media, "Image uploaded successfully");
+    });
 }
 exports.default = new MediaController();

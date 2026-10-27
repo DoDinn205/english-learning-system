@@ -1,0 +1,22 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const ValidationMiddleware_1 = __importDefault(require("../middlewares/ValidationMiddleware"));
+const AuthenticateMiddleware_1 = __importDefault(require("../middlewares/AuthenticateMiddleware"));
+const AuthorizeMiddleware_1 = __importDefault(require("../middlewares/AuthorizeMiddleware"));
+const QuizValidation_1 = require("../validations/QuizValidation");
+const QuizController_1 = __importDefault(require("../controllers/QuizController"));
+const quizRouter = (0, express_1.Router)();
+quizRouter.get("/", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("STUDENT", "LECTURER", "ADMIN"), QuizController_1.default.getAll);
+quizRouter.post("/:id/publish", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("LECTURER", "ADMIN"), QuizController_1.default.publish);
+quizRouter.post("/:id/unpublish", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("LECTURER", "ADMIN"), QuizController_1.default.unpublish);
+quizRouter.get("/:id/detail", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("LECTURER", "ADMIN"), QuizController_1.default.getDetailById);
+quizRouter.get("/:id/student", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("STUDENT", "LECTURER", "ADMIN"), QuizController_1.default.getStudentDetailById);
+quizRouter.get("/:id", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("STUDENT", "LECTURER", "ADMIN"), QuizController_1.default.getById);
+quizRouter.post("/", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("LECTURER", "ADMIN"), (0, ValidationMiddleware_1.default)(QuizValidation_1.createQuizSchema), QuizController_1.default.create);
+quizRouter.put("/:id", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("LECTURER", "ADMIN"), (0, ValidationMiddleware_1.default)(QuizValidation_1.updateQuizSchema), QuizController_1.default.update);
+quizRouter.delete("/:id", AuthenticateMiddleware_1.default, (0, AuthorizeMiddleware_1.default)("LECTURER", "ADMIN"), QuizController_1.default.delete);
+exports.default = quizRouter;

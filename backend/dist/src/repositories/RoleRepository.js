@@ -26,6 +26,14 @@ class RoleRepository {
             }
         });
     }
+    async isRoleInUse(id) {
+        const count = await Prisma_1.default.user.count({
+            where: {
+                roleId: id
+            }
+        });
+        return count > 0;
+    }
     async create(data) {
         return Prisma_1.default.role.create({
             data

@@ -3,19 +3,15 @@
     "target": "ES2022",
     "module": "Node16",
     "moduleResolution": "node16",
-
     "strict": true,
-
     "esModuleInterop": true,
-
     "skipLibCheck": true,
-
-    "types": ["node"],
-
+    "types": [
+      "node"
+    ],
     "rootDir": ".",
     "outDir": "dist"
   },
-
   "include": [
     "src",
     "prisma"

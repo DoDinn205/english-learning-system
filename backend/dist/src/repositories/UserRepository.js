@@ -20,7 +20,16 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
             }
         });
     }
@@ -39,7 +48,27 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
+            }
+        });
+    }
+    async findByIdWithPassword(id) {
+        return Prisma_1.default.user.findUnique({
+            where: {
+                id
+            },
+            select: {
+                id: true,
+                password: true
             }
         });
     }
@@ -47,6 +76,14 @@ class UserRepository {
         return Prisma_1.default.user.findUnique({
             where: {
                 email
+            },
+            include: {
+                role: true,
+                avatar: {
+                    select: {
+                        fileUrl: true
+                    }
+                }
             }
         });
     }
@@ -63,7 +100,16 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
             }
         });
     }
@@ -83,14 +129,47 @@ class UserRepository {
                 totalXP: true,
                 status: true,
                 createdAt: true,
-                updatedAt: true
+                updatedAt: true,
+                avatar: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                        fileUrl: true,
+                        mimeType: true,
+                        fileSize: true
+                    }
+                }
             }
         });
     }
-    async delete(id) {
-        return Prisma_1.default.user.delete({
+    async updateRank(userId, rankId) {
+        return Prisma_1.default.user.update({
+            where: {
+                id: userId
+            },
+            data: {
+                rankId
+            },
+            select: {
+                id: true,
+                rankId: true,
+                totalXP: true
+            }
+        });
+    }
+    async deactivate(id) {
+        return Prisma_1.default.user.update({
             where: {
                 id
+            },
+            data: {
+                status: "INACTIVE"
+            },
+            select: {
+                id: true,
+                fullName: true,
+                email: true,
+                status: true
             }
         });
     }

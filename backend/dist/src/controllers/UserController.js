@@ -12,6 +12,26 @@ class UserController {
         const users = await UserService_1.default.findAll();
         return ApiResponse_1.default.success(res, users, "Get Users successfully");
     });
+    getMyProfile = (0, AsyncHandler_1.default)(async (req, res) => {
+        const userId = req.user?.userId;
+        if (!userId) {
+            throw new ApiError_1.default(401, "Unauthorized");
+        }
+        const user = await UserService_1.default.findById(userId);
+        return ApiResponse_1.default.success(res, user, "Get profile successfully");
+    });
+    updateMyProfile = (0, AsyncHandler_1.default)(async (req, res) => {
+        const userId = req.user?.userId;
+        if (!userId) {
+            throw new ApiError_1.default(401, "Unauthorized");
+        }
+        const data = req.body;
+        const user = await UserService_1.default.update(userId, {
+            fullName: data.fullName,
+            avatarMediaId: data.avatarMediaId
+        });
+        return ApiResponse_1.default.success(res, user, "Update profile successfully");
+    });
     getById = (0, AsyncHandler_1.default)(async (req, res) => {
         const id = req.params.id;
         if (Array.isArray(id)) {

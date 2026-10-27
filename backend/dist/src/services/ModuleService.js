@@ -56,6 +56,10 @@ class ModuleService {
         if (!existedModule) {
             throw new ApiError_1.default(404, "Module not found");
         }
+        const hasLessons = await ModuleRepository_1.default.hasLessons(id);
+        if (hasLessons) {
+            throw new ApiError_1.default(409, "Cannot delete Module because it contains lessons");
+        }
         return await ModuleRepository_1.default.delete(id);
     }
 }

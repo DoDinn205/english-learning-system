@@ -20,6 +20,13 @@ class CourseService {
         }
         return course;
     }
+    async findPublishedById(id) {
+        const course = await CourseRepository_1.default.findPublishedById(id);
+        if (!course) {
+            throw new ApiError_1.default(404, "Course not found");
+        }
+        return course;
+    }
     async create(data) {
         const existedCourseCode = await CourseRepository_1.default.findByCode(data.code);
         if (existedCourseCode) {
@@ -66,12 +73,6 @@ class CourseService {
             const level = await CEFRLevelRepository_1.default.findById(data.levelId);
             if (!level) {
                 throw new ApiError_1.default(404, "CEFR Level not found");
-            }
-        }
-        if (data.createdBy) {
-            const user = await UserRepository_1.default.findById(data.createdBy);
-            if (!user) {
-                throw new ApiError_1.default(404, "User not found");
             }
         }
         if (data.thumbnailId) {

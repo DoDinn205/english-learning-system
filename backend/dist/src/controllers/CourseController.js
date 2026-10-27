@@ -17,12 +17,18 @@ class CourseController {
         if (Array.isArray(id)) {
             throw new ApiError_1.default(400, "Invalid Course id");
         }
-        const course = await CourseService_1.default.findById(id);
+        const course = await CourseService_1.default.findPublishedById(id);
         return ApiResponse_1.default.success(res, course, "Get Course successfully");
     });
     create = (0, AsyncHandler_1.default)(async (req, res) => {
+        if (!req.user) {
+            throw new ApiError_1.default(401, "Unauthorized");
+        }
         const data = req.body;
-        const course = await CourseService_1.default.create(data);
+        const course = await CourseService_1.default.create({
+            ...data,
+            createdBy: req.user.userId
+        });
         return ApiResponse_1.default.success(res, course, "Create Course successfully", 201);
     });
     update = (0, AsyncHandler_1.default)(async (req, res) => {

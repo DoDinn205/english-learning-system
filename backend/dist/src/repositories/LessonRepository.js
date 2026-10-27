@@ -19,6 +19,34 @@ class LessonRepository {
             }
         });
     }
+    async findPublishedById(id) {
+        return Prisma_1.default.lesson.findFirst({
+            where: {
+                id,
+                isPublished: true
+            },
+            include: {
+                vocabularies: {
+                    orderBy: {
+                        word: "asc"
+                    }
+                },
+                grammars: {
+                    orderBy: {
+                        createdAt: "desc"
+                    }
+                },
+                quizzes: {
+                    where: {
+                        isPublished: true
+                    },
+                    orderBy: {
+                        createdAt: "desc"
+                    }
+                }
+            }
+        });
+    }
     async findByModuleAndOrderIndex(moduleId, orderIndex) {
         return Prisma_1.default.lesson.findUnique({
             where: {

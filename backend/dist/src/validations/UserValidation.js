@@ -5,7 +5,7 @@ const zod_1 = require("zod");
 const client_1 = require("@prisma/client");
 exports.createUserSchema = zod_1.z.object({
     roleId: zod_1.z.string(),
-    rankId: zod_1.z.string().optional(),
+    rankId: zod_1.z.string().optional().optional(),
     avatarMediaId: zod_1.z.string().optional(),
     fullName: zod_1.z.string().min(1),
     email: zod_1.z.email(),

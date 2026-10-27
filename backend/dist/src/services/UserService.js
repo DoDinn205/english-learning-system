@@ -4,6 +4,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const UserRepository_1 = __importDefault(require("../repositories/UserRepository"));
+const RoleRepository_1 = __importDefault(require("../repositories/RoleRepository"));
+const RankRepository_1 = __importDefault(require("../repositories/RankRepository"));
+const MediaRepository_1 = __importDefault(require("../repositories/MediaRepository"));
 const ApiError_1 = __importDefault(require("../common/ApiError"));
 const bcrypt_1 = __importDefault(require("bcrypt"));
 class UserService {
@@ -23,6 +26,22 @@ class UserService {
         if (existedUser) {
             throw new ApiError_1.default(409, "User email already exists");
         }
+        const existedRole = await RoleRepository_1.default.findById(data.roleId);
+        if (!existedRole) {
+            throw new ApiError_1.default(404, "Role not found");
+        }
+        if (data.rankId) {
+            const existedRank = await RankRepository_1.default.findById(data.rankId);
+            if (!existedRank) {
+                throw new ApiError_1.default(404, "Rank not found");
+            }
+        }
+        if (data.avatarMediaId) {
+            const existedMedia = await MediaRepository_1.default.findById(data.avatarMediaId);
+            if (!existedMedia) {
+                throw new ApiError_1.default(404, "Media not found");
+            }
+        }
         const hashedPassword = await bcrypt_1.default.hash(data.password, 10);
         const userData = {
             ...data,
@@ -41,6 +60,24 @@ class UserService {
                 throw new ApiError_1.default(409, "User email already exists");
             }
         }
+        if (data.roleId) {
+            const existedRole = await RoleRepository_1.default.findById(data.roleId);
+            if (!existedRole) {
+                throw new ApiError_1.default(404, "Role not found");
+            }
+        }
+        if (data.rankId) {
+            const existedRank = await RankRepository_1.default.findById(data.rankId);
+            if (!existedRank) {
+                throw new ApiError_1.default(404, "Rank not found");
+            }
+        }
+        if (data.avatarMediaId) {
+            const existedMedia = await MediaRepository_1.default.findById(data.avatarMediaId);
+            if (!existedMedia) {
+                throw new ApiError_1.default(404, "Media not found");
+            }
+        }
         const userData = {
             ...data
         };
@@ -54,7 +91,10 @@ class UserService {
         if (!existedUser) {
             throw new ApiError_1.default(404, "User not found");
         }
-        return await UserRepository_1.default.delete(id);
+        if (existedUser.status === "INACTIVE") {
+            throw new ApiError_1.default(409, "User is already inactive");
+        }
+        return await UserRepository_1.default.deactivate(id);
     }
 }
 exports.default = new UserService();

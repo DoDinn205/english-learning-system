@@ -7,6 +7,9 @@ const Prisma_1 = __importDefault(require("../config/Prisma"));
 class CourseRepository {
     async findAll() {
         return Prisma_1.default.course.findMany({
+            include: {
+                thumbnail: true
+            },
             orderBy: {
                 createdAt: "desc"
             }
@@ -16,6 +19,36 @@ class CourseRepository {
         return Prisma_1.default.course.findUnique({
             where: {
                 id
+            }
+        });
+    }
+    async findPublishedById(id) {
+        return Prisma_1.default.course.findUnique({
+            where: {
+                id,
+                isPublished: true
+            },
+            include: {
+                level: true,
+                thumbnail: true,
+                modules: {
+                    where: {
+                        isPublished: true
+                    },
+                    orderBy: {
+                        orderIndex: "asc"
+                    },
+                    include: {
+                        lessons: {
+                            where: {
+                                isPublished: true
+                            },
+                            orderBy: {
+                                orderIndex: "asc"
+                            }
+                        }
+                    }
+                }
             }
         });
     }

@@ -8,7 +8,7 @@ class RankRepository {
     async findAll() {
         return Prisma_1.default.rank.findMany({
             orderBy: {
-                name: "asc"
+                minXP: "asc"
             }
         });
     }
@@ -60,6 +60,18 @@ class RankRepository {
                         not: excludeId
                     }
                 } : {})
+            }
+        });
+    }
+    async findByXP(totalXP) {
+        return Prisma_1.default.rank.findFirst({
+            where: {
+                minXP: {
+                    lte: totalXP
+                },
+                maxXP: {
+                    gte: totalXP
+                }
             }
         });
     }

@@ -19,6 +19,34 @@ class MediaRepository {
             }
         });
     }
+    async isUsed(id) {
+        const [courseCount, grammarCount, vocabularyCount, userCount] = await Promise.all([
+            Prisma_1.default.course.count({
+                where: {
+                    thumbnailId: id
+                }
+            }),
+            Prisma_1.default.grammar.count({
+                where: {
+                    imageId: id
+                }
+            }),
+            Prisma_1.default.vocabulary.count({
+                where: {
+                    imageId: id
+                }
+            }),
+            Prisma_1.default.user.count({
+                where: {
+                    avatarMediaId: id
+                }
+            })
+        ]);
+        return (courseCount > 0 ||
+            grammarCount > 0 ||
+            vocabularyCount > 0 ||
+            userCount > 0);
+    }
     async create(data) {
         return Prisma_1.default.media.create({
             data

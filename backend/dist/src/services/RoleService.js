@@ -42,6 +42,10 @@ class RoleService {
         if (!existedRole) {
             throw new ApiError_1.default(404, "Role not found");
         }
+        const isInUse = await RoleRepository_1.default.isRoleInUse(id);
+        if (isInUse) {
+            throw new ApiError_1.default(409, "Cannot delete a role that is being used by users");
+        }
         return await RoleRepository_1.default.delete(id);
     }
 }

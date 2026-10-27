@@ -42,6 +42,10 @@ class CEFRLevelService {
         if (!existedLevel) {
             throw new ApiError_1.default(404, "CEFR Level not found");
         }
+        const hasCourses = await CEFRLevelRepository_1.default.hasCourses(id);
+        if (hasCourses) {
+            throw new ApiError_1.default(409, "Cannot delete CEFR Level because it is being used by courses");
+        }
         return await CEFRLevelRepository_1.default.delete(id);
     }
 }

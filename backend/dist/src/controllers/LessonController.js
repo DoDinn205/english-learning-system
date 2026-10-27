@@ -20,6 +20,14 @@ class LessonController {
         const lesson = await LessonService_1.default.findById(id);
         return ApiResponse_1.default.success(res, lesson, "Get Lesson successfully");
     });
+    getStudentLessonById = (0, AsyncHandler_1.default)(async (req, res) => {
+        const id = req.params.id;
+        if (Array.isArray(id)) {
+            throw new ApiError_1.default(400, "Invalid Lesson id");
+        }
+        const lesson = await LessonService_1.default.findPublishedById(id);
+        return ApiResponse_1.default.success(res, lesson, "Get Lesson successfully");
+    });
     create = (0, AsyncHandler_1.default)(async (req, res) => {
         const data = req.body;
         const lesson = await LessonService_1.default.create(data);
