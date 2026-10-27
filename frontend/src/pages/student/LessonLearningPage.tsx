@@ -3,7 +3,6 @@ import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import axios from "axios";
 import { getStudentLesson, getMyLessonProgress, startLesson, completeLesson, type StudentLesson, type UserLessonProgress } from "../../api/lessonLearning.api";
 import "../../styles/studentLearning.css";
-import { getMyUserLessonProgress } from "../../api/userLessonProgress.api";
 
 interface LearningOutletContext {
     refreshLearning: () => Promise<void>;

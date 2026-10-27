@@ -160,7 +160,6 @@ function Sidebar() {
                             <i className="bi bi-bar-chart-steps me-2"></i>
                             CEFR Levels
                         </NavLink>
-
                         <NavLink
                             to="/admin/courses"
                             className="sidebar-link"
@@ -306,6 +305,7 @@ function Sidebar() {
                             </div>
                             <NavLink
                                 to="/student/courses"
+                                end
                                 className="sidebar-link"
                             >
                                 <i className="bi bi-mortarboard-fill"></i>
@@ -315,6 +315,7 @@ function Sidebar() {
                             </NavLink>
                             <NavLink
                                 to="/student/courses/browse"
+                                end
                                 className="sidebar-link"
                             >
                                 <i className="bi bi-compass-fill"></i>

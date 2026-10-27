@@ -22,18 +22,15 @@ function StudentLearningLayout() {
         useState("");
     const [expandedModules, setExpandedModules] =
         useState<string[]>([]);
-
     useEffect(() => {
         if (courseId) {
             fetchLearningData();
         }
     }, [courseId]);
-
     useEffect(() => {
         if (!course || !lessonId) {
             return;
         }
-
         const activeModule = course.modules.find(
             (module: LearningModule) =>
                 module.lessons.some(
@@ -41,7 +38,6 @@ function StudentLearningLayout() {
                         lesson.id === lessonId
                 )
         );
-
         if (
             activeModule &&
             !expandedModules.includes(activeModule.id)
@@ -55,21 +51,16 @@ function StudentLearningLayout() {
         course,
         lessonId
     ]);
-
     const fetchLearningData = async () => {
         if (!courseId) {
             return;
         }
-
         try {
             setLoading(true);
             setError("");
-
             const data =
                 await getCourseLearning(courseId);
-
             setCourse(data);
-
             if (data.modules.length > 0) {
                 setExpandedModules([
                     data.modules[0].id
@@ -90,13 +81,11 @@ function StudentLearningLayout() {
             setLoading(false);
         }
     };
-
     const navigationItems =
         useMemo((): LearningNavigationItem[] => {
             if (!course) {
                 return [];
             }
-
             return course.modules.flatMap(
                 (module: LearningModule) =>
                     module.lessons.map(
@@ -110,29 +99,24 @@ function StudentLearningLayout() {
                     )
             );
         }, [course]);
-
     const currentIndex =
         navigationItems.findIndex(
             (item) =>
                 item.id === lessonId
         );
-
     const currentItem =
         currentIndex >= 0
             ? navigationItems[currentIndex]
             : null;
-
     const previousItem =
         currentIndex > 0
             ? navigationItems[currentIndex - 1]
             : null;
-
     const nextItem =
         currentIndex >= 0 &&
             currentIndex < navigationItems.length - 1
             ? navigationItems[currentIndex + 1]
             : null;
-
     const toggleModule = (
         moduleId: string
     ) => {
@@ -142,26 +126,22 @@ function StudentLearningLayout() {
                     (id) => id !== moduleId
                 );
             }
-
             return [
                 ...prev,
                 moduleId
             ];
         });
     };
-
     const navigateToItem = (
         item: LearningNavigationItem
     ) => {
         if (!courseId) {
             return;
         }
-
         navigate(
             `/student/courses/${courseId}/learn/lesson/${item.id}`
         );
     };
-
     const getStatusIcon = (
         status: LearningItemStatus
     ) => {
@@ -170,18 +150,15 @@ function StudentLearningLayout() {
                 <i className="bi bi-check-circle-fill learning-status-completed"></i>
             );
         }
-
         if (status === "LEARNING") {
             return (
                 <i className="bi bi-play-circle-fill learning-status-learning"></i>
             );
         }
-
         return (
             <i className="bi bi-circle learning-status-not-started"></i>
         );
     };
-
     if (loading) {
         return (
             <div className="learning-loading">
@@ -193,28 +170,23 @@ function StudentLearningLayout() {
                         Loading...
                     </span>
                 </div>
-
                 <p>
                     Loading your learning space...
                 </p>
             </div>
         );
     }
-
     if (error || !course) {
         return (
             <div className="learning-error">
                 <i className="bi bi-exclamation-triangle-fill"></i>
-
                 <h3>
                     Unable to load learning space
                 </h3>
-
                 <p>
                     {error ||
                         "Course data could not be loaded."}
                 </p>
-
                 <button
                     className="btn btn-primary"
                     onClick={fetchLearningData}
@@ -224,7 +196,6 @@ function StudentLearningLayout() {
             </div>
         );
     }
-
     return (
         <div className="learning-space">
             <aside className="learning-sidebar">
@@ -236,32 +207,26 @@ function StudentLearningLayout() {
                         }
                     >
                         <i className="bi bi-arrow-left"></i>
-
                         <span>
                             My Courses
                         </span>
                     </button>
-
                     <div className="learning-course-info">
                         <span className="learning-course-level">
                             {course.level.code}
                         </span>
-
                         <h2>
                             {course.title}
                         </h2>
-
                         <p>
                             {course.code}
                         </p>
                     </div>
                 </div>
-
                 <div className="learning-roadmap">
                     {course.modules.length === 0 ? (
                         <div className="learning-sidebar-empty">
                             <i className="bi bi-journal-x"></i>
-
                             <p>
                                 No learning content available.
                             </p>
@@ -276,7 +241,6 @@ function StudentLearningLayout() {
                                     expandedModules.includes(
                                         module.id
                                     );
-
                                 return (
                                     <div
                                         className="learning-module"
@@ -296,17 +260,14 @@ function StudentLearningLayout() {
                                             <div className="learning-module-number">
                                                 {index + 1}
                                             </div>
-
                                             <div className="learning-module-info">
                                                 <span>
                                                     Module {index + 1}
                                                 </span>
-
                                                 <strong>
                                                     {module.title}
                                                 </strong>
                                             </div>
-
                                             <i
                                                 className={`bi bi-chevron-down learning-module-chevron ${isExpanded
                                                     ? "rotate"
@@ -314,7 +275,6 @@ function StudentLearningLayout() {
                                                     }`}
                                             ></i>
                                         </button>
-
                                         {isExpanded && (
                                             <div className="learning-module-content">
                                                 {module.lessons.map(
@@ -322,7 +282,6 @@ function StudentLearningLayout() {
                                                         const isActive =
                                                             lesson.id ===
                                                             lessonId;
-
                                                         return (
                                                             <button
                                                                 key={
@@ -347,11 +306,9 @@ function StudentLearningLayout() {
                                                                         lesson.status
                                                                     )}
                                                                 </span>
-
                                                                 <span className="learning-item-title">
                                                                     {lesson.title}
                                                                 </span>
-
                                                                 <i className="bi bi-book learning-item-type"></i>
                                                             </button>
                                                         );
@@ -366,7 +323,6 @@ function StudentLearningLayout() {
                     )}
                 </div>
             </aside>
-
             <section className="learning-main">
                 <div className="learning-main-content">
                     <Outlet
@@ -378,7 +334,6 @@ function StudentLearningLayout() {
                         }}
                     />
                 </div>
-
                 {currentItem && (
                     <div className="learning-navigation">
                         <button
@@ -392,12 +347,10 @@ function StudentLearningLayout() {
                             }
                         >
                             <i className="bi bi-arrow-left"></i>
-
                             <div>
                                 <span>
                                     Previous Lesson
                                 </span>
-
                                 {previousItem && (
                                     <strong>
                                         {previousItem.title}
@@ -405,7 +358,6 @@ function StudentLearningLayout() {
                                 )}
                             </div>
                         </button>
-
                         <button
                             className="learning-nav-btn next"
                             disabled={!nextItem}
@@ -427,7 +379,6 @@ function StudentLearningLayout() {
                                     </strong>
                                 )}
                             </div>
-
                             <i className="bi bi-arrow-right"></i>
                         </button>
                     </div>

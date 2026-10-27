@@ -105,8 +105,8 @@
     gap: 13px;
     padding: 11px 12px;
     margin-bottom: 3px;
-    border-radius: 8px;
-    color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    color: rgba(247, 244, 244, 0.7);
     text-decoration: none;
     font-size: 15px;
     transition: all 0.2s ease;
@@ -120,12 +120,12 @@
 }
 
 .sidebar-link:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(132, 173, 233, 0.08);
     color: #ffffff;
 }
 
 .sidebar-link.active {
-    background: #5e93e2;
+    background: #1ba0a5;
     color: #ffffff;
 }
 
