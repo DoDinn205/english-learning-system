@@ -65,8 +65,14 @@ class CourseController {
                     "Invalid Course id"
                 );
             }
+            if (!req.user) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
             const data: UpdateCourseDto = req.body;
-            const course = await CourseService.update(id, data);
+            const course = await CourseService.update(id, data, req.user);
             return ApiResponse.success(
                 res,
                 course,
@@ -83,7 +89,13 @@ class CourseController {
                     "Invalid Course id"
                 );
             }
-            await CourseService.delete(id);
+            if (!req.user) {
+                throw new ApiError(
+                    401,
+                    "Unauthorized"
+                );
+            }
+            await CourseService.delete(id, req.user);
             return ApiResponse.success(
                 res,
                 null,

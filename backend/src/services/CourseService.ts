@@ -4,12 +4,28 @@ import UserRepository from "../repositories/UserRepository";
 import MediaRepository from "../repositories/MediaRepository";
 import ApiError from "../common/ApiError";
 import { CourseData } from "../types/Course";
+import { JwtPayload } from "../utils/Jwt";
 
 class CourseService {
+    private assertCanManage(
+        course: { createdBy: string },
+        user: JwtPayload
+    ) {
+        if (user.role === "ADMIN") {
+            return;
+        }
+        if (course.createdBy !== user.userId) {
+            throw new ApiError(
+                403,
+                "You can only manage your own courses"
+            );
+        }
+    }
     public async findAll() {
         const courses = await CourseRepository.findAll();
         return courses;
     }
+
     public async findById(id: string) {
         const course = await CourseRepository.findById(id);
         if (!course) {
@@ -72,7 +88,8 @@ class CourseService {
     }
     public async update(
         id: string,
-        data: Partial<CourseData>
+        data: Partial<CourseData>,
+        user: JwtPayload
     ) {
         const existedCourse = await CourseRepository.findById(id);
         if (!existedCourse) {
@@ -81,6 +98,7 @@ class CourseService {
                 "Course not found"
             );
         }
+        this.assertCanManage(existedCourse, user);
         if (data.code) {
             const courseWithSameCode = await CourseRepository.findByCode(data.code);
             if (courseWithSameCode && courseWithSameCode.id !== existedCourse.id) {
@@ -119,7 +137,10 @@ class CourseService {
         }
         return await CourseRepository.update(id, data);
     }
-    public async delete(id: string) {
+    public async delete(
+        id: string,
+        user: JwtPayload
+    ) {
         const existedCourse = await CourseRepository.findById(id);
         if (!existedCourse) {
             throw new ApiError(
@@ -127,6 +148,7 @@ class CourseService {
                 "Course not found"
             );
         }
+        this.assertCanManage(existedCourse, user);
         return await CourseRepository.delete(id);
     }
 }
